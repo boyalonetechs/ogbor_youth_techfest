@@ -5,22 +5,34 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Registration } from "@/lib/registrations";
 import type { VolunteerRegistration } from "@/lib/volunteer-registrations";
+import type { StudentRegistration } from "@/lib/student-registrations";
 import VolunteerSheet, {
   downloadVolunteerCsv,
   filterVolunteerRows,
   type VolunteerSortKey,
 } from "@/components/VolunteerSheet";
+import StudentSheet, {
+  downloadStudentCsv,
+  filterStudentRows,
+  type StudentSortKey,
+} from "@/components/StudentSheet";
 import "./admin-dashboard.css";
 
 type AdminDashboardProps = {
   initialRegistrations: Registration[];
   initialVolunteers: VolunteerRegistration[];
+  initialStudents: StudentRegistration[];
   configured: boolean;
   authenticated: boolean;
   today: string;
 };
 
-type ActiveSheet = "attendee" | "volunteer";
+type ActiveSheet = "attendee" | "volunteer" | "student";
+
+type LookupResult =
+  | { kind: "attendee"; row: Registration }
+  | { kind: "volunteer"; row: VolunteerRegistration }
+  | { kind: "student"; row: StudentRegistration };
 
 type SendCodesSummary = {
   total: number;
@@ -90,6 +102,7 @@ function csvCell(value: Registration[keyof Registration]): string {
 export default function AdminDashboard({
   initialRegistrations,
   initialVolunteers,
+  initialStudents,
   configured,
   authenticated,
   today,
@@ -99,15 +112,17 @@ export default function AdminDashboard({
   const [loginError, setLoginError] = useState("");
   const registrations = initialRegistrations;
   const volunteers = initialVolunteers;
+  const students = initialStudents;
   const [activeSheet, setActiveSheet] = useState<ActiveSheet | null>(null);
   const [volunteerSortBy, setVolunteerSortBy] =
     useState<VolunteerSortKey>("created_desc");
+  const [studentSortBy, setStudentSortBy] = useState<StudentSortKey>("school_asc");
   const [search, setSearch] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [selectedCode, setSelectedCode] = useState("");
   const [codeInput, setCodeInput] = useState("");
   const [sortBy, setSortBy] = useState<SortKey>("created_desc");
-  const [lookupResult, setLookupResult] = useState<Registration | null>(null);
+  const [lookupResult, setLookupResult] = useState<LookupResult | null>(null);
   const [lookupError, setLookupError] = useState("");
   const [busy, setBusy] = useState(false);
   const [optionsOpen, setOptionsOpen] = useState(false);
@@ -199,19 +214,36 @@ export default function AdminDashboard({
     const cleanCode = codeInput.trim().toUpperCase();
     if (!cleanCode) return;
 
-    const match = registrations.find(
+    const attendee = registrations.find(
       (row) => row.verification_code.toUpperCase() === cleanCode,
     );
-
-    if (!match) {
-      setLookupResult(null);
-      setLookupError("No registration found for that code.");
+    if (attendee) {
+      setLookupResult({ kind: "attendee", row: attendee });
+      setLookupError("");
+      setSelectedCode(attendee.verification_code);
       return;
     }
 
-    setLookupResult(match);
-    setLookupError("");
-    setSelectedCode(match.verification_code);
+    const volunteer = volunteers.find(
+      (row) => row.verification_code.toUpperCase() === cleanCode,
+    );
+    if (volunteer) {
+      setLookupResult({ kind: "volunteer", row: volunteer });
+      setLookupError("");
+      return;
+    }
+
+    const student = students.find(
+      (row) => row.verification_code.toUpperCase() === cleanCode,
+    );
+    if (student) {
+      setLookupResult({ kind: "student", row: student });
+      setLookupError("");
+      return;
+    }
+
+    setLookupResult(null);
+    setLookupError("No registration found for that code.");
   }
 
   const filtered = useMemo(() => {
@@ -255,9 +287,10 @@ export default function AdminDashboard({
       verified: registrations.filter((row) => row.verified_at).length,
       attendees: registrations.length,
       volunteers: volunteers.length,
+      students: students.length,
       shared: sharedEmails,
     };
-  }, [registrations, volunteers, today]);
+  }, [registrations, volunteers, students, today]);
 
   const sorted = useMemo(() => {
     const rows = [...filtered];
@@ -292,6 +325,11 @@ export default function AdminDashboard({
 
     if (activeSheet === "volunteer") {
       downloadVolunteerCsv(volunteers, search, volunteerSortBy);
+      return;
+    }
+
+    if (activeSheet === "student") {
+      downloadStudentCsv(students, search, studentSortBy);
       return;
     }
 
@@ -362,7 +400,9 @@ export default function AdminDashboard({
                 ? "Choose a sheet below to view registrations."
                 : activeSheet === "attendee"
                   ? "Enter a registration code to look up the attendee instantly."
-                  : "Review the people who applied to help at the event."}
+                  : activeSheet === "volunteer"
+                    ? "Review the people who applied to help at the event."
+                    : "Browse registered students by school."}
             </p>
           </div>
           <div className="oytf-admin-header-actions">
@@ -459,6 +499,30 @@ export default function AdminDashboard({
           <div><strong>{stats.verified}</strong><span>Verified on site</span></div>
         </div>
 
+        <section className="oytf-admin-verify mt-10">
+          <div>
+            <h2>FIND A REGISTRATION</h2>
+            <p>
+              Type or paste any code to find an attendee, volunteer or student.
+            </p>
+          </div>
+          <form className="oytf-admin-verify-actions" onSubmit={handleLookup}>
+            <input
+              type="text"
+              value={codeInput}
+              placeholder="OYTF-2026-0091 · OYTFV-2026-0001 · OYTFS-2026-0001"
+              aria-label="Registration code"
+              onChange={(event) => setCodeInput(event.target.value)}
+            />
+            <button type="submit" className="oytf-button">
+              FIND <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+          {lookupError && (
+            <p className="oytf-admin-error" role="alert">{lookupError}</p>
+          )}
+        </section>
+
         <div className="oytf-admin-sheet-picker" role="group" aria-label="Choose a sheet">
           <button
             type="button"
@@ -489,6 +553,18 @@ export default function AdminDashboard({
               </em>
             )}
           </button>
+          <button
+            type="button"
+            className={`oytf-admin-sheet-picker__button ${activeSheet === "student" ? "is-active" : ""}`}
+            aria-pressed={activeSheet === "student"}
+            onClick={() => openSheet("student")}
+          >
+            <span className="oytf-admin-sheet-picker__label">STUDENT SHEET</span>
+            <strong>{stats.students}</strong>
+            <span className="oytf-admin-sheet-picker__note">
+              Student directory · click to open
+            </span>
+          </button>
         </div>
 
         {activeSheet && searchOpen && (
@@ -501,39 +577,19 @@ export default function AdminDashboard({
               placeholder={
                 activeSheet === "attendee"
                   ? "Search name, email, phone or code…"
-                  : "Search code, name, email, WhatsApp, team or skill…"
+                  : activeSheet === "volunteer"
+                    ? "Search code, name, email, WhatsApp, team or skill…"
+                    : "Search name, school, number or code…"
               }
               onChange={(event) => setSearch(event.target.value)}
             />
             <span>
               {activeSheet === "attendee"
                 ? `${filtered.length} of ${registrations.length} rows`
-                : `${filterVolunteerRows(volunteers, search).length} of ${volunteers.length} rows`}
+                : activeSheet === "volunteer"
+                  ? `${filterVolunteerRows(volunteers, search).length} of ${volunteers.length} rows`
+                  : `${filterStudentRows(students, search).length} of ${students.length} rows`}
             </span>
-          </section>
-        )}
-
-        {activeSheet === "attendee" && (
-          <section className="oytf-admin-verify mt-10">
-            <div>
-              <h2>FIND A REGISTRATION</h2>
-              <p>Type or paste a code to see the matching attendee.</p>
-            </div>
-            <form className="oytf-admin-verify-actions" onSubmit={handleLookup}>
-              <input
-                type="text"
-                value={codeInput}
-                placeholder="OYTF-2026-0091"
-                aria-label="Registration code"
-                onChange={(event) => setCodeInput(event.target.value)}
-              />
-              <button type="submit" className="oytf-button">
-                FIND <span aria-hidden="true">↗</span>
-              </button>
-            </form>
-            {lookupError && (
-              <p className="oytf-admin-error" role="alert">{lookupError}</p>
-            )}
           </section>
         )}
 
@@ -601,9 +657,16 @@ export default function AdminDashboard({
             sortBy={volunteerSortBy}
             onSortChange={setVolunteerSortBy}
           />
+        ) : activeSheet === "student" ? (
+          <StudentSheet
+            students={students}
+            search={search}
+            sortBy={studentSortBy}
+            onSortChange={setStudentSortBy}
+          />
         ) : null}
 
-        {activeSheet === "attendee" && lookupResult && (
+        {lookupResult && (
           <div
             className="oytf-admin-modal-backdrop"
             role="presentation"
@@ -624,30 +687,78 @@ export default function AdminDashboard({
               >
                 ×
               </button>
-              <span className="oytf-admin-eyebrow">REGISTRATION FOUND</span>
-              <h2 id="lookup-title">{lookupResult.full_name}</h2>
-              <p className="oytf-admin-modal-code">{lookupResult.verification_code}</p>
+              <span className="oytf-admin-eyebrow">
+                {lookupResult.kind === "attendee"
+                  ? "ATTENDEE REGISTRATION"
+                  : lookupResult.kind === "volunteer"
+                    ? "VOLUNTEER APPLICATION"
+                    : "STUDENT REGISTRATION"}
+              </span>
+              <h2 id="lookup-title">
+                {lookupResult.kind === "student"
+                  ? lookupResult.row.student_name
+                  : lookupResult.row.full_name}
+              </h2>
+              <p className="oytf-admin-modal-code">
+                {lookupResult.row.verification_code}
+              </p>
               <dl className="oytf-admin-modal-grid">
+                {lookupResult.kind === "attendee" && (
+                  <>
+                    <div>
+                      <dt>Email</dt>
+                      <dd>{lookupResult.row.email}</dd>
+                    </div>
+                    <div>
+                      <dt>Phone</dt>
+                      <dd>{lookupResult.row.phone}</dd>
+                    </div>
+                    <div>
+                      <dt>Status</dt>
+                      <dd>
+                        {lookupResult.row.verified_at ? "Verified" : "Not verified"}
+                      </dd>
+                    </div>
+                  </>
+                )}
+                {lookupResult.kind === "volunteer" && (
+                  <>
+                    <div>
+                      <dt>Email</dt>
+                      <dd>{lookupResult.row.email}</dd>
+                    </div>
+                    <div>
+                      <dt>WhatsApp</dt>
+                      <dd>{lookupResult.row.whatsapp}</dd>
+                    </div>
+                    <div>
+                      <dt>Team</dt>
+                      <dd>{lookupResult.row.team}</dd>
+                    </div>
+                  </>
+                )}
+                {lookupResult.kind === "student" && (
+                  <>
+                    <div>
+                      <dt>School</dt>
+                      <dd>{lookupResult.row.school}</dd>
+                    </div>
+                    <div>
+                      <dt>Student number</dt>
+                      <dd>{lookupResult.row.student_number}</dd>
+                    </div>
+                  </>
+                )}
                 <div>
-                  <dt>Email</dt>
-                  <dd>{lookupResult.email}</dd>
-                </div>
-                <div>
-                  <dt>Phone</dt>
-                  <dd>{lookupResult.phone}</dd>
-                </div>
-                <div>
-                  <dt>Registered</dt>
-                  <dd>{new Date(lookupResult.created_at).toLocaleString()}</dd>
-                </div>
-                <div>
-                  <dt>Status</dt>
-                  <dd>{lookupResult.verified_at ? "Verified" : "Not verified"}</dd>
+                  <dt>
+                    {lookupResult.kind === "student" ? "Added" : "Registered"}
+                  </dt>
+                  <dd>{new Date(lookupResult.row.created_at).toLocaleString()}</dd>
                 </div>
               </dl>
-              {lookupResult.additional_info && (
+              {lookupResult.kind === "attendee" && lookupResult.row.additional_info && (
                 <p className="oytf-admin-modal-note">
-                  {lookupResult.additional_info}
+                  {lookupResult.row.additional_info}
                 </p>
               )}
               <button

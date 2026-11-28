@@ -23,6 +23,13 @@ application receives a volunteer code (`OYTFV-2026-0001`), shown on the final
 step and in the volunteer sheet. The final step also links to the volunteer
 WhatsApp group.
 
+## Student directory
+
+The public `/students` page lists registered students from participating schools,
+linked from the home page. Each student has a registration code
+(`OYTFS-2026-0001`) that can be copied from the directory and looked up by an
+organiser in `/admin`.
+
 ## Manual attendee registration
 
 `/volunteer-admin` is now a password-protected manual registration portal. After
@@ -35,15 +42,19 @@ it.
 
 ## Admin dashboard
 
-`/admin` is protected by `ADMIN_PASSWORD`. It opens with the summary and two
-sheet boxes only; no registration table is shown until an Attendee or Volunteer
-box is clicked. Each sheet then has its own search, sort, detail popup and CSV
-export. Attendee code lookup stays in the attendee sheet, and both sheets show
-their verification codes.
+`/admin` is protected by `ADMIN_PASSWORD`. It opens with the summary, a general
+code finder, and three sheet boxes only; no registration table is shown until
+Attendee, Volunteer or Student is clicked. Each sheet then has its own search,
+sort, detail popup and CSV export, and every row shows its verification code.
 
-The headline total counts unique people by email across both sheets. If the same
-email appears in both attendee registrations and volunteer applications, it is
-counted once; the volunteer box shows how many of those overlaps exist.
+**FIND A REGISTRATION** is general: it recognises attendee (`OYTF-2026-####`),
+volunteer (`OYTFV-2026-####`) and student (`OYTFS-2026-####`) codes, no matter
+which sheet is open, and opens the matching person's details.
+
+The headline total counts unique people by email across the attendee and
+volunteer sheets. If the same email appears in both, it is counted once; the
+volunteer box shows how many of those overlaps exist. Student records have no
+email, so they do not affect that total.
 
 ### Setup
 
@@ -81,6 +92,7 @@ counted once; the volunteer box shows how many of those overlaps exist.
    ```bash
    psql "$DATABASE_URL" -f db/attendee_registrations.sql
    psql "$DATABASE_URL" -f db/volunteer_registrations.sql
+   psql "$DATABASE_URL" -f db/student_registrations.sql
    ```
 
 4. If the volunteer table already exists without codes, add them before using
@@ -90,10 +102,11 @@ counted once; the volunteer box shows how many of those overlaps exist.
    psql "$DATABASE_URL" -f db/volunteer_registrations_codes.sql
    ```
 
-5. Optional: import the existing `public/attendance.csv` registrations. The CSV
-   registration IDs become verification codes, and timestamps are interpreted as
-   Africa/Lagos local time. The import is idempotent and creates a backup table
-   before inserting rows.
+5. Optional: if you have a local `public/attendance.csv` export (CSV files in
+   `public/` are gitignored), import the registrations. The CSV registration IDs
+   become verification codes, and timestamps are interpreted as Africa/Lagos
+   local time. The import is idempotent and creates a backup table before
+   inserting rows.
 
    ```bash
    url=$(sed -n 's/^DATABASE_URL=//p' .env | head -n 1)
@@ -101,15 +114,23 @@ counted once; the volunteer box shows how many of those overlaps exist.
    psql "$url" -v ON_ERROR_STOP=1 -f db/import_attendance.sql
    ```
 
-6. Optional: import the exported volunteer applications from
-   `public/volunteer.csv`. The import adds missing codes, skips emails already
+6. Optional: with a local `public/volunteer.csv` export in place, import the
+   volunteer applications. The import adds missing codes, skips emails already
    in the table, and maps free-text skills into `other_skill`.
 
    ```bash
    npm run import:volunteers
    ```
 
-7. Start the app:
+7. Optional: with a local `public/schools.csv` export in place, import the
+   student directory. Each row gets a code, and duplicate school/number pairs
+   are skipped.
+
+   ```bash
+   npm run import:students
+   ```
+
+8. Start the app:
 
    ```bash
    npm run dev

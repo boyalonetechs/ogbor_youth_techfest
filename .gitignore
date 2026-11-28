@@ -34,6 +34,9 @@ yarn-error.log*
 .env*
 !.env.example
 
+# imported spreadsheets — never commit personal registration data
+/public/*.csv
+
 # vercel
 .vercel
 

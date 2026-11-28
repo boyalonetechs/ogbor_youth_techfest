@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "import:volunteers": "tsx scripts/import-volunteer-csv.ts"
+    "import:volunteers": "tsx scripts/import-volunteer-csv.ts",
+    "import:students": "tsx scripts/import-student-csv.ts"
   },
   "dependencies": {
     "lucide-react": "^1.69.0",
