@@ -50,6 +50,8 @@ type SortKey =
   | "code_asc"
   | "verified_first";
 
+const DEFAULT_CODE_VALUE = "OYTF-2026";
+
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: "created_desc", label: "Newest first" },
   { value: "created_asc", label: "Oldest first" },
@@ -120,7 +122,7 @@ export default function AdminDashboard({
   const [search, setSearch] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [selectedCode, setSelectedCode] = useState("");
-  const [codeInput, setCodeInput] = useState("");
+  const [codeInput, setCodeInput] = useState(DEFAULT_CODE_VALUE);
   const [sortBy, setSortBy] = useState<SortKey>("created_desc");
   const [lookupResult, setLookupResult] = useState<LookupResult | null>(null);
   const [lookupError, setLookupError] = useState("");
@@ -139,7 +141,7 @@ export default function AdminDashboard({
     setActiveSheet(sheet);
     setSearch("");
     setSearchOpen(false);
-    setCodeInput("");
+    setCodeInput(DEFAULT_CODE_VALUE);
     setLookupResult(null);
     setLookupError("");
     setSelectedCode("");
@@ -510,7 +512,7 @@ export default function AdminDashboard({
             <input
               type="text"
               value={codeInput}
-              placeholder="OYTF-2026-0091 · OYTFV-2026-0001 · OYTFS-2026-0001"
+              placeholder="OYTF-2026-0091"
               aria-label="Registration code"
               onChange={(event) => setCodeInput(event.target.value)}
             />
