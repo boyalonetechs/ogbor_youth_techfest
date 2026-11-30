@@ -205,8 +205,8 @@ export default function ManualRegistrationDashboard({
             <span className="oytf-admin-eyebrow">PRIVATE · MANUAL ENTRY</span>
             <h1>MANUAL REGISTRATION</h1>
             <p>
-              Add an attendee who registered off-site. Only the details needed
-              for entry are asked.
+              Add an attendee who registered off-site. Fill in whatever details
+              are available; every field is optional.
             </p>
           </div>
           <div className="oytf-admin-header-actions">
@@ -226,10 +226,11 @@ export default function ManualRegistrationDashboard({
         {result ? (
           <section className="oytf-manual-result" aria-live="polite">
             <span className="oytf-admin-eyebrow">REGISTRATION SAVED</span>
-            <h2>{result.fullName}</h2>
+            <h2>{result.fullName.trim() || "Attendee saved"}</h2>
             <p>
-              {result.fullName} is now in the attendee sheet. Give this code to
-              them for entry. No email is collected or sent from this portal.
+              The registration is now in the attendee sheet. Give this code to
+              the attendee for entry. No email is collected or sent from this
+              portal.
             </p>
             <div className="oytf-manual-code">
               <span>VERIFICATION CODE</span>
@@ -254,16 +255,17 @@ export default function ManualRegistrationDashboard({
               <div>
                 <h2>Attendee details</h2>
                 <p>
-                  The code is generated when you save. Unasked questions stay
-                  empty in the full registration record.
+                  Fill in whatever details you have. The code is generated when
+                  you save, and unasked questions stay empty in the full
+                  registration record.
                 </p>
               </div>
-              <span>6 questions</span>
+              <span>All fields optional</span>
             </div>
 
             <div className="oytf-manual-grid">
               <div className="oytf-manual-field oytf-manual-field--wide">
-                <label htmlFor="manual-fullName">Full name *</label>
+                <label htmlFor="manual-fullName">Full name</label>
                 <input
                   id="manual-fullName"
                   type="text"
@@ -277,7 +279,7 @@ export default function ManualRegistrationDashboard({
               </div>
 
               <div className="oytf-manual-field">
-                <label htmlFor="manual-phone">Phone number *</label>
+                <label htmlFor="manual-phone">Phone number</label>
                 <input
                   id="manual-phone"
                   type="tel"
@@ -291,7 +293,7 @@ export default function ManualRegistrationDashboard({
               </div>
 
               <div className="oytf-manual-field">
-                <label htmlFor="manual-ageRange">Age range *</label>
+                <label htmlFor="manual-ageRange">Age range</label>
                 <select
                   id="manual-ageRange"
                   value={values.ageRange}
@@ -299,7 +301,7 @@ export default function ManualRegistrationDashboard({
                   aria-invalid={Boolean(errors.ageRange)}
                   onChange={(event) => update("ageRange", event.target.value)}
                 >
-                  <option value="">Select an age range</option>
+                  <option value="">Not provided</option>
                   {ATTENDEE_OPTIONS.ageRanges.map((option) => (
                     <option key={option} value={option}>{option}</option>
                   ))}
@@ -308,7 +310,7 @@ export default function ManualRegistrationDashboard({
               </div>
 
               <div className="oytf-manual-field">
-                <label htmlFor="manual-residence">Where they live *</label>
+                <label htmlFor="manual-residence">Where they live</label>
                 <select
                   id="manual-residence"
                   value={values.residence}
@@ -316,7 +318,7 @@ export default function ManualRegistrationDashboard({
                   aria-invalid={Boolean(errors.residence)}
                   onChange={(event) => update("residence", event.target.value)}
                 >
-                  <option value="">Select a location</option>
+                  <option value="">Not provided</option>
                   {ATTENDEE_OPTIONS.residences.map((option) => (
                     <option key={option} value={option}>{option}</option>
                   ))}
@@ -325,7 +327,7 @@ export default function ManualRegistrationDashboard({
               </div>
 
               <div className="oytf-manual-field">
-                <label htmlFor="manual-description">How they describe themselves *</label>
+                <label htmlFor="manual-description">How they describe themselves</label>
                 <select
                   id="manual-description"
                   value={values.description}
@@ -333,7 +335,7 @@ export default function ManualRegistrationDashboard({
                   aria-invalid={Boolean(errors.description)}
                   onChange={(event) => update("description", event.target.value)}
                 >
-                  <option value="">Select a description</option>
+                  <option value="">Not provided</option>
                   {ATTENDEE_OPTIONS.descriptions.map((option) => (
                     <option key={option} value={option}>{option}</option>
                   ))}
@@ -343,7 +345,7 @@ export default function ManualRegistrationDashboard({
 
               {values.description === "Other" && (
                 <div className="oytf-manual-field">
-                  <label htmlFor="manual-otherDescription">Please describe *</label>
+                  <label htmlFor="manual-otherDescription">Please describe</label>
                   <input
                     id="manual-otherDescription"
                     type="text"
@@ -361,7 +363,7 @@ export default function ManualRegistrationDashboard({
               )}
 
               <div className="oytf-manual-field oytf-manual-field--wide">
-                <label htmlFor="manual-additionalInfo">Notes (optional)</label>
+                <label htmlFor="manual-additionalInfo">Notes</label>
                 <textarea
                   id="manual-additionalInfo"
                   rows={3}

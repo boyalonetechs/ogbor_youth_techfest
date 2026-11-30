@@ -1,10 +1,10 @@
 /**
  * The short attendee form used by the manual registration portal.
  *
- * These are the fields an organiser needs to register someone at the door:
- * their name, phone, who they are, and where they are from. Email is not
- * collected here, and the rest of the attendee questionnaire is left empty so
- * entry stays quick.
+ * Every field in the manual portal is optional so an organiser can save a
+ * registration with whatever details are available at the door. Email is not
+ * collected here, and unasked attendee questions are left empty so entry stays
+ * quick. Supplied values are still checked for an allowed format/option.
  */
 
 import { ATTENDEE_OPTIONS } from "@/lib/attendee";
@@ -69,18 +69,8 @@ export function validateManualAttendeeForm(
 
   const errors: ManualAttendeeFieldErrors = {};
 
-  const requiredFields: readonly (keyof ManualAttendeeFormValues)[] = [
-    "fullName",
-    "phone",
-    "ageRange",
-    "residence",
-    "description",
-  ];
-
-  for (const field of requiredFields) {
-    if (!data[field]) errors[field] = "This field is required.";
-  }
-
+  // Nothing is compulsory. Only validate a field when the organiser supplied
+  // a value for it.
   if (data.phone) {
     const digits = data.phone.replace(/\D/g, "");
     if (!/^[+\d()\s-]+$/.test(data.phone) || digits.length < 7) {
@@ -100,10 +90,6 @@ export function validateManualAttendeeForm(
     if (data[key] && !allowed.includes(data[key])) {
       errors[key] = "Choose one of the listed options.";
     }
-  }
-
-  if (data.description === "Other" && !data.otherDescription) {
-    errors.otherDescription = "Please tell us how you would describe yourself.";
   }
 
   if (Object.keys(errors).length > 0) return { ok: false, errors };

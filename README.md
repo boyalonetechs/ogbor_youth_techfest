@@ -34,11 +34,12 @@ organiser in `/admin`.
 
 `/volunteer-admin` is now a password-protected manual registration portal. After
 signing in with `VOLUNTEER_ADMIN_PASSWORD`, an organiser can add an attendee
-using only the details needed at the door: name, phone, age range, location,
-how they describe themselves, and optional notes. Email is not collected here;
-the row is stored with a blank email and no email is sent. A verification code
-is generated immediately. The portal uses its own session cookie, so the
-attendee dashboard password cannot unlock it.
+with whatever details are available at the door. Every manual field is optional:
+name, phone, age range, location, how they describe themselves, and notes can all
+be left blank. Email is not collected here; the row is stored with a blank email
+and no email is sent. Unasked questions are saved as empty strings or neutral
+placeholders, and a verification code is generated immediately. The portal uses
+its own session cookie, so the attendee dashboard password cannot unlock it.
 
 ## Admin dashboard
 
