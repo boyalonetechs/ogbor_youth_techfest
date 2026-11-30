@@ -34,11 +34,11 @@ organiser in `/admin`.
 
 `/volunteer-admin` is now a password-protected manual registration portal. After
 signing in with `VOLUNTEER_ADMIN_PASSWORD`, an organiser can add an attendee
-using only the details needed at the door: name, email, phone, age range,
-location, how they describe themselves, and optional notes. It generates a
-verification code immediately and does not send an email from this portal.
-It uses its own session cookie, so the attendee dashboard password cannot unlock
-it.
+using only the details needed at the door: name, phone, age range, location,
+how they describe themselves, and optional notes. Email is not collected here;
+the row is stored with a blank email and no email is sent. A verification code
+is generated immediately. The portal uses its own session cookie, so the
+attendee dashboard password cannot unlock it.
 
 ## Admin dashboard
 
@@ -100,6 +100,13 @@ email, so they do not affect that total.
 
    ```bash
    psql "$DATABASE_URL" -f db/volunteer_registrations_codes.sql
+   ```
+
+   For an existing attendee table with the old full email unique index, apply
+   the manual-entry email change:
+
+   ```bash
+   psql "$DATABASE_URL" -f db/attendee_registrations_optional_email.sql
    ```
 
 5. Optional: if you have a local `public/attendance.csv` export (CSV files in
