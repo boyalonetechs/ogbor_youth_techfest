@@ -2,15 +2,15 @@
  * The short attendee form used by the manual registration portal.
  *
  * These are the fields an organiser needs to register someone at the door:
- * contact details, who they are, and where they are from. The rest of the
- * attendee questionnaire is left empty so entry stays quick.
+ * their name, phone, who they are, and where they are from. Email is not
+ * collected here, and the rest of the attendee questionnaire is left empty so
+ * entry stays quick.
  */
 
 import { ATTENDEE_OPTIONS } from "@/lib/attendee";
 
 export type ManualAttendeeFormValues = {
   fullName: string;
-  email: string;
   phone: string;
   ageRange: string;
   residence: string;
@@ -30,7 +30,6 @@ export type ManualAttendeeValidationResult =
 export function emptyManualAttendeeForm(): ManualAttendeeFormValues {
   return {
     fullName: "",
-    email: "",
     phone: "",
     ageRange: "",
     residence: "",
@@ -60,7 +59,6 @@ export function validateManualAttendeeForm(
 
   const data: ManualAttendeeFormValues = {
     fullName: readString(source, "fullName", 200),
-    email: readString(source, "email", 320).toLowerCase(),
     phone: readString(source, "phone", 40),
     ageRange: readString(source, "ageRange"),
     residence: readString(source, "residence"),
@@ -73,7 +71,6 @@ export function validateManualAttendeeForm(
 
   const requiredFields: readonly (keyof ManualAttendeeFormValues)[] = [
     "fullName",
-    "email",
     "phone",
     "ageRange",
     "residence",
@@ -82,10 +79,6 @@ export function validateManualAttendeeForm(
 
   for (const field of requiredFields) {
     if (!data[field]) errors[field] = "This field is required.";
-  }
-
-  if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-    errors.email = "Enter a valid email address.";
   }
 
   if (data.phone) {

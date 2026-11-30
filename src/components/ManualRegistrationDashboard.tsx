@@ -19,7 +19,6 @@ type ManualRegistrationDashboardProps = {
 
 type RegistrationResult = {
   fullName: string;
-  email: string;
   verificationCode: string;
 };
 
@@ -121,7 +120,6 @@ export default function ManualRegistrationDashboard({
       setErrors({});
       setResult({
         fullName: validation.data.fullName,
-        email: validation.data.email,
         verificationCode: data.verificationCode,
       });
       setCopied(false);
@@ -230,8 +228,8 @@ export default function ManualRegistrationDashboard({
             <span className="oytf-admin-eyebrow">REGISTRATION SAVED</span>
             <h2>{result.fullName}</h2>
             <p>
-              {result.email} is now in the attendee sheet. Give this code to the
-              attendee for entry. It was not emailed from this portal.
+              {result.fullName} is now in the attendee sheet. Give this code to
+              them for entry. No email is collected or sent from this portal.
             </p>
             <div className="oytf-manual-code">
               <span>VERIFICATION CODE</span>
@@ -260,7 +258,7 @@ export default function ManualRegistrationDashboard({
                   empty in the full registration record.
                 </p>
               </div>
-              <span>7 questions</span>
+              <span>6 questions</span>
             </div>
 
             <div className="oytf-manual-grid">
@@ -276,20 +274,6 @@ export default function ManualRegistrationDashboard({
                   onChange={(event) => update("fullName", event.target.value)}
                 />
                 {errors.fullName && <small role="alert">{errors.fullName}</small>}
-              </div>
-
-              <div className="oytf-manual-field">
-                <label htmlFor="manual-email">Email address *</label>
-                <input
-                  id="manual-email"
-                  type="email"
-                  value={values.email}
-                  autoComplete="email"
-                  className={FIELD_CLASS}
-                  aria-invalid={Boolean(errors.email)}
-                  onChange={(event) => update("email", event.target.value)}
-                />
-                {errors.email && <small role="alert">{errors.email}</small>}
               </div>
 
               <div className="oytf-manual-field">

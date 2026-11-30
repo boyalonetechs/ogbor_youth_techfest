@@ -22,25 +22,6 @@ function isUniqueViolation(error: unknown): boolean {
   );
 }
 
-function isEmailUniqueViolation(error: unknown): boolean {
-  if (!isUniqueViolation(error)) return false;
-  const constraint = (error as { constraint?: string }).constraint ?? "";
-  return constraint === "attendee_registrations_email_unique";
-}
-
-function duplicateEmailResponse() {
-  return Response.json(
-    {
-      ok: false,
-      error: "That email is already registered as an attendee.",
-      errors: {
-        email: "This email is already in the attendee sheet. Check the registration dashboard before adding another row.",
-      },
-    },
-    { status: 409 },
-  );
-}
-
 export async function POST(request: Request) {
   if (!isVolunteerAdminConfigured() || !isDatabaseConfigured()) {
     return Response.json(
@@ -74,7 +55,6 @@ export async function POST(request: Request) {
 
   const {
     fullName,
-    email,
     phone,
     ageRange,
     residence,
@@ -82,20 +62,6 @@ export async function POST(request: Request) {
     otherDescription,
     additionalInfo,
   } = result.data;
-
-  try {
-    const existing = await getPool().query(
-      `SELECT 1 FROM attendee_registrations WHERE lower(email) = lower($1) LIMIT 1`,
-      [email],
-    );
-    if (existing.rowCount) return duplicateEmailResponse();
-  } catch (error) {
-    console.error("Failed to check for duplicate attendee email:", error);
-    return Response.json(
-      { error: "We could not check the attendee list. Please try again." },
-      { status: 500 },
-    );
-  }
 
   const columns = [
     "verification_code",
@@ -124,12 +90,13 @@ export async function POST(request: Request) {
     "email_sent_note",
   ];
 
-  // Unasked attendee questions are saved as neutral placeholders so the row
-  // can still be opened and exported from the full registration sheet.
+  // Email is not collected by this portal, so it is stored blank. Unasked
+  // attendee questions are saved as neutral placeholders so the row can still
+  // be opened and exported from the full registration sheet.
   const values: unknown[] = [
     "", // verification code, filled below
     fullName,
-    email,
+    "",
     phone,
     ageRange,
     "Not provided",
@@ -150,7 +117,7 @@ export async function POST(request: Request) {
     "Not provided",
     "Not provided",
     additionalInfo,
-    "Manual entry — code not emailed",
+    "Manual entry — no email collected",
   ];
 
   const placeholders = values.map((_, index) => `$${index + 1}`).join(", ");
@@ -178,7 +145,7 @@ export async function POST(request: Request) {
           { status: 201 },
         );
       } catch (error) {
-        if (isEmailUniqueViolation(error)) return duplicateEmailResponse();
+        // Only the generated code can collide here; try again with a new one.
         if (isUniqueViolation(error)) continue;
         throw error;
       }
