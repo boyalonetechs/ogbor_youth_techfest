@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import type { VolunteerRegistration } from "@/lib/volunteer-registrations";
 
 export type VolunteerSortKey =
@@ -122,6 +122,7 @@ type VolunteerSheetProps = {
   search: string;
   sortBy: VolunteerSortKey;
   onSortChange: (sortBy: VolunteerSortKey) => void;
+  onEdit: (record: VolunteerRegistration) => void;
 };
 
 export default function VolunteerSheet({
@@ -129,15 +130,12 @@ export default function VolunteerSheet({
   search,
   sortBy,
   onSortChange,
+  onEdit,
 }: VolunteerSheetProps) {
-  const [selectedId, setSelectedId] = useState<string | number | null>(null);
-
   const rows = useMemo(
     () => sortVolunteerRows(filterVolunteerRows(volunteers, search), sortBy),
     [volunteers, search, sortBy],
   );
-
-  const selected = volunteers.find((row) => row.id === selectedId) ?? null;
 
   return (
     <>
@@ -173,11 +171,7 @@ export default function VolunteerSheet({
             </thead>
             <tbody>
               {rows.map((row) => (
-                <tr
-                  key={row.id}
-                  className={row.id === selectedId ? "is-active" : ""}
-                  onClick={() => setSelectedId(row.id)}
-                >
+                <tr key={row.id} onClick={() => onEdit(row)}>
                   {VOLUNTEER_COLUMNS.map((column) => (
                     <td key={column.key}>{displayVolunteerValue(row[column.key])}</td>
                   ))}
@@ -190,88 +184,6 @@ export default function VolunteerSheet({
           )}
         </div>
       </div>
-
-      {selected && (
-        <div
-          className="oytf-admin-modal-backdrop"
-          role="presentation"
-          onClick={() => setSelectedId(null)}
-        >
-          <div
-            className="oytf-admin-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="volunteer-detail-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="oytf-admin-modal-close"
-              aria-label="Close volunteer details"
-              onClick={() => setSelectedId(null)}
-            >
-              ×
-            </button>
-            <span className="oytf-admin-eyebrow">VOLUNTEER APPLICATION</span>
-            <h2 id="volunteer-detail-title">{selected.full_name}</h2>
-            <p className="oytf-admin-modal-code">{selected.verification_code}</p>
-            <dl className="oytf-admin-modal-grid">
-              <div>
-                <dt>Email</dt>
-                <dd>{selected.email}</dd>
-              </div>
-              <div>
-                <dt>WhatsApp</dt>
-                <dd>{selected.whatsapp}</dd>
-              </div>
-              <div>
-                <dt>T-shirt</dt>
-                <dd>{selected.shirt_size}</dd>
-              </div>
-              <div>
-                <dt>Team</dt>
-                <dd>{selected.team}</dd>
-              </div>
-              <div>
-                <dt>Team flexibility</dt>
-                <dd>{selected.reassignment}</dd>
-              </div>
-              <div>
-                <dt>Skills</dt>
-                <dd>{selected.skills.join("; ")}</dd>
-              </div>
-              {selected.other_skill && (
-                <div>
-                  <dt>Other skill</dt>
-                  <dd>{selected.other_skill}</dd>
-                </div>
-              )}
-              <div>
-                <dt>Skill level</dt>
-                <dd>{selected.skill_level}</dd>
-              </div>
-              <div>
-                <dt>Previous volunteering</dt>
-                <dd>{selected.previous_volunteering}</dd>
-              </div>
-              <div>
-                <dt>Applied</dt>
-                <dd>{new Date(selected.created_at).toLocaleString()}</dd>
-              </div>
-            </dl>
-            {selected.previous_details && (
-              <p className="oytf-admin-modal-note">{selected.previous_details}</p>
-            )}
-            <button
-              type="button"
-              className="oytf-button oytf-button--outline"
-              onClick={() => setSelectedId(null)}
-            >
-              CLOSE
-            </button>
-          </div>
-        </div>
-      )}
     </>
   );
 }

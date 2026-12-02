@@ -46,7 +46,14 @@ its own session cookie, so the attendee dashboard password cannot unlock it.
 `/admin` is protected by `ADMIN_PASSWORD`. It opens with the summary, a general
 code finder, and three sheet boxes only; no registration table is shown until
 Attendee, Volunteer or Student is clicked. Each sheet then has its own search,
-sort, detail popup and CSV export, and every row shows its verification code.
+sort, edit popup and CSV export, and every row shows its verification code.
+
+Clicking any row in the attendee, volunteer or student sheet opens an editor
+with that record's saved details. The organiser can change the allowed fields
+and save them back to the database, or permanently delete the record after
+confirming the inline warning. Verification codes and database IDs are never
+editable. The same actions are available from the code finder's result popup
+through **EDIT / DELETE**.
 
 **FIND A REGISTRATION** is general: it recognises attendee (`OYTF-2026-####`),
 volunteer (`OYTFV-2026-####`) and student (`OYTFS-2026-####`) codes, no matter

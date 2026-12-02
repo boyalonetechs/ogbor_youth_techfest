@@ -16,6 +16,7 @@ import StudentSheet, {
   filterStudentRows,
   type StudentSortKey,
 } from "@/components/StudentSheet";
+import AdminRecordEditor from "@/components/AdminRecordEditor";
 import "./admin-dashboard.css";
 
 type AdminDashboardProps = {
@@ -33,6 +34,11 @@ type LookupResult =
   | { kind: "attendee"; row: Registration }
   | { kind: "volunteer"; row: VolunteerRegistration }
   | { kind: "student"; row: StudentRegistration };
+
+type EditingRecord =
+  | { kind: "attendee"; record: Registration }
+  | { kind: "volunteer"; record: VolunteerRegistration }
+  | { kind: "student"; record: StudentRegistration };
 
 type SendCodesSummary = {
   total: number;
@@ -143,6 +149,7 @@ export default function AdminDashboard({
   const [search, setSearch] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [selectedCode, setSelectedCode] = useState("");
+  const [editingRecord, setEditingRecord] = useState<EditingRecord | null>(null);
   const [codeInput, setCodeInput] = useState(DEFAULT_CODE_VALUE);
   const [sortBy, setSortBy] = useState<SortKey>("created_desc");
   const [lookupResult, setLookupResult] = useState<LookupResult | null>(null);
@@ -166,6 +173,7 @@ export default function AdminDashboard({
     setLookupResult(null);
     setLookupError("");
     setSelectedCode("");
+    setEditingRecord(null);
   }
 
   async function handleLogin(event: FormEvent<HTMLFormElement>) {
@@ -649,7 +657,10 @@ export default function AdminDashboard({
                   <tr
                     key={row.verification_code}
                     className={row.verification_code === selectedCode ? "is-active" : ""}
-                    onClick={() => setSelectedCode(row.verification_code)}
+                    onClick={() => {
+                      setSelectedCode(row.verification_code);
+                      setEditingRecord({ kind: "attendee", record: row });
+                    }}
                   >
                     {COLUMNS.map((column) => (
                       <td key={column.key}>
@@ -675,6 +686,7 @@ export default function AdminDashboard({
             search={search}
             sortBy={volunteerSortBy}
             onSortChange={setVolunteerSortBy}
+            onEdit={(record) => setEditingRecord({ kind: "volunteer", record })}
           />
         ) : activeSheet === "student" ? (
           <StudentSheet
@@ -682,6 +694,7 @@ export default function AdminDashboard({
             search={search}
             sortBy={studentSortBy}
             onSortChange={setStudentSortBy}
+            onEdit={(record) => setEditingRecord({ kind: "student", record })}
           />
         ) : null}
 
@@ -780,15 +793,51 @@ export default function AdminDashboard({
                   {lookupResult.row.additional_info}
                 </p>
               )}
-              <button
-                type="button"
-                className="oytf-button oytf-button--outline"
-                onClick={() => setLookupResult(null)}
-              >
-                CLOSE
-              </button>
+              <div className="oytf-admin-edit-actions">
+                <button
+                  type="button"
+                  className="oytf-button"
+                  onClick={() => {
+                    setEditingRecord(
+                      lookupResult.kind === "attendee"
+                        ? { kind: "attendee", record: lookupResult.row }
+                        : lookupResult.kind === "volunteer"
+                          ? { kind: "volunteer", record: lookupResult.row }
+                          : { kind: "student", record: lookupResult.row },
+                    );
+                    setLookupResult(null);
+                  }}
+                >
+                  EDIT / DELETE
+                </button>
+                <button
+                  type="button"
+                  className="oytf-button oytf-button--outline"
+                  onClick={() => setLookupResult(null)}
+                >
+                  CLOSE
+                </button>
+              </div>
             </div>
           </div>
+        )}
+
+        {editingRecord && (
+          <AdminRecordEditor
+            key={`${editingRecord.kind}-${editingRecord.record.id}`}
+            kind={editingRecord.kind}
+            record={editingRecord.record}
+            onClose={() => setEditingRecord(null)}
+            onSaved={() => {
+              setEditingRecord(null);
+              router.refresh();
+            }}
+            onDeleted={() => {
+              setEditingRecord(null);
+              setSelectedCode("");
+              router.refresh();
+            }}
+          />
         )}
 
         {confirmSendCodes && (

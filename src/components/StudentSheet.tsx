@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import type { StudentRegistration } from "@/lib/student-registrations";
 
 export type StudentSortKey = "school_asc" | "name_asc" | "code_asc" | "number_asc";
@@ -109,6 +109,7 @@ type StudentSheetProps = {
   search: string;
   sortBy: StudentSortKey;
   onSortChange: (sortBy: StudentSortKey) => void;
+  onEdit: (record: StudentRegistration) => void;
 };
 
 export default function StudentSheet({
@@ -116,15 +117,12 @@ export default function StudentSheet({
   search,
   sortBy,
   onSortChange,
+  onEdit,
 }: StudentSheetProps) {
-  const [selectedId, setSelectedId] = useState<string | number | null>(null);
-
   const rows = useMemo(
     () => sortStudentRows(filterStudentRows(students, search), sortBy),
     [students, search, sortBy],
   );
-
-  const selected = students.find((row) => row.id === selectedId) ?? null;
 
   return (
     <>
@@ -160,11 +158,7 @@ export default function StudentSheet({
             </thead>
             <tbody>
               {rows.map((row) => (
-                <tr
-                  key={row.id}
-                  className={row.id === selectedId ? "is-active" : ""}
-                  onClick={() => setSelectedId(row.id)}
-                >
+                <tr key={row.id} onClick={() => onEdit(row)}>
                   {STUDENT_COLUMNS.map((column) => (
                     <td key={column.key}>
                       {displayStudentValue(row[column.key])}
@@ -179,55 +173,6 @@ export default function StudentSheet({
           )}
         </div>
       </div>
-
-      {selected && (
-        <div
-          className="oytf-admin-modal-backdrop"
-          role="presentation"
-          onClick={() => setSelectedId(null)}
-        >
-          <div
-            className="oytf-admin-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="student-detail-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="oytf-admin-modal-close"
-              aria-label="Close student details"
-              onClick={() => setSelectedId(null)}
-            >
-              ×
-            </button>
-            <span className="oytf-admin-eyebrow">STUDENT REGISTRATION</span>
-            <h2 id="student-detail-title">{selected.student_name}</h2>
-            <p className="oytf-admin-modal-code">{selected.verification_code}</p>
-            <dl className="oytf-admin-modal-grid">
-              <div>
-                <dt>School</dt>
-                <dd>{selected.school}</dd>
-              </div>
-              <div>
-                <dt>Student number</dt>
-                <dd>{selected.student_number}</dd>
-              </div>
-              <div>
-                <dt>Added</dt>
-                <dd>{new Date(selected.created_at).toLocaleString()}</dd>
-              </div>
-            </dl>
-            <button
-              type="button"
-              className="oytf-button oytf-button--outline"
-              onClick={() => setSelectedId(null)}
-            >
-              CLOSE
-            </button>
-          </div>
-        </div>
-      )}
     </>
   );
 }

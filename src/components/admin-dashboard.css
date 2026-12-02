@@ -629,6 +629,10 @@
   background: #fff;
 }
 
+.oytf-admin-sheet tbody tr {
+  cursor: pointer;
+}
+
 .oytf-admin-sheet tbody tr:nth-child(even) td {
   background: #fafaf7;
 }
@@ -757,6 +761,90 @@
   width: 100%;
   margin-top: 22px;
   justify-content: center;
+}
+
+/* Record editor */
+.oytf-admin-modal--editor {
+  width: min(100%, 760px);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+}
+
+.oytf-admin-modal--editor .oytf-admin-modal-note {
+  margin-bottom: 20px;
+}
+
+.oytf-admin-edit-form {
+  margin-top: 18px;
+}
+
+.oytf-admin-edit-input {
+  width: 100%;
+  border: 1px solid var(--oytf-line);
+  background: #fff;
+  padding: 10px 12px;
+  color: var(--oytf-ink);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.oytf-admin-edit-input:focus {
+  border-color: var(--oytf-green);
+}
+
+textarea.oytf-admin-edit-input {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.oytf-admin-edit-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  border-top: 1px solid var(--oytf-line);
+  padding-top: 18px;
+}
+
+.oytf-admin-modal .oytf-admin-edit-actions .oytf-button {
+  width: auto;
+  flex: 1 1 auto;
+  margin-top: 0;
+  justify-content: center;
+}
+
+.oytf-admin-delete-confirm {
+  margin-top: 22px;
+  border: 1px solid #a32020;
+  background: #fdf1f1;
+  padding: 16px 18px;
+}
+
+.oytf-admin-delete-confirm p {
+  margin: 0 0 12px;
+  color: #7d1a1a;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.oytf-admin-delete-confirm .oytf-admin-edit-actions {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.oytf-button--danger {
+  background: #a32020;
+  color: #fff;
+}
+
+.oytf-button--danger:hover {
+  background: #7d1a1a;
 }
 
 /* Bulk mail composer page */
