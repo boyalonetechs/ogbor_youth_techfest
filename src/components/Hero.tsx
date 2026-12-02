@@ -119,13 +119,6 @@ export default function Hero() {
             </Link>
 
             <Link
-              href="/students"
-              className="border-2 border-[#050B06] bg-transparent px-6 py-3 font-rounded text-base font-bold text-[#050B06] transition-colors duration-200 hover:bg-[#00592D] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00592D]"
-            >
-              Student directory
-            </Link>
-
-            <Link
               href="#programme"
               aria-label="Explore the programme"
               className="flex h-12 w-12 items-center justify-center bg-[#050B06] text-white transition-colors duration-200 hover:bg-[#00592D] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00592D]"

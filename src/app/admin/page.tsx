@@ -7,7 +7,6 @@ import AdminDashboard from "@/components/AdminDashboard";
 import { ADMIN_COOKIE, isAdminAuthenticated, isAdminConfigured } from "@/lib/admin-auth";
 import { isDatabaseConfigured } from "@/lib/db";
 import { getAttendeeRegistrations } from "@/lib/registrations";
-import { getStudentRegistrations } from "@/lib/student-registrations";
 import { getVolunteerRegistrations } from "@/lib/volunteer-registrations";
 import "@/components/landing/landing.css";
 
@@ -30,8 +29,6 @@ async function AdminContent() {
     configured && authenticated ? await getAttendeeRegistrations() : [];
   const volunteers =
     configured && authenticated ? await getVolunteerRegistrations() : [];
-  const students =
-    configured && authenticated ? await getStudentRegistrations() : [];
 
   const today = new Date().toISOString().slice(0, 10);
 
@@ -40,7 +37,6 @@ async function AdminContent() {
       key={authenticated ? "admin-in" : "admin-out"}
       initialRegistrations={registrations}
       initialVolunteers={volunteers}
-      initialStudents={students}
       configured={configured}
       authenticated={authenticated}
       today={today}

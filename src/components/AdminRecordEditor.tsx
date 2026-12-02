@@ -7,13 +7,9 @@ import {
   type AdminRecordKind,
 } from "@/lib/admin-records";
 import type { Registration } from "@/lib/registrations";
-import type { StudentRegistration } from "@/lib/student-registrations";
 import type { VolunteerRegistration } from "@/lib/volunteer-registrations";
 
-type AdminRecord =
-  | Registration
-  | VolunteerRegistration
-  | StudentRegistration;
+type AdminRecord = Registration | VolunteerRegistration;
 
 type AdminRecordEditorProps = {
   kind: AdminRecordKind;
@@ -26,7 +22,7 @@ type AdminRecordEditorProps = {
 const FIELD_CLASS = "oytf-admin-edit-input";
 
 function getRecordName(record: AdminRecord): string {
-  return "student_name" in record ? record.student_name : record.full_name;
+  return record.full_name;
 }
 
 function getFieldValue(record: AdminRecord, field: AdminRecordField): string {

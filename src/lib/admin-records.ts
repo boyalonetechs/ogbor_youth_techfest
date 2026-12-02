@@ -1,4 +1,4 @@
-export type AdminRecordKind = "attendee" | "volunteer" | "student";
+export type AdminRecordKind = "attendee" | "volunteer";
 
 export type AdminRecordFieldType =
   | "text"
@@ -55,13 +55,8 @@ export const ADMIN_RECORD_FIELDS: Record<
     { key: "other_skill", label: "Other skill", type: "text" },
     { key: "skill_level", label: "Skill level", type: "text" },
   ],
-  student: [
-    { key: "student_name", label: "Student name", type: "text" },
-    { key: "school", label: "School", type: "text" },
-    { key: "student_number", label: "Student number", type: "text" },
-  ],
 };
 
 export function isAdminRecordKind(value: unknown): value is AdminRecordKind {
-  return value === "attendee" || value === "volunteer" || value === "student";
+  return value === "attendee" || value === "volunteer";
 }

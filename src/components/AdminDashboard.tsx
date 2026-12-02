@@ -5,40 +5,31 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Registration } from "@/lib/registrations";
 import type { VolunteerRegistration } from "@/lib/volunteer-registrations";
-import type { StudentRegistration } from "@/lib/student-registrations";
 import VolunteerSheet, {
   downloadVolunteerCsv,
   filterVolunteerRows,
   type VolunteerSortKey,
 } from "@/components/VolunteerSheet";
-import StudentSheet, {
-  downloadStudentCsv,
-  filterStudentRows,
-  type StudentSortKey,
-} from "@/components/StudentSheet";
 import AdminRecordEditor from "@/components/AdminRecordEditor";
 import "./admin-dashboard.css";
 
 type AdminDashboardProps = {
   initialRegistrations: Registration[];
   initialVolunteers: VolunteerRegistration[];
-  initialStudents: StudentRegistration[];
   configured: boolean;
   authenticated: boolean;
   today: string;
 };
 
-type ActiveSheet = "attendee" | "volunteer" | "student";
+type ActiveSheet = "attendee" | "volunteer";
 
 type LookupResult =
   | { kind: "attendee"; row: Registration }
-  | { kind: "volunteer"; row: VolunteerRegistration }
-  | { kind: "student"; row: StudentRegistration };
+  | { kind: "volunteer"; row: VolunteerRegistration };
 
 type EditingRecord =
   | { kind: "attendee"; record: Registration }
-  | { kind: "volunteer"; record: VolunteerRegistration }
-  | { kind: "student"; record: StudentRegistration };
+  | { kind: "volunteer"; record: VolunteerRegistration };
 
 type SendCodesSummary = {
   total: number;
@@ -131,7 +122,6 @@ function countDistinctPeople(names: string[]): number {
 export default function AdminDashboard({
   initialRegistrations,
   initialVolunteers,
-  initialStudents,
   configured,
   authenticated,
   today,
@@ -141,11 +131,9 @@ export default function AdminDashboard({
   const [loginError, setLoginError] = useState("");
   const registrations = initialRegistrations;
   const volunteers = initialVolunteers;
-  const students = initialStudents;
   const [activeSheet, setActiveSheet] = useState<ActiveSheet | null>(null);
   const [volunteerSortBy, setVolunteerSortBy] =
     useState<VolunteerSortKey>("created_desc");
-  const [studentSortBy, setStudentSortBy] = useState<StudentSortKey>("school_asc");
   const [search, setSearch] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [selectedCode, setSelectedCode] = useState("");
@@ -264,15 +252,6 @@ export default function AdminDashboard({
       return;
     }
 
-    const student = students.find(
-      (row) => row.verification_code.toUpperCase() === cleanCode,
-    );
-    if (student) {
-      setLookupResult({ kind: "student", row: student });
-      setLookupError("");
-      return;
-    }
-
     setLookupResult(null);
     setLookupError("No registration found for that code.");
   }
@@ -314,10 +293,9 @@ export default function AdminDashboard({
       verified: registrations.filter((row) => row.verified_at).length,
       attendees: registrations.length,
       volunteers: volunteers.length,
-      students: students.length,
       shared: sharedNames,
     };
-  }, [registrations, volunteers, students, today]);
+  }, [registrations, volunteers, today]);
 
   const sorted = useMemo(() => {
     const rows = [...filtered];
@@ -352,11 +330,6 @@ export default function AdminDashboard({
 
     if (activeSheet === "volunteer") {
       downloadVolunteerCsv(volunteers, search, volunteerSortBy);
-      return;
-    }
-
-    if (activeSheet === "student") {
-      downloadStudentCsv(students, search, studentSortBy);
       return;
     }
 
@@ -427,9 +400,7 @@ export default function AdminDashboard({
                 ? "Choose a sheet below to view registrations."
                 : activeSheet === "attendee"
                   ? "Enter a registration code to look up the attendee instantly."
-                  : activeSheet === "volunteer"
-                    ? "Review the people who applied to help at the event."
-                    : "Browse registered students by school."}
+                  : "Review the people who applied to help at the event."}
             </p>
           </div>
           <div className="oytf-admin-header-actions">
@@ -530,7 +501,7 @@ export default function AdminDashboard({
           <div>
             <h2>FIND A REGISTRATION</h2>
             <p>
-              Type or paste any code to find an attendee, volunteer or student.
+              Type or paste any code to find an attendee or volunteer.
             </p>
           </div>
           <form className="oytf-admin-verify-actions" onSubmit={handleLookup}>
@@ -580,18 +551,6 @@ export default function AdminDashboard({
               </em>
             )}
           </button>
-          <button
-            type="button"
-            className={`oytf-admin-sheet-picker__button ${activeSheet === "student" ? "is-active" : ""}`}
-            aria-pressed={activeSheet === "student"}
-            onClick={() => openSheet("student")}
-          >
-            <span className="oytf-admin-sheet-picker__label">STUDENT SHEET</span>
-            <strong>{stats.students}</strong>
-            <span className="oytf-admin-sheet-picker__note">
-              Student directory · click to open
-            </span>
-          </button>
         </div>
 
         {activeSheet && searchOpen && (
@@ -604,18 +563,14 @@ export default function AdminDashboard({
               placeholder={
                 activeSheet === "attendee"
                   ? "Search name, email, phone or code…"
-                  : activeSheet === "volunteer"
-                    ? "Search code, name, email, WhatsApp, team or skill…"
-                    : "Search name, school, number or code…"
+                  : "Search code, name, email, WhatsApp, team or skill…"
               }
               onChange={(event) => setSearch(event.target.value)}
             />
             <span>
               {activeSheet === "attendee"
                 ? `${filtered.length} of ${registrations.length} rows`
-                : activeSheet === "volunteer"
-                  ? `${filterVolunteerRows(volunteers, search).length} of ${volunteers.length} rows`
-                  : `${filterStudentRows(students, search).length} of ${students.length} rows`}
+                : `${filterVolunteerRows(volunteers, search).length} of ${volunteers.length} rows`}
             </span>
           </section>
         )}
@@ -688,14 +643,6 @@ export default function AdminDashboard({
             onSortChange={setVolunteerSortBy}
             onEdit={(record) => setEditingRecord({ kind: "volunteer", record })}
           />
-        ) : activeSheet === "student" ? (
-          <StudentSheet
-            students={students}
-            search={search}
-            sortBy={studentSortBy}
-            onSortChange={setStudentSortBy}
-            onEdit={(record) => setEditingRecord({ kind: "student", record })}
-          />
         ) : null}
 
         {lookupResult && (
@@ -722,15 +669,9 @@ export default function AdminDashboard({
               <span className="oytf-admin-eyebrow">
                 {lookupResult.kind === "attendee"
                   ? "ATTENDEE REGISTRATION"
-                  : lookupResult.kind === "volunteer"
-                    ? "VOLUNTEER APPLICATION"
-                    : "STUDENT REGISTRATION"}
+                  : "VOLUNTEER APPLICATION"}
               </span>
-              <h2 id="lookup-title">
-                {lookupResult.kind === "student"
-                  ? lookupResult.row.student_name
-                  : lookupResult.row.full_name}
-              </h2>
+              <h2 id="lookup-title">{lookupResult.row.full_name}</h2>
               <p className="oytf-admin-modal-code">
                 {lookupResult.row.verification_code}
               </p>
@@ -769,22 +710,8 @@ export default function AdminDashboard({
                     </div>
                   </>
                 )}
-                {lookupResult.kind === "student" && (
-                  <>
-                    <div>
-                      <dt>School</dt>
-                      <dd>{lookupResult.row.school}</dd>
-                    </div>
-                    <div>
-                      <dt>Student number</dt>
-                      <dd>{lookupResult.row.student_number}</dd>
-                    </div>
-                  </>
-                )}
                 <div>
-                  <dt>
-                    {lookupResult.kind === "student" ? "Added" : "Registered"}
-                  </dt>
+                  <dt>Registered</dt>
                   <dd>{new Date(lookupResult.row.created_at).toLocaleString()}</dd>
                 </div>
               </dl>
@@ -801,9 +728,7 @@ export default function AdminDashboard({
                     setEditingRecord(
                       lookupResult.kind === "attendee"
                         ? { kind: "attendee", record: lookupResult.row }
-                        : lookupResult.kind === "volunteer"
-                          ? { kind: "volunteer", record: lookupResult.row }
-                          : { kind: "student", record: lookupResult.row },
+                        : { kind: "volunteer", record: lookupResult.row },
                     );
                     setLookupResult(null);
                   }}

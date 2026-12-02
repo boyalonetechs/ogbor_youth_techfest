@@ -11,7 +11,6 @@ import { getPool } from "@/lib/db";
 const TABLES: Record<AdminRecordKind, string> = {
   attendee: "attendee_registrations",
   volunteer: "volunteer_registrations",
-  student: "student_registrations",
 };
 
 type RecordBody = {

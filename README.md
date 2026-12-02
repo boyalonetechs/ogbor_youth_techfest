@@ -23,13 +23,6 @@ application receives a volunteer code (`OYTFV-2026-0001`), shown on the final
 step and in the volunteer sheet. The final step also links to the volunteer
 WhatsApp group.
 
-## Student directory
-
-The public `/students` page lists registered students from participating schools,
-linked from the home page. Each student has a registration code
-(`OYTFS-2026-0001`) that can be copied from the directory and looked up by an
-organiser in `/admin`.
-
 ## Manual attendee registration
 
 `/volunteer-admin` is now a password-protected manual registration portal. After
@@ -44,26 +37,25 @@ its own session cookie, so the attendee dashboard password cannot unlock it.
 ## Admin dashboard
 
 `/admin` is protected by `ADMIN_PASSWORD`. It opens with the summary, a general
-code finder, and three sheet boxes only; no registration table is shown until
-Attendee, Volunteer or Student is clicked. Each sheet then has its own search,
-sort, edit popup and CSV export, and every row shows its verification code.
+code finder, and two sheet boxes only; no registration table is shown until
+Attendee or Volunteer is clicked. Each sheet then has its own search, sort, edit
+popup and CSV export, and every row shows its verification code.
 
-Clicking any row in the attendee, volunteer or student sheet opens an editor
-with that record's saved details. The organiser can change the allowed fields
-and save them back to the database, or permanently delete the record after
-confirming the inline warning. Verification codes and database IDs are never
-editable. The same actions are available from the code finder's result popup
-through **EDIT / DELETE**.
+Clicking any row in the attendee or volunteer sheet opens an editor with that
+record's saved details. The organiser can change the allowed fields and save them
+back to the database, or permanently delete the record after confirming the
+inline warning. Verification codes and database IDs are never editable. The same
+actions are available from the code finder's result popup through
+**EDIT / DELETE**.
 
-**FIND A REGISTRATION** is general: it recognises attendee (`OYTF-2026-####`),
-volunteer (`OYTFV-2026-####`) and student (`OYTFS-2026-####`) codes, no matter
-which sheet is open, and opens the matching person's details.
+**FIND A REGISTRATION** is general: it recognises attendee (`OYTF-2026-####`) and
+volunteer (`OYTFV-2026-####`) codes, no matter which sheet is open, and opens
+the matching person's details.
 
 The headline total counts unique people by name across the attendee and
 volunteer sheets. If the same name appears in both, it is counted once; the
 volunteer box shows how many of those overlaps exist. Blank manual names are
-counted individually rather than merged, and student records do not affect that
-total.
+counted individually rather than merged.
 
 ### Setup
 
@@ -138,15 +130,7 @@ total.
    npm run import:volunteers
    ```
 
-7. Optional: with a local `public/schools.csv` export in place, import the
-   student directory. Each row gets a code, and duplicate school/number pairs
-   are skipped.
-
-   ```bash
-   npm run import:students
-   ```
-
-8. Start the app:
+7. Start the app:
 
    ```bash
    npm run dev
