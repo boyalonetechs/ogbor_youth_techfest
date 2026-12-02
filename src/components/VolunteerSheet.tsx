@@ -164,16 +164,36 @@ export default function VolunteerSheet({
           <table>
             <thead>
               <tr>
+                <th className="oytf-admin-row-number">#</th>
                 {VOLUNTEER_COLUMNS.map((column) => (
-                  <th key={column.key}>{column.label}</th>
+                  <th
+                    key={column.key}
+                    className={
+                      column.key === "verification_code"
+                        ? "oytf-admin-code-cell"
+                        : undefined
+                    }
+                  >
+                    {column.label}
+                  </th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {rows.map((row) => (
+              {rows.map((row, index) => (
                 <tr key={row.id} onClick={() => onEdit(row)}>
+                  <td className="oytf-admin-row-number">{index + 1}</td>
                   {VOLUNTEER_COLUMNS.map((column) => (
-                    <td key={column.key}>{displayVolunteerValue(row[column.key])}</td>
+                    <td
+                      key={column.key}
+                      className={
+                        column.key === "verification_code"
+                          ? "oytf-admin-code-cell"
+                          : undefined
+                      }
+                    >
+                      {displayVolunteerValue(row[column.key])}
+                    </td>
                   ))}
                 </tr>
               ))}

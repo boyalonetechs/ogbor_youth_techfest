@@ -602,13 +602,23 @@ export default function AdminDashboard({
             <table>
               <thead>
                 <tr>
+                  <th className="oytf-admin-row-number">#</th>
                   {COLUMNS.map((column) => (
-                    <th key={column.key}>{column.label}</th>
+                    <th
+                      key={column.key}
+                      className={
+                        column.key === "verification_code"
+                          ? "oytf-admin-code-cell"
+                          : undefined
+                      }
+                    >
+                      {column.label}
+                    </th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {sheetRegistrations.map((row) => (
+                {sheetRegistrations.map((row, index) => (
                   <tr
                     key={row.verification_code}
                     className={row.verification_code === selectedCode ? "is-active" : ""}
@@ -617,8 +627,16 @@ export default function AdminDashboard({
                       setEditingRecord({ kind: "attendee", record: row });
                     }}
                   >
+                    <td className="oytf-admin-row-number">{index + 1}</td>
                     {COLUMNS.map((column) => (
-                      <td key={column.key}>
+                      <td
+                        key={column.key}
+                        className={
+                          column.key === "verification_code"
+                            ? "oytf-admin-code-cell"
+                            : undefined
+                        }
+                      >
                         {column.key === "verified_at" && row.verified_at ? (
                           <span className="oytf-admin-pill">Verified</span>
                         ) : (

@@ -611,8 +611,8 @@
   text-transform: uppercase;
 }
 
-.oytf-admin-sheet th:first-child,
-.oytf-admin-sheet td:first-child {
+.oytf-admin-sheet th.oytf-admin-code-cell,
+.oytf-admin-sheet td.oytf-admin-code-cell {
   position: sticky;
   left: 0;
   background: #fff;
@@ -620,13 +620,26 @@
   font-weight: 700;
 }
 
-.oytf-admin-sheet td:first-child {
+.oytf-admin-sheet td.oytf-admin-code-cell {
   z-index: 5;
 }
 
-.oytf-admin-sheet th:first-child {
+.oytf-admin-sheet th.oytf-admin-code-cell {
   z-index: 15;
   background: #fff;
+}
+
+.oytf-admin-sheet th.oytf-admin-row-number,
+.oytf-admin-sheet td.oytf-admin-row-number {
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
+  padding-right: 6px;
+  padding-left: 6px;
+  color: var(--oytf-muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  text-align: center;
 }
 
 .oytf-admin-sheet tbody tr {
@@ -644,8 +657,8 @@
 
 /* The sticky code column must stay opaque, otherwise scrolled text shows
    through it on hover and looks like the columns are overlapping. */
-.oytf-admin-sheet tbody tr:hover td:first-child,
-.oytf-admin-sheet tbody tr.is-active td:first-child {
+.oytf-admin-sheet tbody tr:hover td.oytf-admin-code-cell,
+.oytf-admin-sheet tbody tr.is-active td.oytf-admin-code-cell {
   z-index: 6;
   background: #e9f0ea;
 }
