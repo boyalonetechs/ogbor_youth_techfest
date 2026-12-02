@@ -52,10 +52,11 @@ sort, detail popup and CSV export, and every row shows its verification code.
 volunteer (`OYTFV-2026-####`) and student (`OYTFS-2026-####`) codes, no matter
 which sheet is open, and opens the matching person's details.
 
-The headline total counts unique people by email across the attendee and
-volunteer sheets. If the same email appears in both, it is counted once; the
-volunteer box shows how many of those overlaps exist. Student records have no
-email, so they do not affect that total.
+The headline total counts unique people by name across the attendee and
+volunteer sheets. If the same name appears in both, it is counted once; the
+volunteer box shows how many of those overlaps exist. Blank manual names are
+counted individually rather than merged, and student records do not affect that
+total.
 
 ### Setup
 

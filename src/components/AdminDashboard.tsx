@@ -101,6 +101,27 @@ function csvCell(value: Registration[keyof Registration]): string {
   return `"${text}"`;
 }
 
+function normalizeName(name: string): string {
+  return name.trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+function countDistinctPeople(names: string[]): number {
+  const uniqueNames = new Set<string>();
+  let blankNames = 0;
+
+  for (const name of names) {
+    const key = normalizeName(name);
+    if (!key) {
+      // Manual rows can have no name; each one is still a separate person.
+      blankNames += 1;
+      continue;
+    }
+    uniqueNames.add(key);
+  }
+
+  return uniqueNames.size + blankNames;
+}
+
 export default function AdminDashboard({
   initialRegistrations,
   initialVolunteers,
@@ -259,38 +280,34 @@ export default function AdminDashboard({
   }, [registrations, search]);
 
   const stats = useMemo(() => {
-    const attendeeEmails = new Set(
-      registrations.map((row) => row.email.trim().toLowerCase()).filter(Boolean),
+    const attendeeNames = registrations.map((row) => row.full_name);
+    const volunteerNames = volunteers.map((row) => row.full_name);
+
+    const attendeeNameSet = new Set(
+      attendeeNames.map(normalizeName).filter((name) => name.length > 0),
     );
-    const volunteerEmails = new Set(
-      volunteers.map((row) => row.email.trim().toLowerCase()).filter(Boolean),
+    const volunteerNameSet = new Set(
+      volunteerNames.map(normalizeName).filter((name) => name.length > 0),
     );
-    const uniqueEmails = new Set([...attendeeEmails, ...volunteerEmails]);
-    const sharedEmails = [...attendeeEmails].filter((email) =>
-      volunteerEmails.has(email),
+    const sharedNames = [...attendeeNameSet].filter((name) =>
+      volunteerNameSet.has(name),
     ).length;
 
-    const todayAttendeeEmails = new Set(
-      registrations
-        .filter((row) => today && row.created_at.startsWith(today))
-        .map((row) => row.email.trim().toLowerCase())
-        .filter(Boolean),
-    );
-    const todayVolunteerEmails = new Set(
-      volunteers
-        .filter((row) => today && row.created_at.startsWith(today))
-        .map((row) => row.email.trim().toLowerCase())
-        .filter(Boolean),
-    );
+    const todayAttendeeNames = registrations
+      .filter((row) => today && row.created_at.startsWith(today))
+      .map((row) => row.full_name);
+    const todayVolunteerNames = volunteers
+      .filter((row) => today && row.created_at.startsWith(today))
+      .map((row) => row.full_name);
 
     return {
-      total: uniqueEmails.size,
-      today: new Set([...todayAttendeeEmails, ...todayVolunteerEmails]).size,
+      total: countDistinctPeople([...attendeeNames, ...volunteerNames]),
+      today: countDistinctPeople([...todayAttendeeNames, ...todayVolunteerNames]),
       verified: registrations.filter((row) => row.verified_at).length,
       attendees: registrations.length,
       volunteers: volunteers.length,
       students: students.length,
-      shared: sharedEmails,
+      shared: sharedNames,
     };
   }, [registrations, volunteers, students, today]);
 
@@ -495,7 +512,7 @@ export default function AdminDashboard({
           <div>
             <strong>{stats.total}</strong>
             <span>Total registered people</span>
-            <small>Unique email across both sheets</small>
+            <small>Unique name across both sheets</small>
           </div>
           <div><strong>{stats.today}</strong><span>Registered today</span></div>
           <div><strong>{stats.verified}</strong><span>Verified on site</span></div>
