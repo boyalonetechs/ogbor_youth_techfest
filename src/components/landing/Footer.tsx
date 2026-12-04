@@ -30,7 +30,7 @@ export default function Footer() {
             ogboryouthtechfest@gmail.com 
           </a>
           <a href="tel:+2348063917367">
-            08063917367 
+            09012601449 
           </a>
           <small>
             Have questions or want to partner with us?

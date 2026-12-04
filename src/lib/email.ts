@@ -67,7 +67,7 @@ function buildRegistrationEmailPayload(
     "Join our WhatsApp community for updates and reminders:",
     WHATSAPP_COMMUNITY_URL,
     "",
-    "Questions? Contact us at 08063917367 or send an email to ogboryouthtechfest@gmail.com.",
+    "Questions? Contact us at 09012601449 or send an email to ogboryouthtechfest@gmail.com.",
     "",
     "We look forward to seeing you!",
     "",

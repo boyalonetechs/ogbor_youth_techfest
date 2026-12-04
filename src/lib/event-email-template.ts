@@ -187,7 +187,7 @@ export function buildEventEmailHtml({
               <p style="margin:0;font-family:${BODY_FONT};font-size:12px;line-height:1.8;color:${PAPER};">
                 <a href="mailto:ogboryouthtechfest@gmail.com" style="color:${SUN};text-decoration:underline;">ogboryouthtechfest@gmail.com</a>
                 <br />
-                <a href="tel:+2348063917367" style="color:${SUN};text-decoration:none;">08063917367</a>
+                <a href="tel:+2348063917367" style="color:${SUN};text-decoration:none;">09012601449</a>
               </p>
               <p style="margin:20px 0 0;font-family:${BODY_FONT};font-size:11px;color:${FOOTER_MUTED};">
                 © 2026 Ogbor Youth Tech Fest. All rights reserved.
