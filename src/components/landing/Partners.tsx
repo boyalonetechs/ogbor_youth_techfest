@@ -25,7 +25,7 @@ export default function Partners() {
       id="partners"
     >
       <SectionKicker
-        index="06"
+        index="07"
         label="BETTER TOGETHER"
         right="PARTNERSHIPS & SPONSORSHIP"
       />

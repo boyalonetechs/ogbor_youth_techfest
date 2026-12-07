@@ -2,7 +2,7 @@ import Link from "next/link";
 import SectionKicker from "./SectionKicker";
 
 const REGISTRATION_LINKS = {
-  attend: "/register/attend",
+  skillup: "https://forms.gle/FRke9uzKncEhu6xv6",
   volunteer: "/register/volunteer",
   exhibit: "https://forms.gle/F4cdQV1ChMa9Czj68",
 } as const;
@@ -22,17 +22,17 @@ type InvolvementCard = {
 
 const cards: InvolvementCard[] = [
   {
-    id: "attend",
-    index: "01 / ATTEND",
+    id: "skillup",
+    index: "01 / SKILL-UP",
     icon: "◎",
-    title: "Register to attend",
-    body: "Be part of 1,000 young people exploring technology, innovation and opportunities in the digital economy.",
+    title: "Register for Skill-Up",
+    body: "Join the eight-Saturday SKILL-UP Ogbor Hill programme and build one practical digital skill with hands-on training, projects and mentorship.",
     highlights: [
-      "Keynotes, panels & demonstrations",
-      "Digital skills & exhibitions",
-      "Networking & new connections",
+      "8 Saturdays of practical learning",
+      "Choose 1 of 6 digital skill tracks",
+      "Certificate, mentorship & opportunities",
     ],
-    cta: "Register to attend",
+    cta: "Register for Skill-Up",
     tone: "attend",
   },
   {
@@ -80,9 +80,9 @@ export default function GetInvolved() {
       <div className="mx-auto w-full max-w-[1120px]">
         <div className="[&>div]:border-black/20 [&>div]:text-black/65">
           <SectionKicker
-            index="05"
+            index="06"
             label="GET INVOLVED"
-            right="THREE WAYS TO BE PART OF IT"
+            right="MORE WAYS TO BE PART OF IT"
           />
         </div>
 
@@ -94,8 +94,8 @@ export default function GetInvolved() {
           </h2>
           <p className="mb-1 max-w-[360px] text-[13px] leading-[1.7] text-black/65">
             Whether you want to learn, contribute or showcase your work, there
-            is a place for you at Ogbor Youth Tech Fest 2026. Attendee and
-            volunteer registration are now open on this site.
+            is a place for you at Ogbor Youth Tech Fest 2026. Skill-Up and
+            volunteer registration are now open.
           </p>
         </div>
 
@@ -184,9 +184,14 @@ export default function GetInvolved() {
             </Link>
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
-            <Link href={REGISTRATION_LINKS.attend} className={OUTLINE_LINK}>
-              Attend form <span aria-hidden="true">↗</span>
-            </Link>
+            <a
+              href={REGISTRATION_LINKS.skillup}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={OUTLINE_LINK}
+            >
+              Skill-Up registration <span aria-hidden="true">↗</span>
+            </a>
             <Link href={REGISTRATION_LINKS.volunteer} className={OUTLINE_LINK}>
               Volunteer form <span aria-hidden="true">↗</span>
             </Link>

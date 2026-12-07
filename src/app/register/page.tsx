@@ -10,20 +10,20 @@ export const metadata: Metadata = {
 };
 
 const REGISTRATION_LINKS = {
-  attend: "/register/attend",
+  skillup: "https://forms.gle/FRke9uzKncEhu6xv6",
   volunteer: "/register/volunteer",
   exhibit: "https://forms.gle/F4cdQV1ChMa9Czj68",
 } as const;
 
 const options = [
   {
-    key: "attend",
-    index: "01 / ATTEND",
-    title: "Register to attend",
+    key: "skillup",
+    index: "01 / SKILL-UP",
+    title: "Register for Skill-Up",
     description:
-      "Be part of 1,000 young people exploring technology, innovation and opportunities in the digital economy.",
-    href: REGISTRATION_LINKS.attend,
-    cta: "Register to attend",
+      "Join SKILL-UP Ogbor Hill, an eight-Saturday practical training programme designed to help young people build marketable digital skills.",
+    href: REGISTRATION_LINKS.skillup,
+    cta: "Register for Skill-Up",
     tone: "oytf-involve-card--attend",
   },
   {
@@ -66,8 +66,8 @@ export default function RegisterPage() {
           </h1>
           <p>
             Choose how you want to be part of Ogbor Youth Tech Fest 2026.
-            Attendee and volunteer applications are completed right here; the
-            exhibitor option opens a short form.
+            Skill-Up registration opens the learner form, volunteer applications
+            are completed here, and the exhibitor option opens a short form.
           </p>
         </div>
 

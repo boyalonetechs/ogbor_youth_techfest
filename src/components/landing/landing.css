@@ -121,7 +121,8 @@
   color: var(--oytf-green);
 }
 
-.oytf-button {
+.oytf-button,
+.oytf a.oytf-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -143,8 +144,10 @@
     border-color 0.2s ease;
 }
 
-.oytf-button:hover {
+.oytf-button:hover,
+.oytf a.oytf-button:hover {
   background: #46483d;
+  color: #fff;
 }
 
 .oytf-button--outline {

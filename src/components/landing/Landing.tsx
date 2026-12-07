@@ -3,6 +3,7 @@ import About from "./About";
 import Objectives from "./Objectives";
 import Programme from "./Programme";
 import Experience from "./Experience";
+import SkillUp from "./SkillUp";
 import GetInvolved from "./GetInvolved";
 import Partners from "./Partners";
 import SaveTheDate from "./SaveTheDate";
@@ -16,6 +17,7 @@ export default function Landing() {
       <Objectives />
       <Programme />
       <Experience />
+      <SkillUp />
       <GetInvolved />
       <Partners />
       <SaveTheDate />

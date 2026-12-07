@@ -5,7 +5,7 @@ export default function Faq() {
   return (
     <section className="oytf-section oytf-faq" id="faq">
       <SectionKicker
-        index="07"
+        index="08"
         label="GOOD TO KNOW"
         right="QUESTIONS, ANSWERED"
       />
