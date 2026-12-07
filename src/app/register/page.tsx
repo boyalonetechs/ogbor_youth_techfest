@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const REGISTRATION_LINKS = {
-  skillup: "https://forms.gle/FRke9uzKncEhu6xv6",
+  skillup: "/skill-up/register",
   volunteer: "/register/volunteer",
   exhibit: "https://forms.gle/F4cdQV1ChMa9Czj68",
 } as const;

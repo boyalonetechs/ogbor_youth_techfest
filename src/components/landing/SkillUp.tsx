@@ -1,8 +1,6 @@
 import Link from "next/link";
 import SectionKicker from "./SectionKicker";
 
-const LEARNER_REGISTRATION_URL = "https://forms.gle/FRke9uzKncEhu6xv6";
-
 const tracks = [
   "Digital Marketing",
   "Graphic Design",
@@ -77,14 +75,9 @@ export default function SkillUp() {
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            <a
-              href={LEARNER_REGISTRATION_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="oytf-button"
-            >
+            <Link href="/skill-up/register" className="oytf-button">
               REGISTER AS A LEARNER <span aria-hidden="true">↗</span>
-            </a>
+            </Link>
             <Link href="/skill-up" className="oytf-button oytf-button--outline">
               LEARN MORE <span aria-hidden="true">→</span>
             </Link>

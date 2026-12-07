@@ -10,8 +10,6 @@ export const metadata: Metadata = {
     "SKILL-UP Ogbor Hill is an eight-Saturday digital empowerment programme empowering 1,000 young people with practical digital skills and opportunities.",
 };
 
-const LEARNER_REGISTRATION_URL = "https://forms.gle/FRke9uzKncEhu6xv6";
-
 const tracks = [
   {
     name: "Digital Marketing",
@@ -50,23 +48,22 @@ const structure = [
 
 const dates = [
   {
-    date: "5 December 2026",
+    date: "January 2027",
     title: "Programme commencement",
     detail: "Programme commencement and first training Saturday.",
   },
   {
-    date: "December 2026 – February 2027",
+    date: "January 2027 – February 2027",
     title: "Training period",
     detail:
       "Eight Saturdays of practical training, with a Christmas/New Year break as necessary.",
   },
   {
-    date: "20 February 2027",
+    date: "February 2027",
     title: "Programme closing",
     detail: "Programme closing, final assessment and project presentations.",
   },
 ];
-
 
 const participationRequirements = [
   "Be available for the eight Saturday training sessions.",
@@ -112,14 +109,9 @@ export default function SkillUpPage() {
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href={LEARNER_REGISTRATION_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="oytf-button"
-                >
+                <Link href="/skill-up/register" className="oytf-button">
                   REGISTER AS A LEARNER <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -134,7 +126,10 @@ export default function SkillUpPage() {
                   { label: "Duration", value: "8 Saturdays" },
                   { label: "Participation fee", value: "₦20,000" },
                 ].map((item) => (
-                  <div key={item.label} className="border-t border-black/15 pt-3">
+                  <div
+                    key={item.label}
+                    className="border-t border-black/15 pt-3"
+                  >
                     <p className="m-0 text-[8px] font-black uppercase tracking-[0.12em] text-black/50">
                       {item.label}
                     </p>
@@ -190,7 +185,10 @@ export default function SkillUpPage() {
         </div>
       </section>
 
-      <section className="border-y border-black/15 bg-[#f7f5ea] px-[5%] py-[88px]" id="tracks">
+      <section
+        className="border-y border-black/15 bg-[#f7f5ea] px-[5%] py-[88px]"
+        id="tracks"
+      >
         <div className="mx-auto w-full max-w-[1120px]">
           <div className="oytf-kicker">
             <span>02 / LEARNING TRACKS</span>
@@ -222,7 +220,10 @@ export default function SkillUpPage() {
               </thead>
               <tbody>
                 {tracks.map((track, index) => (
-                  <tr key={track.name} className={index % 2 === 0 ? "bg-white" : "bg-[#fbfaf4]"}>
+                  <tr
+                    key={track.name}
+                    className={index % 2 === 0 ? "bg-white" : "bg-[#fbfaf4]"}
+                  >
                     <td className="border-t border-black/10 px-5 py-4 text-[14px] font-extrabold text-brand-ink">
                       {track.name}
                     </td>
@@ -255,7 +256,9 @@ export default function SkillUpPage() {
                   key={item}
                   className="flex gap-4 border-t border-black/15 py-4 text-[14px] leading-[1.7] text-black/72"
                 >
-                  <span className="mt-0.5 text-brand-forest" aria-hidden="true">●</span>
+                  <span className="mt-0.5 text-brand-forest" aria-hidden="true">
+                    ●
+                  </span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -295,7 +298,6 @@ export default function SkillUpPage() {
           </div>
         </div>
       </section>
-
 
       <section className="oytf-section">
         <div className="mx-auto grid w-full max-w-[1120px] gap-8 lg:grid-cols-[0.9fr_1.1fr]">
@@ -400,14 +402,9 @@ export default function SkillUpPage() {
                 <p className="mb-4 text-[12px] font-black uppercase tracking-[0.08em] text-brand-forest">
                   Participation fee: ₦20,000
                 </p>
-                <a
-                  href={LEARNER_REGISTRATION_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="oytf-button"
-                >
+                <Link href="/skill-up/register" className="oytf-button">
                   LEARNER REGISTRATION <span aria-hidden="true">↗</span>
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -418,11 +415,17 @@ export default function SkillUpPage() {
         <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-4 text-[12px] text-black/65">
           <p className="m-0">
             Questions? Email{" "}
-            <a className="font-bold underline decoration-black/25 underline-offset-4" href="mailto:ogboryouthtechfest@gmail.com">
+            <a
+              className="font-bold underline decoration-black/25 underline-offset-4"
+              href="mailto:ogboryouthtechfest@gmail.com"
+            >
               ogboryouthtechfest@gmail.com
             </a>
           </p>
-          <Link className="font-bold underline decoration-black/25 underline-offset-4" href="/">
+          <Link
+            className="font-bold underline decoration-black/25 underline-offset-4"
+            href="/"
+          >
             Back to home
           </Link>
         </div>

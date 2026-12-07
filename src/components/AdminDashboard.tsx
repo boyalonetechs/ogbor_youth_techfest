@@ -438,6 +438,9 @@ export default function AdminDashboard({
             <Link href="/volunteer-admin" className="oytf-button oytf-button--outline">
               MANUAL ENTRY <span aria-hidden="true">＋</span>
             </Link>
+            <Link href="/admin/skill-up" className="oytf-button oytf-button--outline">
+              SKILL-UP <span aria-hidden="true">↗</span>
+            </Link>
             <a href="/admin/compose" className="oytf-button oytf-button--outline">
               COMPOSE EMAIL <span aria-hidden="true">✉</span>
             </a>

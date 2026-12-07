@@ -2,7 +2,7 @@ import Link from "next/link";
 import SectionKicker from "./SectionKicker";
 
 const REGISTRATION_LINKS = {
-  skillup: "https://forms.gle/FRke9uzKncEhu6xv6",
+  skillup: "/skill-up/register",
   volunteer: "/register/volunteer",
   exhibit: "https://forms.gle/F4cdQV1ChMa9Czj68",
 } as const;
@@ -184,14 +184,9 @@ export default function GetInvolved() {
             </Link>
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
-            <a
-              href={REGISTRATION_LINKS.skillup}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={OUTLINE_LINK}
-            >
+            <Link href={REGISTRATION_LINKS.skillup} className={OUTLINE_LINK}>
               Skill-Up registration <span aria-hidden="true">↗</span>
-            </a>
+            </Link>
             <Link href={REGISTRATION_LINKS.volunteer} className={OUTLINE_LINK}>
               Volunteer form <span aria-hidden="true">↗</span>
             </Link>
