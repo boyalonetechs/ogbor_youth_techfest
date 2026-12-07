@@ -2,8 +2,6 @@ import Link from "next/link";
 import SectionKicker from "./SectionKicker";
 
 const LEARNER_REGISTRATION_URL = "https://forms.gle/FRke9uzKncEhu6xv6";
-const HOST_CENTRE_URL =
-  "mailto:ogboryouthtechfest@gmail.com?subject=Host%20Centre%20Application%20-%20SKILL-UP%20Ogbor%20Hill";
 
 const tracks = [
   "Digital Marketing",
@@ -114,12 +112,7 @@ export default function SkillUp() {
               </li>
             ))}
           </ul>
-          <a
-            href={HOST_CENTRE_URL}
-            className="mt-5 inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.1em] text-brand-ink underline decoration-black/25 underline-offset-4 hover:text-brand-forest"
-          >
-            Apply to become a host centre <span aria-hidden="true">↗</span>
-          </a>
+
         </div>
       </div>
     </section>

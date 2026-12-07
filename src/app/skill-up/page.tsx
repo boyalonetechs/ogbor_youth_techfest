@@ -11,8 +11,6 @@ export const metadata: Metadata = {
 };
 
 const LEARNER_REGISTRATION_URL = "https://forms.gle/FRke9uzKncEhu6xv6";
-const HOST_CENTRE_URL =
-  "mailto:ogboryouthtechfest@gmail.com?subject=Host%20Centre%20Application%20-%20SKILL-UP%20Ogbor%20Hill";
 
 const tracks = [
   {
@@ -69,22 +67,6 @@ const dates = [
   },
 ];
 
-const hostTypes = [
-  "Churches and religious institutions.",
-  "Schools and educational institutions.",
-  "Community organisations.",
-  "Technology hubs and innovation centres.",
-  "Other suitable organisations with learning facilities.",
-];
-
-const hostRequirements = [
-  "Capacity to accommodate at least 100 learners.",
-  "A conducive and secure learning environment.",
-  "Adequate seating and classroom facilities.",
-  "Reliable electricity or alternative power arrangements.",
-  "Suitable space for practical sessions.",
-  "Willingness to support learner mobilisation and coordination.",
-];
 
 const participationRequirements = [
   "Be available for the eight Saturday training sessions.",
@@ -137,12 +119,6 @@ export default function SkillUpPage() {
                   className="oytf-button"
                 >
                   REGISTER AS A LEARNER <span aria-hidden="true">↗</span>
-                </a>
-                <a
-                  href={HOST_CENTRE_URL}
-                  className="oytf-button oytf-button--outline"
-                >
-                  APPLY AS A HOST CENTRE <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </div>
@@ -198,11 +174,7 @@ export default function SkillUpPage() {
               can improve their employability, unlock entrepreneurial
               opportunities and prepare them for the evolving digital economy.
             </p>
-            <p>
-              The programme will run across multiple approved host centres within
-              the community, making digital education more accessible to young
-              people.
-            </p>
+
             <p>
               Over eight Saturdays, each participant will focus on one selected
               course, receive hands-on instruction, complete practical
@@ -324,69 +296,12 @@ export default function SkillUpPage() {
         </div>
       </section>
 
-      <section className="border-y border-black/15 bg-brand-ink px-[5%] py-[88px] text-white">
-        <div className="mx-auto w-full max-w-[1120px]">
-          <div className="oytf-kicker !border-white/15 !text-white/55">
-            <span>04 / HOST CENTRES</span>
-            <span>MULTIPLE HOST-CENTRE MODEL</span>
-          </div>
-          <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1fr]">
-            <div>
-              <h2 className="font-hero text-[clamp(34px,4.8vw,62px)] font-black uppercase leading-[0.88] tracking-[-0.075em] text-white">
-                BRING DIGITAL SKILLS
-                <br />
-                <span className="text-brand-sun">CLOSER TO THE PEOPLE.</span>
-              </h2>
-              <p className="mt-6 max-w-[560px] text-[15px] leading-[1.85] text-white/72">
-                SKILL-UP will operate through multiple approved training centres
-                across Ogbor Hill and surrounding communities. Rather than
-                concentrating all participants in one location, we will work
-                with suitable institutions and organisations to provide
-                accessible learning environments.
-              </p>
-              <a
-                href={HOST_CENTRE_URL}
-                className="mt-8 inline-flex items-center gap-3 border border-brand-sun bg-brand-sun px-5 py-3 text-[10px] font-black uppercase tracking-[0.08em] text-brand-ink transition-colors hover:bg-transparent hover:text-brand-sun"
-              >
-                APPLY TO BECOME A HOST CENTRE <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-
-            <div className="grid gap-6 sm:grid-cols-2">
-              <div className="border border-white/15 bg-white/5 p-5">
-                <p className="m-0 text-[9px] font-black uppercase tracking-[0.14em] text-brand-sun">
-                  Who can become a host?
-                </p>
-                <ul className="mt-4 list-none space-y-3 p-0">
-                  {hostTypes.map((item) => (
-                    <li key={item} className="text-[13px] leading-[1.7] text-white/75">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="border border-white/15 bg-white/5 p-5">
-                <p className="m-0 text-[9px] font-black uppercase tracking-[0.14em] text-brand-sun">
-                  Minimum host requirements
-                </p>
-                <ul className="mt-4 list-none space-y-3 p-0">
-                  {hostRequirements.map((item) => (
-                    <li key={item} className="text-[13px] leading-[1.7] text-white/75">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section className="oytf-section">
         <div className="mx-auto grid w-full max-w-[1120px] gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <div className="oytf-kicker">
-              <span>05 / PARTICIPATION</span>
+              <span>04 / PARTICIPATION</span>
               <span>LEARNER REQUIREMENTS</span>
             </div>
             <h2 className="mt-8 font-hero text-[clamp(34px,4.8vw,58px)] font-black uppercase leading-[0.88] tracking-[-0.075em] text-brand-ink">
@@ -434,7 +349,7 @@ export default function SkillUpPage() {
         <div className="mx-auto grid w-full max-w-[1120px] gap-10 lg:grid-cols-[1fr_0.9fr]">
           <div>
             <div className="oytf-kicker">
-              <span>06 / OPPORTUNITIES</span>
+              <span>05 / OPPORTUNITIES</span>
               <span>BEYOND THE CLASSROOM</span>
             </div>
             <h2 className="mt-8 font-hero text-[clamp(34px,4.8vw,62px)] font-black uppercase leading-[0.88] tracking-[-0.075em] text-brand-ink">
@@ -465,7 +380,7 @@ export default function SkillUpPage() {
 
           <div className="border border-black bg-brand-sun p-7 shadow-[8px_8px_0_#000]">
             <p className="m-0 text-[9px] font-black uppercase tracking-[0.14em] text-black/55">
-              07 / Registration pathways
+              06 / Registration
             </p>
             <h3 className="mt-4 font-hero text-[34px] font-black uppercase leading-[0.9] tracking-[-0.06em] text-brand-ink">
               READY TO
@@ -480,8 +395,7 @@ export default function SkillUpPage() {
                 </p>
                 <p className="mt-2 mb-4 text-[13px] leading-[1.75] text-black/68">
                   Select one course, provide your details and indicate your
-                  preferred training location. Your host-centre placement will be
-                  determined based on registration numbers and available capacity.
+                  preferred training location.
                 </p>
                 <p className="mb-4 text-[12px] font-black uppercase tracking-[0.08em] text-brand-forest">
                   Participation fee: ₦20,000
@@ -493,23 +407,6 @@ export default function SkillUpPage() {
                   className="oytf-button"
                 >
                   LEARNER REGISTRATION <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-
-              <div className="border-t border-black/15 pt-5">
-                <p className="m-0 text-[16px] font-extrabold text-brand-ink">
-                  Register as a host centre
-                </p>
-                <p className="mt-2 mb-4 text-[13px] leading-[1.75] text-black/68">
-                  Have a suitable facility and the capacity to host at least 100
-                  learners? Partner with us to bring digital skills training
-                  closer to your community.
-                </p>
-                <a
-                  href={HOST_CENTRE_URL}
-                  className="oytf-button oytf-button--outline"
-                >
-                  HOST CENTRE APPLICATION <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </div>
