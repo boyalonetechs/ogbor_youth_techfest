@@ -150,13 +150,15 @@
   color: #fff;
 }
 
-.oytf-button--outline {
+.oytf-button--outline,
+.oytf a.oytf-button--outline {
   border: 1px solid var(--oytf-line);
   background: transparent;
   color: var(--oytf-ink) !important;
 }
 
-.oytf-button--outline:hover {
+.oytf-button--outline:hover,
+.oytf a.oytf-button--outline:hover {
   border-color: var(--oytf-green);
   background: rgba(0, 85, 54, 0.08);
   color: var(--oytf-ink) !important;
