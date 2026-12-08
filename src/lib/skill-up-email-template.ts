@@ -44,7 +44,7 @@ export function buildSkillUpEmailHtml(): string {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SKILL-UP Saturday Programme</title>
+  <title>SKILL-UP Programme</title>
 </head>
 <body style="margin:0;padding:0;background-color:${SUN};font-family:${BODY_FONT};">
   <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:${SUN};padding:28px 12px;">
@@ -59,18 +59,15 @@ export function buildSkillUpEmailHtml(): string {
               </p>
               <h1 style="margin:0;font-family:${DISPLAY_FONT};font-size:32px;line-height:1.06;font-weight:800;letter-spacing:-1px;color:${PAPER};text-transform:uppercase;">
                 SKILL-UP<br />
-                <span style="color:${SUN};">Saturday Programme</span>
+                <span style="color:${SUN};">Programme</span>
               </h1>
-              <p style="margin:14px 0 0;font-family:${BODY_FONT};font-size:14px;line-height:1.6;color:${MIST};">
-                Eight Saturdays of practical digital skills
-              </p>
             </td>
           </tr>
 
           <tr>
             <td style="padding:36px 30px 34px;color:${INK};">
               <p style="margin:0 0 16px;font-family:${BODY_FONT};font-size:15px;line-height:1.75;color:${INK};">
-                Hello,
+                Hello <strong style="color:${FOREST};">{{name}}</strong>,
               </p>
 
               <p style="margin:0 0 18px;font-family:${BODY_FONT};font-size:15px;line-height:1.75;color:${MUTED};">
@@ -78,7 +75,7 @@ export function buildSkillUpEmailHtml(): string {
               </p>
 
               <p style="margin:0 0 24px;font-family:${BODY_FONT};font-size:15px;line-height:1.75;color:${MUTED};">
-                As we continue from where the event ended, we are excited to introduce the <strong style="color:${FOREST};">SKILL-UP Saturday Programme</strong>, an eight-Saturday practical training initiative designed to help young people develop valuable digital skills and explore ways to turn those skills into real opportunities.
+                As we continue from where the event ended, we are excited to introduce the <strong style="color:${FOREST};">SKILL-UP Programme</strong>, an eight-session practical training initiative designed to help young people develop valuable digital skills and explore ways to turn those skills into real opportunities.
               </p>
 
               <h2 style="margin:0 0 6px;font-family:${DISPLAY_FONT};font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-0.4px;text-transform:uppercase;color:${INK};">
@@ -110,9 +107,6 @@ export function buildSkillUpEmailHtml(): string {
                     <a href="${SKILL_UP_REGISTRATION_URL}" style="display:inline-block;border:2px solid ${INK};background:${INK};color:${PAPER};font-family:${DISPLAY_FONT};font-size:12px;font-weight:800;letter-spacing:1px;text-decoration:none;text-transform:uppercase;padding:13px 24px;">
                       Register for SKILL-UP
                     </a>
-                    <p style="margin:14px 0 0;font-family:${BODY_FONT};font-size:12px;line-height:1.6;color:${INK};">
-                      <a href="${SKILL_UP_REGISTRATION_URL}" style="color:${FOREST};text-decoration:underline;word-break:break-all;">${SKILL_UP_REGISTRATION_URL}</a>
-                    </p>
                   </td>
                 </tr>
               </table>
@@ -121,7 +115,7 @@ export function buildSkillUpEmailHtml(): string {
                 <tr>
                   <td align="center" style="padding:24px 22px;">
                     <p style="margin:0 0 10px;font-family:${DISPLAY_FONT};font-size:16px;font-weight:800;line-height:1.4;color:${PAPER};">
-                      Join the SKILL-UP Saturday WhatsApp group
+                      Join the SKILL-UP WhatsApp group
                     </p>
                     <p style="margin:0 0 18px;font-family:${BODY_FONT};font-size:13px;line-height:1.7;color:${MIST};">
                       If you are interested and have not joined already, join us for programme updates, registration information, training arrangements and other important announcements.
@@ -138,7 +132,7 @@ export function buildSkillUpEmailHtml(): string {
               </p>
 
               <p style="margin:0 0 24px;font-family:${BODY_FONT};font-size:15px;line-height:1.75;color:${MUTED};">
-                Thank you for being part of this community. We look forward to seeing you take the next step with SKILL-UP Saturday.
+                Thank you for being part of this community. We look forward to seeing you take the next step with SKILL-UP.
               </p>
 
               <p style="margin:0;font-family:${BODY_FONT};font-size:14px;line-height:1.75;color:${MUTED};">
@@ -154,7 +148,7 @@ export function buildSkillUpEmailHtml(): string {
                 Questions? Contact us
               </p>
               <p style="margin:0;font-family:${BODY_FONT};font-size:12px;line-height:1.8;color:${PAPER};">
-                <a href="mailto:ogboryouthtechfest@gmail.com" style="color:${SUN};text-decoration:underline;">ogboryouthtechfest@gmail.com</a>
+                <a href="mailto:mail@dphubandtech.com" style="color:${SUN};text-decoration:underline;">mail@dphubandtech.com</a>
                 <br />
                 <a href="tel:+2348063917367" style="color:${SUN};text-decoration:none;">09012601449</a>
               </p>

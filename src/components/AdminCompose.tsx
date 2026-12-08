@@ -109,7 +109,7 @@ export default function AdminCompose({ registrations }: AdminComposeProps) {
 
   function applySkillUpTemplate() {
     setFormat("html");
-    setSubject("Introducing the SKILL-UP Saturday Programme");
+    setSubject("Introducing the SKILL-UP Programme");
     setHtml(buildSkillUpEmailHtml());
     setError("");
     setResult(null);
