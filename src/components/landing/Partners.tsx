@@ -12,11 +12,11 @@ const partnerTypes = [
 ];
 
 const sponsorMail =
-  "mailto:ogboryouthtechfest@gmail.com?subject=Sponsorship%20enquiry%20%E2%80%94%20Ogbor%20Youth%20Tech%20Fest%202026";
+  "mailto:ogboryouthtechfest@gmail.com?subject=Sponsorship%20enquiry%20%E2%80%94%20Ogbor%20Youth%20Tech%20Fest%202027";
 const partnerMail =
-  "mailto:ogboryouthtechfest@gmail.com?subject=Strategic%20partnership%20%E2%80%94%20Ogbor%20Youth%20Tech%20Fest%202026";
+  "mailto:ogboryouthtechfest@gmail.com?subject=Strategic%20partnership%20%E2%80%94%20Ogbor%20Youth%20Tech%20Fest%202027";
 const proposalMail =
-  "mailto:ogboryouthtechfest@gmail.com?subject=Sponsorship%20proposal%20request%20%E2%80%94%20Ogbor%20Youth%20Tech%20Fest%202026";
+  "mailto:ogboryouthtechfest@gmail.com?subject=Sponsorship%20proposal%20request%20%E2%80%94%20Ogbor%20Youth%20Tech%20Fest%202027";
 
 export default function Partners() {
   return (

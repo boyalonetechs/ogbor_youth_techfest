@@ -45,7 +45,7 @@ function buildRegistrationEmailPayload(
   const text = [
     `Hello ${name}!`,
     "",
-    "Thank you for registering for Ogbor Youth Tech Fest 2026!",
+    "Thank you for registering for Ogbor Youth Tech Fest 2027!",
     "",
     "We can't wait to welcome you to an exciting experience filled with technology, innovation and new opportunities.",
     "",
@@ -58,7 +58,7 @@ function buildRegistrationEmailPayload(
     "",
     "Please save this message and keep your Registration ID safe.",
     "",
-    "Date: Monday, 30 November 2026",
+    "Date: Monday, 30 November 2027",
     "Venue: Word of Faith Group of Schools, 39 Umuola Road, Ogbor Hill, Aba",
     "Time: 10am",
     "",
@@ -77,7 +77,7 @@ function buildRegistrationEmailPayload(
   return {
     from,
     to: [to],
-    subject: "Your Ogbor Youth Tech Fest 2026 Registration ID",
+    subject: "Your Ogbor Youth Tech Fest 2027 Registration ID",
     text,
     html: buildEventEmailHtml({ name, code }),
   };

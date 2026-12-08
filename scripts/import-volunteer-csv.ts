@@ -11,7 +11,7 @@ import { Pool } from "pg";
 import { VOLUNTEER_OPTIONS } from "../src/lib/volunteer";
 
 const CSV_PATH = path.join(process.cwd(), "public", "volunteer.csv");
-const CODE_PREFIX = "OYTFV-2026-";
+const CODE_PREFIX = "OYTFV-2027-";
 
 function parseCsv(text: string): string[][] {
   const rows: string[][] = [];

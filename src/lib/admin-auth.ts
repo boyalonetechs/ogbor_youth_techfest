@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 export const ADMIN_COOKIE = "oytf_admin_session";
 
-const SESSION_PAYLOAD = "oytf-admin-2026";
+const SESSION_PAYLOAD = "oytf-admin-2027";
 
 export function isAdminConfigured(): boolean {
   return Boolean(process.env.ADMIN_PASSWORD);

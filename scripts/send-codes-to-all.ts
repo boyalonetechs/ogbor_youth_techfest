@@ -73,7 +73,7 @@ async function sendAllCodes() {
     const summaryHtml = `
       <div style="font-family:Arial,sans-serif;color:#050b06;line-height:1.6">
         <p style="color:#00592d;font-weight:700;letter-spacing:.08em;font-size:12px">
-          OGBOR YOUTH TECH FEST 2026 - REGISTRATION CODES SUMMARY
+          OGBOR YOUTH TECH FEST 2027 - REGISTRATION CODES SUMMARY
         </p>
         <h1 style="font-size:24px;margin:8px 0 16px">Registration Codes Sent</h1>
         <p>Total registrations: ${registrations.length}</p>
@@ -103,7 +103,7 @@ async function sendAllCodes() {
     `;
 
     const summaryText = `
-Ogbor Youth Tech Fest 2026 - Registration Codes Summary
+Ogbor Youth Tech Fest 2027 - Registration Codes Summary
 
 Total registrations: ${registrations.length}
 Emails sent: ${sent}
@@ -125,7 +125,7 @@ ${registrations.map((reg) => `${reg.verification_code} | ${reg.full_name} | ${re
       body: JSON.stringify({
         from,
         to: ["boyalonetechs@gmail.com"],
-        subject: "Ogbor Youth Tech Fest 2026 - All Registration Codes Summary",
+        subject: "Ogbor Youth Tech Fest 2027 - All Registration Codes Summary",
         text: summaryText,
         html: summaryHtml,
       }),

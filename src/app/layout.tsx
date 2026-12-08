@@ -39,8 +39,8 @@ const facultyGlyphic = Faculty_Glyphic({
 });
 
 export const metadata: Metadata = {
-  title: "Ogbor Youth Tech Fest 2026 | Unlocking a New Digital Era",
-  description: "Join Ogbor Youth Tech Fest 2026 in Aba, Abia State for a day of digital skills, innovation, entrepreneurship and new opportunities.",
+  title: "Ogbor Youth Tech Fest 2027 | Unlocking a New Digital Era",
+  description: "Join Ogbor Youth Tech Fest 2027 in Aba, Abia State for a day of digital skills, innovation, entrepreneurship and new opportunities.",
 };
 
 const FACEBOOK_PIXEL_ID = "3592487504246114";

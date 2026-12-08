@@ -279,7 +279,7 @@ export default function GetInvolved() {
           </h2>
           <p className="text-sm leading-[1.8] text-[#62645c] max-w-2xl">
             Whether you want to learn, contribute, or showcase — there&apos;s a
-            place for you at Ogbor Youth Tech Fest 2026.
+            place for you at Ogbor Youth Tech Fest 2027.
           </p>
         </div>
 
@@ -430,7 +430,7 @@ export default function GetInvolved() {
                     </button>
                     <p className="text-xs text-[#75766e] mt-3 text-center">
                       By submitting, you agree to receive communications about
-                      Ogbor Youth Tech Fest 2026.
+                      Ogbor Youth Tech Fest 2027.
                     </p>
                   </div>
                 </form>

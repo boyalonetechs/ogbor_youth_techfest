@@ -368,7 +368,7 @@ export default function SkillUpForm() {
         <div className="border-b border-brand-ink/15 px-6 py-5 sm:px-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="bg-brand-forest/10 px-2.5 py-1 font-display text-[10px] font-black uppercase tracking-[0.2em] text-brand-forest">
-              Ogbor Youth Tech Fest 2026
+              Ogbor Youth Tech Fest 2027
             </span>
             <span className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand-muted">
               {STEPS[step].kicker}
@@ -422,7 +422,7 @@ export default function SkillUpForm() {
               <div className="border border-brand-forest/20 bg-brand-forest/5 p-4">
                 <p className="m-0 font-rounded text-xs leading-relaxed text-brand-ink/80">
                   <strong className="text-brand-forest">Programme details:</strong>{" "}
-                  Duration: 8 Saturdays · Period: January 2026 – February 2027 ·
+                  Duration: 8 Saturdays · Period: January 2027 – February 2027 ·
                   Participation fee: {SKILL_UP_PAYMENT.amount} · One course per
                   learner.
                 </p>
@@ -694,7 +694,7 @@ export default function SkillUpForm() {
                   After making your payment, please join our official Skill-Up
                   WhatsApp group:{" "}
                   <strong className="text-brand-forest">
-                    Skill-Up Ogbor 2026/2027
+                    Skill-Up Ogbor 2027/2027
                   </strong>
                   .
                 </p>

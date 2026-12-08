@@ -4,9 +4,9 @@ import Navbar from "@/components/Navbar";
 import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
-  title: "Register | Ogbor Youth Tech Fest 2026",
+  title: "Register | Ogbor Youth Tech Fest 2027",
   description:
-    "Register to attend, volunteer, or exhibit at Ogbor Youth Tech Fest 2026 in Aba, Abia State.",
+    "Register to attend, volunteer, or exhibit at Ogbor Youth Tech Fest 2027 in Aba, Abia State.",
 };
 
 const REGISTRATION_LINKS = {
@@ -55,7 +55,7 @@ export default function RegisterPage() {
       <section className="oytf-section oytf-involved" id="register">
         <div className="oytf-kicker">
           <span>REGISTER</span>
-          <span>OGBOR YOUTH TECH FEST 2026</span>
+          <span>OGBOR YOUTH TECH FEST 2027</span>
         </div>
 
         <div className="oytf-involved-heading">
@@ -65,7 +65,7 @@ export default function RegisterPage() {
             <span>YOUR WAY.</span>
           </h1>
           <p>
-            Choose how you want to be part of Ogbor Youth Tech Fest 2026.
+            Choose how you want to be part of Ogbor Youth Tech Fest 2027.
             Skill-Up registration opens the learner form, volunteer applications
             are completed here, and the exhibitor option opens a short form.
           </p>

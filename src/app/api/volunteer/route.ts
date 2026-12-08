@@ -1,7 +1,7 @@
 import { getPool, isDatabaseConfigured } from "@/lib/db";
 import { validateVolunteerForm } from "@/lib/volunteer";
 
-const CODE_PREFIX = "OYTFV-2026-";
+const CODE_PREFIX = "OYTFV-2027-";
 
 function generateVerificationCode(): string {
   const codeNum = Math.floor(Math.random() * 10_000);

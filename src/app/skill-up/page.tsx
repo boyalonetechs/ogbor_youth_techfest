@@ -5,7 +5,7 @@ import Footer from "@/components/landing/Footer";
 import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
-  title: "SKILL-UP Ogbor Hill | Ogbor Youth Tech Fest 2026",
+  title: "SKILL-UP Ogbor Hill | Ogbor Youth Tech Fest 2027",
   description:
     "SKILL-UP Ogbor Hill is an eight-Saturday digital empowerment programme empowering 1,000 young people with practical digital skills and opportunities.",
 };
@@ -90,7 +90,7 @@ export default function SkillUpPage() {
         <div className="mx-auto w-full max-w-[1120px]">
           <div className="oytf-kicker">
             <span>SKILL-UP OGBOR HILL</span>
-            <span>A POST-EVENT INITIATIVE OF OYTF 2026</span>
+            <span>A POST-EVENT INITIATIVE OF OYTF 2027</span>
           </div>
 
           <div className="mt-10 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
@@ -121,7 +121,7 @@ export default function SkillUpPage() {
               </p>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {[
-                  { label: "Programme start", value: "5 January 2026" },
+                  { label: "Programme start", value: "5 January 2027" },
                   { label: "Programme ends", value: "20 February 2027" },
                   { label: "Duration", value: "8 Saturdays" },
                   { label: "Participation fee", value: "₦20,000" },
@@ -160,7 +160,7 @@ export default function SkillUpPage() {
           <div className="max-w-[620px] text-[15px] leading-[1.9] text-black/72">
             <p className="mt-0">
               SKILL-UP Ogbor Hill is a post-event digital empowerment initiative
-              of Ogbor Youth Tech Fest 2026, organised by DP Hub &amp; Tech by
+              of Ogbor Youth Tech Fest 2027, organised by DP Hub &amp; Tech by
               Leadpath.
             </p>
             <p>
@@ -268,7 +268,7 @@ export default function SkillUpPage() {
           <div>
             <div className="oytf-kicker">
               <span>IMPORTANT DATES</span>
-              <span>2026 / 2027</span>
+              <span>2027 / 2027</span>
             </div>
             <div className="mt-8 space-y-4">
               {dates.map((item, index) => (

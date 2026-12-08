@@ -10,7 +10,7 @@ import path from "node:path";
 import { Pool } from "pg";
 
 const CSV_PATH = path.join(process.cwd(), "public", "schools.csv");
-const CODE_PREFIX = "OYTFS-2026-";
+const CODE_PREFIX = "OYTFS-2027-";
 
 function parseCsv(text: string): string[][] {
   const rows: string[][] = [];

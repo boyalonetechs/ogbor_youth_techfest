@@ -14,7 +14,7 @@ import { getSkillUpRegistrations } from "@/lib/skill-up-registrations";
 import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
-  title: "Skill-Up Registrations | Ogbor Youth Tech Fest 2026",
+  title: "Skill-Up Registrations | Ogbor Youth Tech Fest 2027",
   description: "View SKILL-UP Ogbor Hill learner registrations.",
   robots: { index: false, follow: false },
 };
@@ -52,7 +52,7 @@ export default function SkillUpAdminPage() {
     <main className="oytf oytf-admin-page">
       <header className="oytf-admin-topbar">
         <strong>
-          OGBOR <span>YOUTH TECH FEST</span> 2026
+          OGBOR <span>YOUTH TECH FEST</span> 2027
         </strong>
         <nav>
           <Link href="/">Home</Link>

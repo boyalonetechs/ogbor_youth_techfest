@@ -13,7 +13,7 @@ import {
 import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
-  title: "Manual Registration | Ogbor Youth Tech Fest 2026",
+  title: "Manual Registration | Ogbor Youth Tech Fest 2027",
   description: "Password-protected manual attendee registration portal.",
   robots: { index: false, follow: false },
 };
@@ -42,7 +42,7 @@ export default function VolunteerAdminPage() {
   return (
     <main className="oytf oytf-admin-page">
       <header className="oytf-admin-topbar">
-        <strong>OGBOR <span>YOUTH TECH FEST</span> 2026</strong>
+        <strong>OGBOR <span>YOUTH TECH FEST</span> 2027</strong>
         <nav>
           <Link href="/">Home</Link>
           <Link href="/admin">Registration dashboard</Link>

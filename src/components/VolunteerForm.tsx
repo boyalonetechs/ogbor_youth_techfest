@@ -523,7 +523,7 @@ export default function VolunteerForm() {
             Section {step} of {TOTAL_STEPS}
           </span>
           <span className="font-display text-[10px] font-black uppercase tracking-[0.14em] text-brand-paper/70">
-            Ogbor Youth Tech Fest 2026
+            Ogbor Youth Tech Fest 2027
           </span>
         </div>
         <h1 className="mt-3 font-display text-xl font-black uppercase leading-tight tracking-tight sm:text-2xl">
@@ -549,7 +549,7 @@ export default function VolunteerForm() {
               Got a skill, some time, and a heart for tech in Ogbor-Hill?
             </h2>
             <p className="max-w-2xl">
-              Join the team behind Ogbor Youth Tech Fest 2026.
+              Join the team behind Ogbor Youth Tech Fest 2027.
             </p>
             <p className="max-w-2xl">
               You do not need to be a tech expert. Maybe you design flyers, take
@@ -569,7 +569,7 @@ export default function VolunteerForm() {
                 <dt className="font-display text-[9px] font-black uppercase tracking-[0.14em] text-brand-forest">
                   Event date
                 </dt>
-                <dd className="mt-1 font-bold">Monday, 30 November 2026</dd>
+                <dd className="mt-1 font-bold">Monday, 30 November 2027</dd>
               </div>
               <div>
                 <dt className="font-display text-[9px] font-black uppercase tracking-[0.14em] text-brand-forest">
@@ -738,7 +738,7 @@ export default function VolunteerForm() {
               Thank you for giving your time.
             </h2>
             <p className="max-w-2xl">
-              Ogbor Youth Tech Fest 2026 just got stronger. Your volunteer
+              Ogbor Youth Tech Fest 2027 just got stronger. Your volunteer
               application has been received.
             </p>
             {verificationCode && (

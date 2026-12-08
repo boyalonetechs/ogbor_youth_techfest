@@ -42,7 +42,7 @@ export default function Partners() {
               <div className="relative z-10">
                 <span className="text-4xl md:text-5xl text-[#005536] block">✳</span>
                 <i className="not-italic text-xs font-extrabold leading-[1.3] uppercase block mt-2">
-                  OGBOR<br />YOUTH TECH<br />FEST 2026
+                  OGBOR<br />YOUTH TECH<br />FEST 2027
                 </i>
               </div>
             </div>

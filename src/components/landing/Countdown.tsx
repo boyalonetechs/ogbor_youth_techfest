@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const target = new Date("2026-11-30T00:00:00+01:00").getTime();
+const target = new Date("2027-11-30T00:00:00+01:00").getTime();
 
 type Remaining = {
   days: number;
@@ -46,7 +46,7 @@ export default function Countdown() {
   return (
     <div
       className="oytf-countdown"
-      aria-label="Countdown to Ogbor Youth Tech Fest 2026"
+      aria-label="Countdown to Ogbor Youth Tech Fest 2027"
     >
       {units.map((unit) => (
         <div className="oytf-countdown-unit" key={unit.label}>

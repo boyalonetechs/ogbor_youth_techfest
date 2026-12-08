@@ -94,7 +94,7 @@ export default function AdminCompose({ registrations }: AdminComposeProps) {
 
   function applyEventTemplate() {
     setFormat("html");
-    setSubject("You're Invited! Ogbor Youth Tech Fest 2026");
+    setSubject("You're Invited! Ogbor Youth Tech Fest 2027");
     setHtml(buildEventEmailHtml({ name: "{{name}}" }));
     setError("");
     setResult(null);
@@ -164,7 +164,7 @@ export default function AdminCompose({ registrations }: AdminComposeProps) {
       <div className="oytf-admin-main">
         <header className="oytf-admin-header">
           <div>
-            <span className="oytf-admin-eyebrow">OGBOR YOUTH TECH FEST 2026</span>
+            <span className="oytf-admin-eyebrow">OGBOR YOUTH TECH FEST 2027</span>
             <h1>BULK MAIL COMPOSER</h1>
             <p>Write a message and send it to a group of registered attendees.</p>
           </div>

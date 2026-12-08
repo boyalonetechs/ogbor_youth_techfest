@@ -11,7 +11,7 @@ const tracks = [
 ];
 
 const dates = [
-  { label: "Programme start", value: "5 January 2026" },
+  { label: "Programme start", value: "5 January 2027" },
   { label: "Programme ends", value: "20 February 2027" },
   { label: "Duration", value: "8 Saturdays" },
   { label: "Participation fee", value: "₦20,000" },
@@ -35,7 +35,7 @@ export default function SkillUp() {
         <p>
           Empowering 1,000 young people across Ogbor Hill with practical,
           marketable digital skills and real opportunities after Ogbor Youth
-          Tech Fest 2026.
+          Tech Fest 2027.
         </p>
       </div>
 
@@ -62,7 +62,7 @@ export default function SkillUp() {
           </p>
           <p className="mt-4 max-w-[680px] text-[15px] leading-[1.85] text-black/72">
             SKILL-UP Ogbor Hill is a post-event digital empowerment initiative
-            of Ogbor Youth Tech Fest 2026, organised by DP Hub &amp; Tech by
+            of Ogbor Youth Tech Fest 2027, organised by DP Hub &amp; Tech by
             Leadpath. Over eight Saturdays, each participant will focus on one
             selected course, receive hands-on instruction, complete practical
             assignments and develop a project that demonstrates their acquired

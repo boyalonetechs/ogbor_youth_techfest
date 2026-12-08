@@ -6,7 +6,7 @@ import SkillUpForm from "@/components/SkillUpForm";
 import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
-  title: "Skill-Up Registration | Ogbor Youth Tech Fest 2026",
+  title: "Skill-Up Registration | Ogbor Youth Tech Fest 2027",
   description:
     "Register for SKILL-UP Ogbor Hill, an eight-Saturday practical digital skills programme for young people in Aba.",
 };

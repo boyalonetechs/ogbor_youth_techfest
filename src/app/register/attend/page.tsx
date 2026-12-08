@@ -4,9 +4,9 @@ import AttendeeForm from "@/components/AttendeeForm";
 import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
-  title: "Attendee Registration | Ogbor Youth Tech Fest 2026",
+  title: "Attendee Registration | Ogbor Youth Tech Fest 2027",
   description:
-    "Register to attend Ogbor Youth Tech Fest 2026 in Aba, Abia State.",
+    "Register to attend Ogbor Youth Tech Fest 2027 in Aba, Abia State.",
 };
 
 export default function AttendeeRegistrationPage() {

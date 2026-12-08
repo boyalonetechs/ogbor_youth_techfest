@@ -11,7 +11,7 @@ import { getVolunteerRegistrations } from "@/lib/volunteer-registrations";
 import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
-  title: "Admin | Ogbor Youth Tech Fest 2026",
+  title: "Admin | Ogbor Youth Tech Fest 2027",
   description: "Event admin dashboard for attendee registrations and verification.",
   robots: { index: false, follow: false },
 };
@@ -48,7 +48,7 @@ export default function AdminPage() {
   return (
     <main className="oytf oytf-admin-page">
       <header className="oytf-admin-topbar">
-        <strong>OGBOR <span>YOUTH TECH FEST</span> 2026</strong>
+        <strong>OGBOR <span>YOUTH TECH FEST</span> 2027</strong>
         <nav>
           <Link href="/">Home</Link>
           <Link href="/register">Registration</Link>

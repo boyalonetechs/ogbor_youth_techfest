@@ -4,9 +4,9 @@ import VolunteerForm from "@/components/VolunteerForm";
 import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
-  title: "Volunteer Application | Ogbor Youth Tech Fest 2026",
+  title: "Volunteer Application | Ogbor Youth Tech Fest 2027",
   description:
-    "Join the volunteer team behind Ogbor Youth Tech Fest 2026 in Aba, Abia State.",
+    "Join the volunteer team behind Ogbor Youth Tech Fest 2027 in Aba, Abia State.",
 };
 
 export default function VolunteerRegistrationPage() {

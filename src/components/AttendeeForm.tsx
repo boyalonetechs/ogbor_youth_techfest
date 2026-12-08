@@ -156,7 +156,7 @@ function FormIntro({ large = false }: { large?: boolean }) {
   return (
     <div className="border-b border-brand-ink/15 pb-8 lg:pb-10">
       <span className="mb-4 inline-block bg-brand-forest/10 px-2.5 py-1 font-display text-[10px] font-black uppercase tracking-[0.2em] text-brand-forest">
-        Ogbor Youth Tech Fest 2026
+        Ogbor Youth Tech Fest 2027
       </span>
       <h2
         className={`font-display font-black uppercase tracking-tight text-brand-ink ${
@@ -1091,7 +1091,7 @@ export default function AttendeeForm() {
               </button>
               <p className="max-w-xs font-rounded text-xs leading-relaxed text-brand-muted">
                 By submitting, you agree to receive communications regarding
-                Ogbor Youth Tech Fest 2026.
+                Ogbor Youth Tech Fest 2027.
               </p>
             </div>
           </form>

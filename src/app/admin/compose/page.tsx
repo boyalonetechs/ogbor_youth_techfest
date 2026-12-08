@@ -10,7 +10,7 @@ import { getAttendeeRegistrations } from "@/lib/registrations";
 import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
-  title: "Bulk Mail | Ogbor Youth Tech Fest 2026",
+  title: "Bulk Mail | Ogbor Youth Tech Fest 2027",
   description: "Compose and send bulk email to registered attendees.",
   robots: { index: false, follow: false },
 };
@@ -47,7 +47,7 @@ export default function ComposePage() {
   return (
     <main className="oytf oytf-admin-page">
       <header className="oytf-admin-topbar">
-        <strong>OGBOR <span>YOUTH TECH FEST</span> 2026</strong>
+        <strong>OGBOR <span>YOUTH TECH FEST</span> 2027</strong>
         <nav>
           <Link href="/">Home</Link>
           <Link href="/admin">Admin</Link>

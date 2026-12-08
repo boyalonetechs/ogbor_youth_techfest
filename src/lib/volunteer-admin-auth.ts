@@ -6,7 +6,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
  */
 export const VOLUNTEER_ADMIN_COOKIE = "oytf_volunteer_admin_session";
 
-const SESSION_PAYLOAD = "oytf-volunteer-admin-2026";
+const SESSION_PAYLOAD = "oytf-volunteer-admin-2027";
 
 export function isVolunteerAdminConfigured(): boolean {
   return Boolean(process.env.VOLUNTEER_ADMIN_PASSWORD);

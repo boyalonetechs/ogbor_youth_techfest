@@ -7,7 +7,7 @@ import {
   VOLUNTEER_ADMIN_COOKIE,
 } from "@/lib/volunteer-admin-auth";
 
-const CODE_PREFIX = "OYTF-2026-";
+const CODE_PREFIX = "OYTF-2027-";
 
 function generateVerificationCode(): string {
   const codeNum = Math.floor(Math.random() * 10_000);

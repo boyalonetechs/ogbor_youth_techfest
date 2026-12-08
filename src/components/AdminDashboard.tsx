@@ -47,7 +47,7 @@ type SortKey =
   | "code_asc"
   | "verified_first";
 
-const DEFAULT_CODE_VALUE = "OYTF-2026";
+const DEFAULT_CODE_VALUE = "OYTF-2027";
 
 const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: "created_desc", label: "Newest first" },
@@ -393,7 +393,7 @@ export default function AdminDashboard({
       <div className="oytf-admin-main">
         <header className="oytf-admin-header">
           <div>
-            <span className="oytf-admin-eyebrow">OGBOR YOUTH TECH FEST 2026</span>
+            <span className="oytf-admin-eyebrow">OGBOR YOUTH TECH FEST 2027</span>
             <h1>REGISTRATION DASHBOARD</h1>
             <p>
               {!activeSheet
@@ -511,7 +511,7 @@ export default function AdminDashboard({
             <input
               type="text"
               value={codeInput}
-              placeholder="OYTF-2026-0091"
+              placeholder="OYTF-2027-0091"
               aria-label="Registration code"
               onChange={(event) => setCodeInput(event.target.value)}
             />

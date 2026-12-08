@@ -48,7 +48,7 @@ export default function Footer() {
       </div>
 
       <div className="oytf-footer-bottom">
-        <span>© 2026 OGBOR YOUTH TECH FEST</span>
+        <span>© 2027 OGBOR YOUTH TECH FEST</span>
         <span>ORGANISED BY DP HUB &amp; TECH BY LEADPATH</span>
         <a href="#home">BACK TO TOP </a>
       </div>

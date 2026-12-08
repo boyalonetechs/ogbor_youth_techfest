@@ -107,7 +107,7 @@ export default function Hero() {
           <p className="mt-7 max-w-2xl font-rounded text-base leading-relaxed text-[#050B06]/75 md:text-lg">
             Join the biggest youth technology festival in Aba a day of digital
             skills, innovation and new connections at Ogbor Youth Tech Fest
-            2026.
+            2027.
           </p>
 
           <div className="mt-9 flex items-center gap-2">
@@ -134,7 +134,7 @@ export default function Hero() {
           </div>
 
           <p className="mt-6 hidden font-rounded text-[10px] font-bold uppercase tracking-[0.22em] text-[#050B06]/50">
-            Mon 30 Nov 2026 · Ogbor Hill, Aba
+            Mon 30 Nov 2027 · Ogbor Hill, Aba
           </p>
         </div>
 
@@ -146,7 +146,7 @@ export default function Hero() {
           />
           <Image
             src="/hero_profile.png"
-            alt="A young innovator from Aba, representing the future of Ogbor Youth Tech Fest 2026"
+            alt="A young innovator from Aba, representing the future of Ogbor Youth Tech Fest 2027"
             width={1086}
             height={1448}
             priority

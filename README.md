@@ -6,7 +6,7 @@ The attendee form lives at `/register/attend`. Submissions are validated in the
 browser and again on the server, then stored in PostgreSQL through the
 `/api/attendee` route handler.
 
-Every successful registration generates a unique code (`OYTF-2026-0091`) that
+Every successful registration generates a unique code (`OYTF-2027-0091`) that
 is stored in the database and shown in a popup with a copy button. When Resend
 is configured, the same code is emailed to the attendee. Use it at the event
 entrance to look the attendee up from the admin dashboard. Digital skills,
@@ -19,7 +19,7 @@ The six-step volunteer form lives at `/register/volunteer`. It asks for contact
 details, T-shirt size, previous volunteering, preferred team, skills and skill
 level. The browser validates each step and the `/api/volunteer` route handler
 validates the full submission again before storing it in PostgreSQL. Every
-application receives a volunteer code (`OYTFV-2026-0001`), shown on the final
+application receives a volunteer code (`OYTFV-2027-0001`), shown on the final
 step and in the volunteer sheet. The final step also links to the volunteer
 WhatsApp group.
 
@@ -48,8 +48,8 @@ inline warning. Verification codes and database IDs are never editable. The same
 actions are available from the code finder's result popup through
 **EDIT / DELETE**.
 
-**FIND A REGISTRATION** is general: it recognises attendee (`OYTF-2026-####`) and
-volunteer (`OYTFV-2026-####`) codes, no matter which sheet is open, and opens
+**FIND A REGISTRATION** is general: it recognises attendee (`OYTF-2027-####`) and
+volunteer (`OYTFV-2027-####`) codes, no matter which sheet is open, and opens
 the matching person's details.
 
 The headline total counts unique people by name across the attendee and

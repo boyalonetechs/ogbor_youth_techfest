@@ -13,7 +13,7 @@ WITH numbered AS (
   WHERE verification_code IS NULL OR verification_code = ''
 )
 UPDATE volunteer_registrations AS registration
-SET verification_code = 'OYTFV-2026-' || lpad(numbered.position::text, 4, '0')
+SET verification_code = 'OYTFV-2027-' || lpad(numbered.position::text, 4, '0')
 FROM numbered
 WHERE registration.id = numbered.id;
 
