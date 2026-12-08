@@ -56,7 +56,7 @@ const dates = [
     date: "January 2027 – February 2027",
     title: "Training period",
     detail:
-      "Eight Saturdays of practical training, with a Christmas/New Year break as necessary.",
+      "Eight Saturdays of practical training",
   },
   {
     date: "February 2027",

@@ -13,8 +13,10 @@ CREATE TABLE IF NOT EXISTS skill_up_registrations (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
--- One Skill-Up registration per email address, case-insensitive.
-CREATE UNIQUE INDEX IF NOT EXISTS skill_up_registrations_email_unique
+-- Allow repeat Skill-Up registrations with the same email address.
+DROP INDEX IF EXISTS skill_up_registrations_email_unique;
+
+CREATE INDEX IF NOT EXISTS skill_up_registrations_email_idx
   ON skill_up_registrations (lower(email));
 
 CREATE INDEX IF NOT EXISTS skill_up_registrations_track_idx
