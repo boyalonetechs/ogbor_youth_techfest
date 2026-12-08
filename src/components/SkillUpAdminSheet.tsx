@@ -10,6 +10,7 @@ const COLUMNS: { key: keyof SkillUpRegistration; label: string }[] = [
   { key: "email", label: "Email" },
   { key: "residence", label: "Residence" },
   { key: "track", label: "Track" },
+  { key: "payment_choice", label: "Payment option" },
   { key: "additional_info", label: "Notes" },
   { key: "created_at", label: "Registered" },
 ];
@@ -25,6 +26,10 @@ function displayValue(value: SkillUpRegistration[keyof SkillUpRegistration]) {
 function csvCell(value: SkillUpRegistration[keyof SkillUpRegistration]) {
   const text = displayValue(value).replace(/"/g, '""');
   return `"${text}"`;
+}
+
+function paymentChoiceLabel(choice: string): string {
+  return choice === "pay_now" ? "Pay now" : "Register only";
 }
 
 export default function SkillUpAdminSheet({
@@ -47,6 +52,7 @@ export default function SkillUpAdminSheet({
         row.other_residence,
         row.track,
         row.additional_info,
+        paymentChoiceLabel(row.payment_choice),
       ].some((value) => value.toLowerCase().includes(term)),
     );
   }, [registrations, search]);
@@ -59,15 +65,20 @@ export default function SkillUpAdminSheet({
     return [...counts.entries()].sort((a, b) => b[1] - a[1]);
   }, [registrations]);
 
-  const today = new Date().toISOString().slice(0, 10);
-  const registeredToday = registrations.filter((row) =>
-    row.created_at.startsWith(today),
+  const payNowCount = registrations.filter(
+    (row) => row.payment_choice === "pay_now",
   ).length;
+  const registerOnlyCount = registrations.length - payNowCount;
 
   function downloadCsv() {
     const header = COLUMNS.map((column) => csvCell(column.label)).join(",");
     const rows = filtered.map((row) =>
-      COLUMNS.map((column) => csvCell(row[column.key])).join(","),
+      COLUMNS.map((column) => {
+        if (column.key === "payment_choice") {
+          return csvCell(paymentChoiceLabel(row.payment_choice));
+        }
+        return csvCell(row[column.key]);
+      }).join(","),
     );
     const blob = new Blob([[header, ...rows].join("\n")], {
       type: "text/csv;charset=utf-8",
@@ -80,6 +91,18 @@ export default function SkillUpAdminSheet({
     URL.revokeObjectURL(url);
   }
 
+  function renderCell(row: SkillUpRegistration, key: keyof SkillUpRegistration) {
+    if (key === "residence" && row.other_residence) {
+      return `${row.residence} (${row.other_residence})`;
+    }
+
+    if (key === "payment_choice") {
+      return paymentChoiceLabel(row.payment_choice);
+    }
+
+    return displayValue(row[key]);
+  }
+
   return (
     <>
       <div className="oytf-admin-stats">
@@ -89,14 +112,14 @@ export default function SkillUpAdminSheet({
           <small>Learners who submitted the form</small>
         </div>
         <div>
+          <strong>{payNowCount}</strong>
+          <span>Chose to pay now</span>
+          <small>{registerOnlyCount} chose to register only</small>
+        </div>
+        <div>
           <strong>{trackCount.length}</strong>
           <span>Tracks selected</span>
           <small>Across all six digital skills</small>
-        </div>
-        <div>
-          <strong>{registeredToday}</strong>
-          <span>Registered today</span>
-          <small>New Skill-Up learners today</small>
         </div>
       </div>
 
@@ -106,7 +129,7 @@ export default function SkillUpAdminSheet({
           id="skill-up-search"
           type="search"
           value={search}
-          placeholder="Search name, email, WhatsApp, residence or track…"
+          placeholder="Search name, email, WhatsApp, residence, track or payment option…"
           onChange={(event) => setSearch(event.target.value)}
         />
         <span>
@@ -158,11 +181,7 @@ export default function SkillUpAdminSheet({
                 <tr key={row.id}>
                   <td className="oytf-admin-row-number">{index + 1}</td>
                   {COLUMNS.map((column) => (
-                    <td key={column.key}>
-                      {column.key === "residence" && row.other_residence
-                        ? `${row.residence} (${row.other_residence})`
-                        : displayValue(row[column.key])}
-                    </td>
+                    <td key={column.key}>{renderCell(row, column.key)}</td>
                   ))}
                 </tr>
               ))}

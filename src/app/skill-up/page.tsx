@@ -91,7 +91,7 @@ export default function SkillUpPage() {
             <span>SKILL-UP OGBOR HILL</span>
             <span>A POST-EVENT INITIATIVE OF OYTF</span>
           </div>
-
+          Ogbor Youth Tech Fest
           <div className="mt-10 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
             <div>
               <p className="m-0 text-[10px] font-black uppercase tracking-[0.16em] text-brand-forest">
@@ -120,8 +120,8 @@ export default function SkillUpPage() {
               </p>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {[
-                  { label: "Programme start", value: "5 January 2027" },
-                  { label: "Programme ends", value: "20 February 2027" },
+                  { label: "Programme start", value: "January 2027" },
+                  { label: "Programme ends", value: "February 2027" },
                   { label: "Duration", value: "8 Saturdays" },
                   { label: "Participation fee", value: "₦20,000" },
                 ].map((item) => (

@@ -31,6 +31,8 @@ export const SKILL_UP_PAYMENT = {
   bank: "UBA",
 } as const;
 
+export type SkillUpPaymentChoice = "register" | "pay_now";
+
 export const SKILL_UP_WHATSAPP_URL =
   "https://chat.whatsapp.com/FtEHWRmw0GVDWbDvrQ9I5L?s=cl&p=a&iam=2";
 
@@ -42,6 +44,7 @@ export type SkillUpFormValues = {
   otherResidence: string;
   track: string;
   additionalInfo: string;
+  paymentChoice: SkillUpPaymentChoice | "";
 };
 
 export type SkillUpFieldErrors = Partial<
@@ -52,7 +55,9 @@ export type SkillUpValidationResult =
   | { ok: true; data: SkillUpFormValues }
   | { ok: false; errors: SkillUpFieldErrors };
 
-export function emptySkillUpForm(): SkillUpFormValues {
+export function emptySkillUpForm(
+  paymentChoice: SkillUpPaymentChoice | "" = "",
+): SkillUpFormValues {
   return {
     fullName: "",
     whatsapp: "",
@@ -61,6 +66,7 @@ export function emptySkillUpForm(): SkillUpFormValues {
     otherResidence: "",
     track: "",
     additionalInfo: "",
+    paymentChoice,
   };
 }
 
@@ -92,6 +98,12 @@ export function validateSkillUpForm(input: unknown): SkillUpValidationResult {
     otherResidence: readString(source, "otherResidence", 200),
     track: readString(source, "track"),
     additionalInfo: readString(source, "additionalInfo", 2000),
+    paymentChoice:
+      source.paymentChoice === "pay_now"
+        ? "pay_now"
+        : source.paymentChoice === "register"
+          ? "register"
+          : "",
   };
 
   const errors: SkillUpFieldErrors = {};
@@ -101,6 +113,9 @@ export function validateSkillUpForm(input: unknown): SkillUpValidationResult {
   if (!data.email) errors.email = "This field is required.";
   if (!data.residence) errors.residence = "This field is required.";
   if (!data.track) errors.track = "This field is required.";
+  if (!data.paymentChoice) {
+    errors.paymentChoice = "Choose how you want to register.";
+  }
 
   if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
     errors.email = "Enter a valid email address.";

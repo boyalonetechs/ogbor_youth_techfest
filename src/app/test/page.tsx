@@ -41,10 +41,8 @@ export default function page() {
     },
   ];
 
-  const search = input;
-
   const getUsers = users
-    .filter((user) => user.name.toLowerCase().includes(search.toLowerCase()))
+    .filter((user) => user.name.toLowerCase().includes(input.toLowerCase()))
     .map((user) => (
       <div
         className="relative h-54 w-54 overflow-hidden flex flex-col justify-end"

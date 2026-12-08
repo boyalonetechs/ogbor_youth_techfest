@@ -10,6 +10,7 @@ import {
   validateSkillUpForm,
   type SkillUpFieldErrors,
   type SkillUpFormValues,
+  type SkillUpPaymentChoice,
 } from "@/lib/skill-up";
 
 const FIELD_CLASS =
@@ -30,6 +31,9 @@ const PRIMARY_BUTTON =
 const OUTLINE_BUTTON =
   "inline-flex items-center justify-center gap-3 border border-brand-ink/25 bg-transparent px-6 py-4 font-rounded text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink transition-all hover:border-brand-forest hover:bg-brand-forest/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-forest";
 
+const OPTION_CARD =
+  "group flex h-full flex-col items-start gap-3 border border-brand-ink/25 bg-brand-paper p-6 text-left transition-all hover:-translate-y-0.5 hover:border-brand-forest hover:shadow-[5px_5px_0_#00592D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-forest";
+
 const TRACK_FOCUS: Record<string, string> = {
   "Digital Marketing":
     "Social media, content marketing, advertising and brand growth",
@@ -41,11 +45,7 @@ const TRACK_FOCUS: Record<string, string> = {
   "Video Editing": "Video production, storytelling and professional editing",
 };
 
-const STEPS = [
-  { label: "Your details", kicker: "Section 1 of 3" },
-  { label: "Training interest", kicker: "Section 2 of 3" },
-  { label: "Payment & submit", kicker: "Section 3 of 3" },
-] as const;
+const STEPS = ["Your details", "Training interest"] as const;
 
 type FieldName = keyof SkillUpFormValues;
 
@@ -169,6 +169,7 @@ function TextField({
 }
 
 export default function SkillUpForm() {
+  const [stage, setStage] = useState<"choice" | "form">("choice");
   const [step, setStep] = useState(0);
   const [values, setValues] = useState<SkillUpFormValues>(emptySkillUpForm);
   const [errors, setErrors] = useState<SkillUpFieldErrors>({});
@@ -177,6 +178,10 @@ export default function SkillUpForm() {
   );
   const [serverError, setServerError] = useState("");
   const [submittedTrack, setSubmittedTrack] = useState("");
+  const [showWhatsAppModal, setShowWhatsAppModal] = useState(false);
+
+  const isPayNow = values.paymentChoice === "pay_now";
+  const lastStep = STEPS.length - 1;
 
   const setField = (name: FieldName, value: string) => {
     setValues((previous) => ({ ...previous, [name]: value }));
@@ -189,6 +194,15 @@ export default function SkillUpForm() {
     setServerError("");
   };
 
+  const choosePayment = (choice: SkillUpPaymentChoice) => {
+    setValues(emptySkillUpForm(choice));
+    setErrors({});
+    setServerError("");
+    setStep(0);
+    setStage("form");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const validateStep = (target: number): SkillUpFieldErrors => {
     const result = validateSkillUpForm(values);
     const allErrors = result.ok ? {} : result.errors;
@@ -196,7 +210,6 @@ export default function SkillUpForm() {
     const fieldsByStep: Record<number, FieldName[]> = {
       0: ["fullName", "whatsapp", "email", "residence", "otherResidence"],
       1: ["track"],
-      2: [],
     };
 
     const stepErrors: SkillUpFieldErrors = {};
@@ -224,7 +237,7 @@ export default function SkillUpForm() {
       return;
     }
     setErrors({});
-    setStep((current) => Math.min(current + 1, STEPS.length - 1));
+    setStep((current) => Math.min(current + 1, lastStep));
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -258,8 +271,11 @@ export default function SkillUpForm() {
       if (!response.ok || !result.ok) {
         if (result.errors) {
           setErrors(result.errors);
-          const emailError = result.errors.email;
-          if (emailError) setStep(0);
+          if (result.errors.track) {
+            setStep(1);
+          } else {
+            setStep(0);
+          }
         }
         setServerError(
           result.error ?? "Something went wrong. Please try again.",
@@ -270,6 +286,7 @@ export default function SkillUpForm() {
 
       setSubmittedTrack(result.track ?? validation.data.track);
       setStatus("success");
+      setShowWhatsAppModal(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch {
       setServerError(
@@ -283,80 +300,232 @@ export default function SkillUpForm() {
     const firstName = values.fullName.trim().split(/\s+/)[0] || "there";
 
     return (
-      <div
-        className="mx-auto max-w-2xl border border-brand-ink bg-brand-paper p-8 shadow-[8px_8px_0_#00592D] sm:p-12"
-        role="status"
-      >
-        <span className="mb-4 inline-block bg-brand-forest/10 px-2.5 py-1 font-display text-[10px] font-black uppercase tracking-[0.2em] text-brand-forest">
-          Skill-Up registration received
-        </span>
-        <h2 className="font-display text-3xl font-black uppercase tracking-tight text-brand-ink sm:text-5xl">
-          Thank you, <span className="text-brand-forest">{firstName}.</span>
-        </h2>
-
-        <p className="mt-5 font-rounded text-sm leading-relaxed text-brand-muted">
-          You have successfully registered for SKILL-UP Ogbor Hill
-          {submittedTrack ? (
-            <>
-              {" "}
-              on the{" "}
-              <strong className="text-brand-ink">{submittedTrack}</strong> track
-            </>
-          ) : null}
-          . Please complete your payment of{" "}
-          <strong className="text-brand-ink">{SKILL_UP_PAYMENT.amount}</strong>{" "}
-          using the account details below.
-        </p>
-
-        <div className="mt-8 border-2 border-dashed border-brand-forest bg-brand-sun/10 p-6">
-          <span className="block font-rounded text-xs font-extrabold uppercase tracking-[0.14em] text-brand-muted">
-            Payment details
+      <>
+        <div
+          className="mx-auto max-w-2xl border border-brand-ink bg-brand-paper p-8 shadow-[8px_8px_0_#00592D] sm:p-12"
+          role="status"
+        >
+          <span className="mb-4 inline-block bg-brand-forest/10 px-2.5 py-1 font-display text-[10px] font-black uppercase tracking-[0.2em] text-brand-forest">
+            Skill-Up registration received
           </span>
-          <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-            <div>
-              <dt className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.12em] text-brand-muted">
-                Account number
-              </dt>
-              <dd className="mt-0.5 font-display text-lg font-black tracking-wide text-brand-forest">
-                {SKILL_UP_PAYMENT.accountNumber}
-              </dd>
-            </div>
-            <div>
-              <dt className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.12em] text-brand-muted">
-                Bank
-              </dt>
-              <dd className="mt-0.5 font-display text-lg font-black text-brand-forest">
-                {SKILL_UP_PAYMENT.bank}
-              </dd>
-            </div>
-            <div className="sm:col-span-2">
-              <dt className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.12em] text-brand-muted">
-                Account name
-              </dt>
-              <dd className="mt-0.5 font-rounded text-sm font-bold text-brand-ink">
-                {SKILL_UP_PAYMENT.accountName}
-              </dd>
-            </div>
-          </dl>
+          <h2 className="font-display text-3xl font-black uppercase tracking-tight text-brand-ink sm:text-5xl">
+            Thank you, <span className="text-brand-forest">{firstName}.</span>
+          </h2>
+
+          <p className="mt-5 font-rounded text-sm leading-relaxed text-brand-muted">
+            You have successfully registered for SKILL-UP Ogbor Hill
+            {submittedTrack ? (
+              <>
+                {" "}
+                on the{" "}
+                <strong className="text-brand-ink">{submittedTrack}</strong>{" "}
+                track
+              </>
+            ) : null}
+            .{" "}
+            {isPayNow
+              ? "To confirm your place, join our WhatsApp group and submit your proof of payment there."
+              : "You chose to register now and pay later. Join our WhatsApp group for payment details and training updates."}
+          </p>
+
+          <div className="mt-8 border-2 border-dashed border-brand-forest bg-brand-sun/10 p-6">
+            <span className="block font-rounded text-xs font-extrabold uppercase tracking-[0.14em] text-brand-muted">
+              {isPayNow
+                ? "Payment details"
+                : "Payment details for when you are ready"}
+            </span>
+            <dl className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div>
+                <dt className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.12em] text-brand-muted">
+                  Account number
+                </dt>
+                <dd className="mt-0.5 font-display text-lg font-black tracking-wide text-brand-forest">
+                  {SKILL_UP_PAYMENT.accountNumber}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.12em] text-brand-muted">
+                  Bank
+                </dt>
+                <dd className="mt-0.5 font-display text-lg font-black text-brand-forest">
+                  {SKILL_UP_PAYMENT.bank}
+                </dd>
+              </div>
+              <div className="sm:col-span-2">
+                <dt className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.12em] text-brand-muted">
+                  Account name
+                </dt>
+                <dd className="mt-0.5 font-rounded text-sm font-bold text-brand-ink">
+                  {SKILL_UP_PAYMENT.accountName}
+                </dd>
+              </div>
+              <div className="sm:col-span-2">
+                <dt className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.12em] text-brand-muted">
+                  Amount
+                </dt>
+                <dd className="mt-0.5 font-display text-xl font-black text-brand-ink">
+                  {SKILL_UP_PAYMENT.amount}
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <p className="mt-6 font-rounded text-sm leading-relaxed text-brand-muted">
+            Submit your proof of payment in our official Skill-Up WhatsApp group
+            so we can confirm your place and share training updates.
+          </p>
+
+          <div className="mt-6 flex flex-col gap-3.5 sm:flex-row">
+            <a
+              href={SKILL_UP_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={PRIMARY_BUTTON}
+            >
+              Join Skill-Up WhatsApp group <span aria-hidden="true">↗</span>
+            </a>
+            <Link href="/" className={OUTLINE_BUTTON}>
+              Return Home
+            </Link>
+          </div>
         </div>
 
-        <p className="mt-6 font-rounded text-sm leading-relaxed text-brand-muted">
-          After making your payment, join our official Skill-Up WhatsApp group
-          so we can confirm your place and share training updates.
-        </p>
-
-        <div className="mt-6 flex flex-col gap-3.5 sm:flex-row">
-          <a
-            href={SKILL_UP_WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={PRIMARY_BUTTON}
+        {showWhatsAppModal && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-brand-ink/60 p-5"
+            role="presentation"
           >
-            Join Skill-Up WhatsApp group <span aria-hidden="true">↗</span>
-          </a>
-          <Link href="/" className={OUTLINE_BUTTON}>
-            Return Home
-          </Link>
+            <div
+              className="relative w-full max-w-md border border-brand-ink bg-brand-paper p-8 shadow-[8px_8px_0_#00592D]"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="skill-up-whatsapp-title"
+              aria-describedby="skill-up-whatsapp-description"
+            >
+              <span className="inline-block bg-brand-forest/10 px-2.5 py-1 font-display text-[10px] font-black uppercase tracking-[0.2em] text-brand-forest">
+                One more step
+              </span>
+              <h2
+                id="skill-up-whatsapp-title"
+                className="mt-4 font-display text-2xl font-black uppercase leading-tight tracking-tight text-brand-ink sm:text-3xl"
+              >
+                Join the Skill-Up{" "}
+                <span className="text-brand-forest">WhatsApp group.</span>
+              </h2>
+              <p
+                id="skill-up-whatsapp-description"
+                className="mt-3 font-rounded text-sm leading-relaxed text-brand-muted"
+              >
+                {isPayNow
+                  ? "Your registration is in. Join our official WhatsApp group and submit your proof of payment there to confirm your place."
+                  : "Your registration is in. Join our official WhatsApp group — this is where we share payment details and you can submit your proof of payment when you are ready."}
+              </p>
+
+              <a
+                href={SKILL_UP_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${PRIMARY_BUTTON} mt-6 w-full`}
+                onClick={() => setShowWhatsAppModal(false)}
+              >
+                Join WhatsApp group <span aria-hidden="true">↗</span>
+              </a>
+              <button
+                type="button"
+                className="mt-3 w-full py-3 font-rounded text-xs font-extrabold uppercase tracking-[0.14em] text-brand-ink/60 transition-colors hover:text-brand-forest"
+                onClick={() => setShowWhatsAppModal(false)}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        )}
+      </>
+    );
+  }
+
+  if (stage === "choice") {
+    return (
+      <div className="mx-auto max-w-4xl">
+        <div className="border border-brand-ink bg-brand-paper shadow-[8px_8px_0_#050B06]">
+          <div className="border-b border-brand-ink/15 px-6 py-5 sm:px-10">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="bg-brand-forest/10 px-2.5 py-1 font-display text-[10px] font-black uppercase tracking-[0.2em] text-brand-forest">
+                Ogbor Youth Tech Fest
+              </span>
+              <span className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand-muted">
+                Step 1 of 2 · Choose an option
+              </span>
+            </div>
+
+            <h1 className="mt-4 font-display text-3xl font-black uppercase leading-none tracking-tight text-brand-ink sm:text-4xl">
+              SKILL-UP <span className="text-brand-forest">registration.</span>
+            </h1>
+            <p className="mt-3 max-w-2xl font-rounded text-sm leading-relaxed text-brand-muted">
+              Thank you for your interest in the SKILL-UP Saturday Programme, an
+              eight-Saturday practical training initiative designed to equip
+              young people with relevant digital skills and opportunities in the
+              digital economy.
+            </p>
+          </div>
+
+          <div className="p-6 sm:p-10">
+            <h2 className="font-display text-2xl font-black uppercase leading-tight tracking-tight text-brand-ink sm:text-3xl">
+              How would you like to{" "}
+              <span className="text-brand-forest">register?</span>
+            </h2>
+            <p className="mt-3 max-w-2xl font-rounded text-sm leading-relaxed text-brand-muted">
+              Choose whether you want to pay the{" "}
+              <strong className="text-brand-ink">
+                {SKILL_UP_PAYMENT.amount}
+              </strong>{" "}
+              participation fee now or simply register and pay later. You can
+              register more than once with the same email address if you are
+              signing up for someone else.
+            </p>
+
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                className={OPTION_CARD}
+                onClick={() => choosePayment("pay_now")}
+              >
+                <span className="bg-brand-forest px-2.5 py-1 font-display text-[10px] font-black uppercase tracking-[0.18em] text-brand-paper">
+                  Pay now
+                </span>
+                <span className="font-display text-xl font-black uppercase leading-tight tracking-tight text-brand-ink">
+                  Pay now
+                </span>
+                <span className="font-rounded text-sm leading-relaxed text-brand-muted">
+                  Register, then make your payment and submit your proof of
+                  payment in our WhatsApp group to confirm your place.
+                </span>
+                <span className="mt-auto inline-flex items-center gap-2 pt-2 font-rounded text-xs font-extrabold uppercase tracking-[0.12em] text-brand-forest">
+                  Choose pay now <span aria-hidden="true">→</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
+                className={OPTION_CARD}
+                onClick={() => choosePayment("register")}
+              >
+                <span className="bg-brand-ink/10 px-2.5 py-1 font-display text-[10px] font-black uppercase tracking-[0.18em] text-brand-ink">
+                  Just register
+                </span>
+                <span className="font-display text-xl font-black uppercase leading-tight tracking-tight text-brand-ink">
+                  Register now, pay later
+                </span>
+                <span className="font-rounded text-sm leading-relaxed text-brand-muted">
+                  Submit your details without payment. We will share the payment
+                  details so you can complete your fee later.
+                </span>
+                <span className="mt-auto inline-flex items-center gap-2 pt-2 font-rounded text-xs font-extrabold uppercase tracking-[0.12em] text-brand-forest">
+                  Choose just register <span aria-hidden="true">→</span>
+                </span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -371,7 +540,7 @@ export default function SkillUpForm() {
               Ogbor Youth Tech Fest
             </span>
             <span className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand-muted">
-              {STEPS[step].kicker}
+              Section {step + 1} of {STEPS.length}
             </span>
           </div>
 
@@ -379,19 +548,18 @@ export default function SkillUpForm() {
             SKILL-UP <span className="text-brand-forest">registration.</span>
           </h1>
           <p className="mt-3 max-w-2xl font-rounded text-sm leading-relaxed text-brand-muted">
-            Thank you for your interest in the SKILL-UP Saturday Programme, an
-            eight-Saturday practical training initiative designed to equip young
-            people with relevant digital skills and opportunities in the digital
-            economy.
+            {isPayNow
+              ? "You chose to pay now. Complete your details and choose a track. After you submit, we will show the payment account details and ask you to send your proof of payment in our WhatsApp group."
+              : "You chose to register now and pay later. Complete your details and choose a track to reserve your place."}
           </p>
 
-          <div className="mt-6 grid gap-2 sm:grid-cols-3">
-            {STEPS.map((item, index) => {
+          <div className="mt-6 grid gap-2 sm:grid-cols-2">
+            {STEPS.map((label, index) => {
               const state =
                 index === step ? "current" : index < step ? "done" : "todo";
               return (
                 <div
-                  key={item.label}
+                  key={label}
                   className={`border px-3 py-2.5 ${
                     state === "current"
                       ? "border-brand-forest bg-brand-forest/10"
@@ -404,7 +572,7 @@ export default function SkillUpForm() {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="mt-0.5 block font-rounded text-[11px] font-bold text-brand-ink/75">
-                    {item.label}
+                    {label}
                   </span>
                 </div>
               );
@@ -557,6 +725,16 @@ export default function SkillUpForm() {
 
           {step === 1 && (
             <div className="space-y-8">
+              {isPayNow && (
+                <div className="border border-brand-forest/25 bg-brand-forest/5 p-4">
+                  <p className="m-0 font-rounded text-xs leading-relaxed text-brand-ink/80">
+                    <strong className="text-brand-forest">Paying now:</strong>{" "}
+                    after you submit, we will show the account number and ask you
+                    to send your proof of payment in our WhatsApp group.
+                  </p>
+                </div>
+              )}
+
               <Field
                 name="track"
                 label="Which digital skill would you like to learn?"
@@ -634,139 +812,6 @@ export default function SkillUpForm() {
             </div>
           )}
 
-          {step === 2 && (
-            <div className="space-y-8">
-              <div>
-                <span className="bg-brand-forest/10 px-2.5 py-1 font-display text-[10px] font-black uppercase tracking-[0.2em] text-brand-forest">
-                  Payment
-                </span>
-                <h2 className="mt-4 font-display text-2xl font-black uppercase leading-tight tracking-tight text-brand-ink sm:text-3xl">
-                  Make your payment to complete{" "}
-                  <span className="text-brand-forest">registration.</span>
-                </h2>
-                <p className="mt-3 font-rounded text-sm leading-relaxed text-brand-muted">
-                  Please make your payment now to enable us to facilitate your
-                  request. The registration fee for the Skill-Up programme is{" "}
-                  <strong className="text-brand-ink">
-                    {SKILL_UP_PAYMENT.amount} only
-                  </strong>
-                  .
-                </p>
-              </div>
-
-              <div className="border-2 border-brand-ink bg-brand-sun/20 p-6 shadow-[6px_6px_0_#050B06]">
-                <dl className="grid gap-5 sm:grid-cols-2">
-                  <div>
-                    <dt className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-muted">
-                      Account Number
-                    </dt>
-                    <dd className="mt-1 font-display text-2xl font-black tracking-wider text-brand-forest">
-                      {SKILL_UP_PAYMENT.accountNumber}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-muted">
-                      Bank
-                    </dt>
-                    <dd className="mt-1 font-display text-2xl font-black text-brand-forest">
-                      {SKILL_UP_PAYMENT.bank}
-                    </dd>
-                  </div>
-                  <div className="sm:col-span-2">
-                    <dt className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-muted">
-                      Account Name
-                    </dt>
-                    <dd className="mt-1 font-rounded text-base font-bold text-brand-ink">
-                      {SKILL_UP_PAYMENT.accountName}
-                    </dd>
-                  </div>
-                  <div className="sm:col-span-2">
-                    <dt className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-muted">
-                      Amount
-                    </dt>
-                    <dd className="mt-1 font-display text-3xl font-black text-brand-ink">
-                      {SKILL_UP_PAYMENT.amount}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-
-              <div className="border border-brand-forest/25 bg-brand-forest/5 p-5">
-                <p className="m-0 font-rounded text-sm leading-relaxed text-brand-ink/80">
-                  After making your payment, please join our official Skill-Up
-                  WhatsApp group:{" "}
-                  <strong className="text-brand-forest">
-                    Skill-Up Ogbor 2027/2027
-                  </strong>
-                  .
-                </p>
-                <a
-                  href={SKILL_UP_WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${OUTLINE_BUTTON} mt-4`}
-                >
-                  Join the WhatsApp group <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-
-              <div className="border border-brand-ink/15 p-5">
-                <p className="m-0 font-rounded text-xs font-extrabold uppercase tracking-[0.14em] text-brand-forest">
-                  Your registration summary
-                </p>
-                <dl className="mt-4 grid gap-3 sm:grid-cols-2">
-                  <div>
-                    <dt className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.12em] text-brand-muted">
-                      Full name
-                    </dt>
-                    <dd className="mt-0.5 font-rounded text-sm font-bold text-brand-ink">
-                      {values.fullName}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.12em] text-brand-muted">
-                      WhatsApp
-                    </dt>
-                    <dd className="mt-0.5 font-rounded text-sm font-bold text-brand-ink">
-                      {values.whatsapp}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.12em] text-brand-muted">
-                      Email
-                    </dt>
-                    <dd className="mt-0.5 break-all font-rounded text-sm font-bold text-brand-ink">
-                      {values.email}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.12em] text-brand-muted">
-                      Track
-                    </dt>
-                    <dd className="mt-0.5 font-rounded text-sm font-bold text-brand-ink">
-                      {values.track}
-                    </dd>
-                  </div>
-                  <div className="sm:col-span-2">
-                    <dt className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.12em] text-brand-muted">
-                      Residence
-                    </dt>
-                    <dd className="mt-0.5 font-rounded text-sm font-bold text-brand-ink">
-                      {values.residence === "Other"
-                        ? values.otherResidence
-                        : values.residence}
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-
-              <p className="font-rounded text-xs leading-relaxed text-brand-muted">
-                Thank you for being part of the Skill-Up programme. We look
-                forward to seeing you there!
-              </p>
-            </div>
-          )}
-
           {serverError && (
             <div
               className="mt-8 border-l-4 border-red-700 bg-red-50 p-4"
@@ -786,6 +831,7 @@ export default function SkillUpForm() {
                   className={OUTLINE_BUTTON}
                   onClick={() => {
                     setStep((current) => Math.max(current - 1, 0));
+                    setServerError("");
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
                   disabled={status === "submitting"}
@@ -793,7 +839,20 @@ export default function SkillUpForm() {
                   <span aria-hidden="true">←</span> Back
                 </button>
               )}
-              {step < STEPS.length - 1 ? (
+              {step === 0 && (
+                <button
+                  type="button"
+                  className={OUTLINE_BUTTON}
+                  onClick={() => {
+                    setStage("choice");
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                  disabled={status === "submitting"}
+                >
+                  <span aria-hidden="true">←</span> Change option
+                </button>
+              )}
+              {step < lastStep ? (
                 <button
                   type="button"
                   className={PRIMARY_BUTTON}
@@ -817,8 +876,7 @@ export default function SkillUpForm() {
               )}
             </div>
             <p className="max-w-xs font-rounded text-xs leading-relaxed text-brand-muted">
-              By submitting, you confirm that the details above are correct and
-              that you have read the payment instructions.
+              By submitting, you confirm that the details above are correct.
             </p>
           </div>
         </form>

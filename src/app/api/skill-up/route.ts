@@ -32,13 +32,15 @@ export async function POST(request: Request) {
     otherResidence,
     track,
     additionalInfo,
+    paymentChoice,
   } = result.data;
 
   try {
     const inserted = await getPool().query<{ id: string; track: string }>(
       `INSERT INTO skill_up_registrations
-        (full_name, whatsapp, email, residence, other_residence, track, additional_info)
-       VALUES ($1, $2, $3, $4, $5, $6, $7)
+        (full_name, whatsapp, email, residence, other_residence, track,
+         additional_info, payment_choice)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
        RETURNING id, track`,
       [
         fullName,
@@ -48,6 +50,7 @@ export async function POST(request: Request) {
         residence === "Other" ? otherResidence : "",
         track,
         additionalInfo,
+        paymentChoice,
       ],
     );
 

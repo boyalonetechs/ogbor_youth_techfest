@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS skill_up_registrations (
   other_residence TEXT NOT NULL DEFAULT '',
   track TEXT NOT NULL,
   additional_info TEXT NOT NULL DEFAULT '',
+  payment_choice TEXT NOT NULL DEFAULT 'register',
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
