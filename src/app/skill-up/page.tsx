@@ -121,7 +121,7 @@ export default function SkillUpPage() {
               </p>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {[
-                  { label: "Programme start", value: "5 December 2026" },
+                  { label: "Programme start", value: "5 January 2026" },
                   { label: "Programme ends", value: "20 February 2027" },
                   { label: "Duration", value: "8 Saturdays" },
                   { label: "Participation fee", value: "₦20,000" },

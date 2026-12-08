@@ -422,7 +422,7 @@ export default function SkillUpForm() {
               <div className="border border-brand-forest/20 bg-brand-forest/5 p-4">
                 <p className="m-0 font-rounded text-xs leading-relaxed text-brand-ink/80">
                   <strong className="text-brand-forest">Programme details:</strong>{" "}
-                  Duration: 8 Saturdays · Period: December 2026 – February 2027 ·
+                  Duration: 8 Saturdays · Period: January 2026 – February 2027 ·
                   Participation fee: {SKILL_UP_PAYMENT.amount} · One course per
                   learner.
                 </p>
