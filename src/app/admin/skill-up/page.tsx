@@ -47,7 +47,11 @@ async function SkillUpAdminContent() {
   }
 
   const registrations = await getSkillUpRegistrations();
-  return <SkillUpAdminSheet registrations={registrations} />;
+  return (
+    <div className="oytf-admin-main">
+      <SkillUpAdminSheet registrations={registrations} />
+    </div>
+  );
 }
 
 export default function SkillUpAdminPage() {

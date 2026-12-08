@@ -11,6 +11,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Registration } from "@/lib/registrations";
 import { buildEventEmailHtml } from "@/lib/event-email-template";
+import { buildSkillUpEmailHtml } from "@/lib/skill-up-email-template";
 import {
   EMAIL_IMAGE_ACCEPT,
   EMAIL_IMAGE_MAX_BYTES,
@@ -102,6 +103,14 @@ export default function AdminCompose({ registrations }: AdminComposeProps) {
     setFormat("html");
     setSubject("You're Invited! Ogbor Youth Tech Fest");
     setHtml(buildEventEmailHtml({ name: "{{name}}" }));
+    setError("");
+    setResult(null);
+  }
+
+  function applySkillUpTemplate() {
+    setFormat("html");
+    setSubject("Introducing the SKILL-UP Saturday Programme");
+    setHtml(buildSkillUpEmailHtml());
     setError("");
     setResult(null);
   }
@@ -211,14 +220,24 @@ export default function AdminCompose({ registrations }: AdminComposeProps) {
               message.
             </p>
 
-            <button
-              type="button"
-              className="oytf-button oytf-button--outline oytf-compose-template"
-              onClick={applyEventTemplate}
-              disabled={sending}
-            >
-              USE EVENT TEMPLATE
-            </button>
+            <div className="oytf-compose-templates">
+              <button
+                type="button"
+                className="oytf-button oytf-button--outline oytf-compose-template"
+                onClick={applyEventTemplate}
+                disabled={sending}
+              >
+                USE EVENT TEMPLATE
+              </button>
+              <button
+                type="button"
+                className="oytf-button oytf-button--outline oytf-compose-template"
+                onClick={applySkillUpTemplate}
+                disabled={sending}
+              >
+                USE SKILL-UP TEMPLATE
+              </button>
+            </div>
 
             <label htmlFor="compose-subject">Subject</label>
             <input

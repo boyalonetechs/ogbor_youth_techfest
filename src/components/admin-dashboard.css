@@ -1,4 +1,5 @@
 .oytf.oytf-admin-page {
+  min-height: 100vh;
   background: var(--oytf-lime);
   color: var(--oytf-ink);
 }
@@ -918,9 +919,16 @@ textarea.oytf-admin-edit-input {
   font-weight: 800;
 }
 
+.oytf-compose-templates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
 .oytf-compose-template {
   align-self: flex-start;
-  margin-top: 14px;
+  margin-top: 0;
 }
 
 .oytf-compose-form input[type="file"] {
