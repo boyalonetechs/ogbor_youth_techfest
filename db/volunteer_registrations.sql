@@ -1,4 +1,4 @@
--- Ogbor Youth Tech Fest 2027 — volunteer applications
+-- Ogbor Youth Tech Fest — volunteer applications
 -- Run with: psql "$DATABASE_URL" -f db/volunteer_registrations.sql
 
 CREATE TABLE IF NOT EXISTS volunteer_registrations (

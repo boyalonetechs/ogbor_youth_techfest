@@ -137,7 +137,9 @@ export default function AdminDashboard({
   const [search, setSearch] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [selectedCode, setSelectedCode] = useState("");
-  const [editingRecord, setEditingRecord] = useState<EditingRecord | null>(null);
+  const [editingRecord, setEditingRecord] = useState<EditingRecord | null>(
+    null,
+  );
   const [codeInput, setCodeInput] = useState(DEFAULT_CODE_VALUE);
   const [sortBy, setSortBy] = useState<SortKey>("created_desc");
   const [lookupResult, setLookupResult] = useState<LookupResult | null>(null);
@@ -147,9 +149,8 @@ export default function AdminDashboard({
   const [confirmSendCodes, setConfirmSendCodes] = useState(false);
   const [sendingCodes, setSendingCodes] = useState(false);
   const [sendCodesError, setSendCodesError] = useState("");
-  const [sendCodesSummary, setSendCodesSummary] = useState<SendCodesSummary | null>(
-    null,
-  );
+  const [sendCodesSummary, setSendCodesSummary] =
+    useState<SendCodesSummary | null>(null);
 
   const phase = !configured ? "error" : !authenticated ? "locked" : "ready";
 
@@ -202,7 +203,9 @@ export default function AdminDashboard({
       const response = await fetch("/api/admin/send-registration-codes", {
         method: "POST",
       });
-      const data = (await response.json().catch(() => ({}))) as Partial<SendCodesSummary> & {
+      const data = (await response
+        .json()
+        .catch(() => ({}))) as Partial<SendCodesSummary> & {
         error?: string;
       };
 
@@ -260,8 +263,8 @@ export default function AdminDashboard({
     const term = search.trim().toLowerCase();
     if (!term) return registrations;
     return registrations.filter((row) =>
-      [row.full_name, row.email, row.phone, row.verification_code].some((value) =>
-        value.toLowerCase().includes(term),
+      [row.full_name, row.email, row.phone, row.verification_code].some(
+        (value) => value.toLowerCase().includes(term),
       ),
     );
   }, [registrations, search]);
@@ -289,7 +292,10 @@ export default function AdminDashboard({
 
     return {
       total: countDistinctPeople([...attendeeNames, ...volunteerNames]),
-      today: countDistinctPeople([...todayAttendeeNames, ...todayVolunteerNames]),
+      today: countDistinctPeople([
+        ...todayAttendeeNames,
+        ...todayVolunteerNames,
+      ]),
       verified: registrations.filter((row) => row.verified_at).length,
       attendees: registrations.length,
       volunteers: volunteers.length,
@@ -364,7 +370,11 @@ export default function AdminDashboard({
             onChange={(event) => setPassword(event.target.value)}
             required
           />
-          {loginError && <p className="oytf-admin-error" role="alert">{loginError}</p>}
+          {loginError && (
+            <p className="oytf-admin-error" role="alert">
+              {loginError}
+            </p>
+          )}
           <button className="oytf-button" type="submit" disabled={busy}>
             {busy ? "SIGNING IN…" : "SIGN IN"} <span aria-hidden="true">→</span>
           </button>
@@ -379,8 +389,15 @@ export default function AdminDashboard({
         <div className="oytf-admin-login">
           <span>ADMIN ACCESS</span>
           <h2>Setup needed</h2>
-          <p>Set DATABASE_URL and ADMIN_PASSWORD in .env.local, then restart the app.</p>
-          <button className="oytf-button" type="button" onClick={() => router.refresh()}>
+          <p>
+            Set DATABASE_URL and ADMIN_PASSWORD in .env.local, then restart the
+            app.
+          </p>
+          <button
+            className="oytf-button"
+            type="button"
+            onClick={() => router.refresh()}
+          >
             RETRY <span aria-hidden="true">↻</span>
           </button>
         </div>
@@ -393,7 +410,7 @@ export default function AdminDashboard({
       <div className="oytf-admin-main">
         <header className="oytf-admin-header">
           <div>
-            <span className="oytf-admin-eyebrow">OGBOR YOUTH TECH FEST 2027</span>
+            <span className="oytf-admin-eyebrow">Ogbor Youth Tech Fest</span>
             <h1>REGISTRATION DASHBOARD</h1>
             <p>
               {!activeSheet
@@ -435,16 +452,29 @@ export default function AdminDashboard({
               {optionsOpen ? "HIDE OPTIONS" : "OPTIONS"}{" "}
               <span aria-hidden="true">{optionsOpen ? "×" : "⚙"}</span>
             </button>
-            <Link href="/volunteer-admin" className="oytf-button oytf-button--outline">
+            <Link
+              href="/volunteer-admin"
+              className="oytf-button oytf-button--outline"
+            >
               MANUAL ENTRY <span aria-hidden="true">＋</span>
             </Link>
-            <Link href="/admin/skill-up" className="oytf-button oytf-button--outline">
+            <Link
+              href="/admin/skill-up"
+              className="oytf-button oytf-button--outline"
+            >
               SKILL-UP <span aria-hidden="true">↗</span>
             </Link>
-            <a href="/admin/compose" className="oytf-button oytf-button--outline">
+            <a
+              href="/admin/compose"
+              className="oytf-button oytf-button--outline"
+            >
               COMPOSE EMAIL <span aria-hidden="true">✉</span>
             </a>
-            <button type="button" className="oytf-admin-signout" onClick={() => void handleLogout()}>
+            <button
+              type="button"
+              className="oytf-admin-signout"
+              onClick={() => void handleLogout()}
+            >
               Sign out
             </button>
 
@@ -467,7 +497,9 @@ export default function AdminDashboard({
                   <span aria-hidden="true">✉</span>
                 </button>
                 {sendCodesError && (
-                  <p className="oytf-admin-error" role="alert">{sendCodesError}</p>
+                  <p className="oytf-admin-error" role="alert">
+                    {sendCodesError}
+                  </p>
                 )}
                 {sendCodesSummary && (
                   <p
@@ -478,9 +510,12 @@ export default function AdminDashboard({
                     }
                     role="status"
                   >
-                    Sent {sendCodesSummary.sent} of {sendCodesSummary.total} codes.
-                    {sendCodesSummary.failed > 0 && ` ${sendCodesSummary.failed} failed.`}
-                    {sendCodesSummary.skipped > 0 && ` ${sendCodesSummary.skipped} skipped.`}
+                    Sent {sendCodesSummary.sent} of {sendCodesSummary.total}{" "}
+                    codes.
+                    {sendCodesSummary.failed > 0 &&
+                      ` ${sendCodesSummary.failed} failed.`}
+                    {sendCodesSummary.skipped > 0 &&
+                      ` ${sendCodesSummary.skipped} skipped.`}
                     {sendCodesSummary.errors.length > 0 &&
                       ` ${sendCodesSummary.errors.slice(0, 3).join(" | ")}`}
                   </p>
@@ -496,16 +531,20 @@ export default function AdminDashboard({
             <span>Total registered people</span>
             <small>Unique name across both sheets</small>
           </div>
-          <div><strong>{stats.today}</strong><span>Registered today</span></div>
-          <div><strong>{stats.verified}</strong><span>Verified on site</span></div>
+          <div>
+            <strong>{stats.today}</strong>
+            <span>Registered today</span>
+          </div>
+          <div>
+            <strong>{stats.verified}</strong>
+            <span>Verified on site</span>
+          </div>
         </div>
 
         <section className="oytf-admin-verify mt-10">
           <div>
             <h2>FIND A REGISTRATION</h2>
-            <p>
-              Type or paste any code to find an attendee or volunteer.
-            </p>
+            <p>Type or paste any code to find an attendee or volunteer.</p>
           </div>
           <form className="oytf-admin-verify-actions" onSubmit={handleLookup}>
             <input
@@ -520,18 +559,26 @@ export default function AdminDashboard({
             </button>
           </form>
           {lookupError && (
-            <p className="oytf-admin-error" role="alert">{lookupError}</p>
+            <p className="oytf-admin-error" role="alert">
+              {lookupError}
+            </p>
           )}
         </section>
 
-        <div className="oytf-admin-sheet-picker" role="group" aria-label="Choose a sheet">
+        <div
+          className="oytf-admin-sheet-picker"
+          role="group"
+          aria-label="Choose a sheet"
+        >
           <button
             type="button"
             className={`oytf-admin-sheet-picker__button ${activeSheet === "attendee" ? "is-active" : ""}`}
             aria-pressed={activeSheet === "attendee"}
             onClick={() => openSheet("attendee")}
           >
-            <span className="oytf-admin-sheet-picker__label">ATTENDEE SHEET</span>
+            <span className="oytf-admin-sheet-picker__label">
+              ATTENDEE SHEET
+            </span>
             <strong>{stats.attendees}</strong>
             <span className="oytf-admin-sheet-picker__note">
               Registration records · click to open
@@ -543,7 +590,9 @@ export default function AdminDashboard({
             aria-pressed={activeSheet === "volunteer"}
             onClick={() => openSheet("volunteer")}
           >
-            <span className="oytf-admin-sheet-picker__label">VOLUNTEER SHEET</span>
+            <span className="oytf-admin-sheet-picker__label">
+              VOLUNTEER SHEET
+            </span>
             <strong>{stats.volunteers}</strong>
             <span className="oytf-admin-sheet-picker__note">
               Volunteer applications · click to open
@@ -579,60 +628,35 @@ export default function AdminDashboard({
         )}
 
         {activeSheet === "attendee" ? (
-        <div className="oytf-admin-sheet oytf-admin-sheet--attendee">
-          <div className="oytf-admin-sheet-bar">
-            <span>REGISTRATION SHEET</span>
-            <label className="oytf-admin-sort">
-              Sort by
-              <select
-                value={sortBy}
-                aria-label="Sort registrations"
-                onChange={(event) => setSortBy(event.target.value as SortKey)}
-              >
-                {SORT_OPTIONS.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <span>
-              {sheetRegistrations.length} row
-              {sheetRegistrations.length === 1 ? "" : "s"}
-            </span>
-          </div>
-          <div className="oytf-admin-sheet-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th className="oytf-admin-row-number">#</th>
-                  {COLUMNS.map((column) => (
-                    <th
-                      key={column.key}
-                      className={
-                        column.key === "verification_code"
-                          ? "oytf-admin-code-cell"
-                          : undefined
-                      }
-                    >
-                      {column.label}
-                    </th>
+          <div className="oytf-admin-sheet oytf-admin-sheet--attendee">
+            <div className="oytf-admin-sheet-bar">
+              <span>REGISTRATION SHEET</span>
+              <label className="oytf-admin-sort">
+                Sort by
+                <select
+                  value={sortBy}
+                  aria-label="Sort registrations"
+                  onChange={(event) => setSortBy(event.target.value as SortKey)}
+                >
+                  {SORT_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
                   ))}
-                </tr>
-              </thead>
-              <tbody>
-                {sheetRegistrations.map((row, index) => (
-                  <tr
-                    key={row.verification_code}
-                    className={row.verification_code === selectedCode ? "is-active" : ""}
-                    onClick={() => {
-                      setSelectedCode(row.verification_code);
-                      setEditingRecord({ kind: "attendee", record: row });
-                    }}
-                  >
-                    <td className="oytf-admin-row-number">{index + 1}</td>
+                </select>
+              </label>
+              <span>
+                {sheetRegistrations.length} row
+                {sheetRegistrations.length === 1 ? "" : "s"}
+              </span>
+            </div>
+            <div className="oytf-admin-sheet-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th className="oytf-admin-row-number">#</th>
                     {COLUMNS.map((column) => (
-                      <td
+                      <th
                         key={column.key}
                         className={
                           column.key === "verification_code"
@@ -640,22 +664,51 @@ export default function AdminDashboard({
                             : undefined
                         }
                       >
-                        {column.key === "verified_at" && row.verified_at ? (
-                          <span className="oytf-admin-pill">Verified</span>
-                        ) : (
-                          displayValue(row[column.key])
-                        )}
-                      </td>
+                        {column.label}
+                      </th>
                     ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-            {sheetRegistrations.length === 0 && (
-              <p className="oytf-admin-empty">No registrations yet.</p>
-            )}
+                </thead>
+                <tbody>
+                  {sheetRegistrations.map((row, index) => (
+                    <tr
+                      key={row.verification_code}
+                      className={
+                        row.verification_code === selectedCode
+                          ? "is-active"
+                          : ""
+                      }
+                      onClick={() => {
+                        setSelectedCode(row.verification_code);
+                        setEditingRecord({ kind: "attendee", record: row });
+                      }}
+                    >
+                      <td className="oytf-admin-row-number">{index + 1}</td>
+                      {COLUMNS.map((column) => (
+                        <td
+                          key={column.key}
+                          className={
+                            column.key === "verification_code"
+                              ? "oytf-admin-code-cell"
+                              : undefined
+                          }
+                        >
+                          {column.key === "verified_at" && row.verified_at ? (
+                            <span className="oytf-admin-pill">Verified</span>
+                          ) : (
+                            displayValue(row[column.key])
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {sheetRegistrations.length === 0 && (
+                <p className="oytf-admin-empty">No registrations yet.</p>
+              )}
+            </div>
           </div>
-        </div>
         ) : activeSheet === "volunteer" ? (
           <VolunteerSheet
             volunteers={volunteers}
@@ -710,7 +763,9 @@ export default function AdminDashboard({
                     <div>
                       <dt>Status</dt>
                       <dd>
-                        {lookupResult.row.verified_at ? "Verified" : "Not verified"}
+                        {lookupResult.row.verified_at
+                          ? "Verified"
+                          : "Not verified"}
                       </dd>
                     </div>
                   </>
@@ -733,14 +788,17 @@ export default function AdminDashboard({
                 )}
                 <div>
                   <dt>Registered</dt>
-                  <dd>{new Date(lookupResult.row.created_at).toLocaleString()}</dd>
+                  <dd>
+                    {new Date(lookupResult.row.created_at).toLocaleString()}
+                  </dd>
                 </div>
               </dl>
-              {lookupResult.kind === "attendee" && lookupResult.row.additional_info && (
-                <p className="oytf-admin-modal-note">
-                  {lookupResult.row.additional_info}
-                </p>
-              )}
+              {lookupResult.kind === "attendee" &&
+                lookupResult.row.additional_info && (
+                  <p className="oytf-admin-modal-note">
+                    {lookupResult.row.additional_info}
+                  </p>
+                )}
               <div className="oytf-admin-edit-actions">
                 <button
                   type="button"
@@ -834,7 +892,6 @@ export default function AdminDashboard({
             </div>
           </div>
         )}
-
       </div>
     </div>
   );

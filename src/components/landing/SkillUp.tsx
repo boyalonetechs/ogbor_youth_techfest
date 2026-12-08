@@ -62,7 +62,7 @@ export default function SkillUp() {
           </p>
           <p className="mt-4 max-w-[680px] text-[15px] leading-[1.85] text-black/72">
             SKILL-UP Ogbor Hill is a post-event digital empowerment initiative
-            of Ogbor Youth Tech Fest 2027, organised by DP Hub &amp; Tech by
+            of Ogbor Youth Tech Fest, organised by DP Hub &amp; Tech by
             Leadpath. Over eight Saturdays, each participant will focus on one
             selected course, receive hands-on instruction, complete practical
             assignments and develop a project that demonstrates their acquired
@@ -105,7 +105,6 @@ export default function SkillUp() {
               </li>
             ))}
           </ul>
-
         </div>
       </div>
     </section>

@@ -94,8 +94,8 @@ export default function GetInvolved() {
           </h2>
           <p className="mb-1 max-w-[360px] text-[13px] leading-[1.7] text-black/65">
             Whether you want to learn, contribute or showcase your work, there
-            is a place for you at Ogbor Youth Tech Fest 2027. Skill-Up and
-            volunteer registration are now open.
+            is a place for you at Ogbor Youth Tech Fest. Skill-Up and volunteer
+            registration are now open.
           </p>
         </div>
 

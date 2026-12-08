@@ -299,8 +299,8 @@ export default function SkillUpForm() {
           {submittedTrack ? (
             <>
               {" "}
-              on the <strong className="text-brand-ink">{submittedTrack}</strong>{" "}
-              track
+              on the{" "}
+              <strong className="text-brand-ink">{submittedTrack}</strong> track
             </>
           ) : null}
           . Please complete your payment of{" "}
@@ -341,8 +341,8 @@ export default function SkillUpForm() {
         </div>
 
         <p className="mt-6 font-rounded text-sm leading-relaxed text-brand-muted">
-          After making your payment, join our official Skill-Up WhatsApp group so
-          we can confirm your place and share training updates.
+          After making your payment, join our official Skill-Up WhatsApp group
+          so we can confirm your place and share training updates.
         </p>
 
         <div className="mt-6 flex flex-col gap-3.5 sm:flex-row">
@@ -368,7 +368,7 @@ export default function SkillUpForm() {
         <div className="border-b border-brand-ink/15 px-6 py-5 sm:px-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="bg-brand-forest/10 px-2.5 py-1 font-display text-[10px] font-black uppercase tracking-[0.2em] text-brand-forest">
-              Ogbor Youth Tech Fest 2027
+              Ogbor Youth Tech Fest
             </span>
             <span className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.16em] text-brand-muted">
               {STEPS[step].kicker}
@@ -421,7 +421,9 @@ export default function SkillUpForm() {
             <div className="space-y-8">
               <div className="border border-brand-forest/20 bg-brand-forest/5 p-4">
                 <p className="m-0 font-rounded text-xs leading-relaxed text-brand-ink/80">
-                  <strong className="text-brand-forest">Programme details:</strong>{" "}
+                  <strong className="text-brand-forest">
+                    Programme details:
+                  </strong>{" "}
                   Duration: 8 Saturdays · Period: January 2027 – February 2027 ·
                   Participation fee: {SKILL_UP_PAYMENT.amount} · One course per
                   learner.

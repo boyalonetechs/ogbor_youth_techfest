@@ -1,4 +1,4 @@
--- Ogbor Youth Tech Fest 2027 — SKILL-UP learner registrations
+-- Ogbor Youth Tech Fest — SKILL-UP learner registrations
 -- Run with: psql "$DATABASE_URL" -f db/skill_up_registrations.sql
 
 CREATE TABLE IF NOT EXISTS skill_up_registrations (

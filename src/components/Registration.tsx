@@ -38,8 +38,8 @@ export default function Registration() {
             <span>YOUR WAY.</span>
           </h2>
           <p className="registration-lead">
-            Whether you want to learn, contribute, or showcase — there&apos;s a place
-            for you at Ogbor Youth Tech Fest 2027.
+            Whether you want to learn, contribute, or showcase — there&apos;s a
+            place for you at Ogbor Youth Tech Fest.
           </p>
         </div>
         <div className="registration-cards">

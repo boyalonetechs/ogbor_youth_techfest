@@ -4,9 +4,9 @@ import Navbar from "@/components/Navbar";
 import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
-  title: "Register | Ogbor Youth Tech Fest 2027",
+  title: "Register | Ogbor Youth Tech Fest",
   description:
-    "Register to attend, volunteer, or exhibit at Ogbor Youth Tech Fest 2027 in Aba, Abia State.",
+    "Register to attend, volunteer, or exhibit at Ogbor Youth Tech Fest in Aba, Abia State.",
 };
 
 const REGISTRATION_LINKS = {
@@ -55,7 +55,7 @@ export default function RegisterPage() {
       <section className="oytf-section oytf-involved" id="register">
         <div className="oytf-kicker">
           <span>REGISTER</span>
-          <span>OGBOR YOUTH TECH FEST 2027</span>
+          <span>Ogbor Youth Tech Fest</span>
         </div>
 
         <div className="oytf-involved-heading">
@@ -65,9 +65,9 @@ export default function RegisterPage() {
             <span>YOUR WAY.</span>
           </h1>
           <p>
-            Choose how you want to be part of Ogbor Youth Tech Fest 2027.
-            Skill-Up registration opens the learner form, volunteer applications
-            are completed here, and the exhibitor option opens a short form.
+            Choose how you want to be part of Ogbor Youth Tech Fest. Skill-Up
+            registration opens the learner form, volunteer applications are
+            completed here, and the exhibitor option opens a short form.
           </p>
         </div>
 
@@ -83,7 +83,10 @@ export default function RegisterPage() {
               <h2>{option.title}</h2>
               <p>{option.description}</p>
               {option.href.startsWith("/") ? (
-                <Link href={option.href} className="oytf-button oytf-card-button">
+                <Link
+                  href={option.href}
+                  className="oytf-button oytf-card-button"
+                >
                   {option.cta} <span aria-hidden="true">↗</span>
                 </Link>
               ) : (

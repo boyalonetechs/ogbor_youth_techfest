@@ -146,7 +146,7 @@ export default function Hero() {
           />
           <Image
             src="/hero_profile.png"
-            alt="A young innovator from Aba, representing the future of Ogbor Youth Tech Fest 2027"
+            alt="A young innovator from Aba, representing the future of Ogbor Youth Tech Fest"
             width={1086}
             height={1448}
             priority

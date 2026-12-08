@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Registration } from "@/lib/registrations";
@@ -94,7 +100,7 @@ export default function AdminCompose({ registrations }: AdminComposeProps) {
 
   function applyEventTemplate() {
     setFormat("html");
-    setSubject("You're Invited! Ogbor Youth Tech Fest 2027");
+    setSubject("You're Invited! Ogbor Youth Tech Fest");
     setHtml(buildEventEmailHtml({ name: "{{name}}" }));
     setError("");
     setResult(null);
@@ -164,9 +170,11 @@ export default function AdminCompose({ registrations }: AdminComposeProps) {
       <div className="oytf-admin-main">
         <header className="oytf-admin-header">
           <div>
-            <span className="oytf-admin-eyebrow">OGBOR YOUTH TECH FEST 2027</span>
+            <span className="oytf-admin-eyebrow">Ogbor Youth Tech Fest</span>
             <h1>BULK MAIL COMPOSER</h1>
-            <p>Write a message and send it to a group of registered attendees.</p>
+            <p>
+              Write a message and send it to a group of registered attendees.
+            </p>
           </div>
           <div className="oytf-admin-header-actions">
             <Link href="/admin" className="oytf-button oytf-button--outline">
@@ -181,19 +189,26 @@ export default function AdminCompose({ registrations }: AdminComposeProps) {
             <select
               id="compose-recipients"
               value={filter}
-              onChange={(event) => setFilter(event.target.value as RecipientFilter)}
+              onChange={(event) =>
+                setFilter(event.target.value as RecipientFilter)
+              }
             >
-              <option value="all">All registrations ({registrations.length})</option>
+              <option value="all">
+                All registrations ({registrations.length})
+              </option>
               <option value="verified">
-                Verified attendees ({registrations.filter((r) => r.verified_at).length})
+                Verified attendees (
+                {registrations.filter((r) => r.verified_at).length})
               </option>
               <option value="unverified">
-                Unverified attendees ({registrations.filter((r) => !r.verified_at).length})
+                Unverified attendees (
+                {registrations.filter((r) => !r.verified_at).length})
               </option>
             </select>
             <p className="oytf-compose-recipient-count">
               {recipientEmails.length} valid email address
-              {recipientEmails.length === 1 ? "" : "es"} will receive this message.
+              {recipientEmails.length === 1 ? "" : "es"} will receive this
+              message.
             </p>
 
             <button
@@ -219,7 +234,9 @@ export default function AdminCompose({ registrations }: AdminComposeProps) {
             <select
               id="compose-format"
               value={format}
-              onChange={(event) => setFormat(event.target.value as MessageFormat)}
+              onChange={(event) =>
+                setFormat(event.target.value as MessageFormat)
+              }
             >
               <option value="text">Plain text message</option>
               <option value="html">HTML message</option>
@@ -269,7 +286,8 @@ export default function AdminCompose({ registrations }: AdminComposeProps) {
               PNG, JPEG, GIF or WEBP, up to 5 MB.
               {format === "html" && (
                 <>
-                  {" "}To show the image inside the email, add{" "}
+                  {" "}
+                  To show the image inside the email, add{" "}
                   <code>&lt;img src=&quot;cid:inline-image&quot; /&gt;</code> to
                   the HTML message.
                 </>
@@ -300,7 +318,9 @@ export default function AdminCompose({ registrations }: AdminComposeProps) {
             )}
 
             {error && (
-              <p className="oytf-admin-error" role="alert">{error}</p>
+              <p className="oytf-admin-error" role="alert">
+                {error}
+              </p>
             )}
             {result && (
               <div

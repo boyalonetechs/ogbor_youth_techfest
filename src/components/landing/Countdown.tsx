@@ -46,7 +46,7 @@ export default function Countdown() {
   return (
     <div
       className="oytf-countdown"
-      aria-label="Countdown to Ogbor Youth Tech Fest 2027"
+      aria-label="Countdown to Ogbor Youth Tech Fest"
     >
       {units.map((unit) => (
         <div className="oytf-countdown-unit" key={unit.label}>

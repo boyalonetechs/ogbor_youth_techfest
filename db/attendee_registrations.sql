@@ -1,4 +1,4 @@
--- Ogbor Youth Tech Fest 2027 — attendee registrations
+-- Ogbor Youth Tech Fest — attendee registrations
 -- Run with: psql "$DATABASE_URL" -f db/attendee_registrations.sql
 
 CREATE TABLE IF NOT EXISTS attendee_registrations (

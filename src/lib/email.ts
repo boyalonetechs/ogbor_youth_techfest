@@ -45,7 +45,7 @@ function buildRegistrationEmailPayload(
   const text = [
     `Hello ${name}!`,
     "",
-    "Thank you for registering for Ogbor Youth Tech Fest 2027!",
+    "Thank you for registering for Ogbor Youth Tech Fest!",
     "",
     "We can't wait to welcome you to an exciting experience filled with technology, innovation and new opportunities.",
     "",
@@ -77,7 +77,7 @@ function buildRegistrationEmailPayload(
   return {
     from,
     to: [to],
-    subject: "Your Ogbor Youth Tech Fest 2027 Registration ID",
+    subject: "Your Ogbor Youth Tech Fest Registration ID",
     text,
     html: buildEventEmailHtml({ name, code }),
   };
@@ -269,7 +269,11 @@ export async function sendBulkEmail({
   html,
   attachments,
   recipients,
-}: BulkEmailOptions): Promise<{ sent: number; failed: number; errors: string[] }> {
+}: BulkEmailOptions): Promise<{
+  sent: number;
+  failed: number;
+  errors: string[];
+}> {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM;
 
@@ -327,9 +331,11 @@ export async function sendBulkEmail({
           }
         } catch (error) {
           failed++;
-          errors.push(`${email}: ${error instanceof Error ? error.message : "Unknown error"}`);
+          errors.push(
+            `${email}: ${error instanceof Error ? error.message : "Unknown error"}`,
+          );
         }
-      })
+      }),
     );
 
     // Small delay between batches to avoid rate limiting

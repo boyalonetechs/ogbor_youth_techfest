@@ -12,13 +12,18 @@ async function sendAllCodes() {
   }
 
   if (!isEmailConfigured()) {
-    console.error("Email not configured (RESEND_API_KEY and/or EMAIL_FROM missing)");
+    console.error(
+      "Email not configured (RESEND_API_KEY and/or EMAIL_FROM missing)",
+    );
     process.exit(1);
   }
 
   const pool = new Pool({
     connectionString: databaseUrl,
-    ssl: process.env.DATABASE_SSL === "true" ? { rejectUnauthorized: false } : undefined,
+    ssl:
+      process.env.DATABASE_SSL === "true"
+        ? { rejectUnauthorized: false }
+        : undefined,
     max: 5,
     connectionTimeoutMillis: 10_000,
   });
@@ -41,7 +46,9 @@ async function sendAllCodes() {
     // Send email to each registration
     for (const reg of registrations) {
       if (!reg.email) {
-        console.log(`Skipping ${reg.verification_code} (${reg.full_name}) - no email`);
+        console.log(
+          `Skipping ${reg.verification_code} (${reg.full_name}) - no email`,
+        );
         skipped++;
         continue;
       }
@@ -73,7 +80,7 @@ async function sendAllCodes() {
     const summaryHtml = `
       <div style="font-family:Arial,sans-serif;color:#050b06;line-height:1.6">
         <p style="color:#00592d;font-weight:700;letter-spacing:.08em;font-size:12px">
-          OGBOR YOUTH TECH FEST 2027 - REGISTRATION CODES SUMMARY
+          Ogbor Youth Tech Fest - REGISTRATION CODES SUMMARY
         </p>
         <h1 style="font-size:24px;margin:8px 0 16px">Registration Codes Sent</h1>
         <p>Total registrations: ${registrations.length}</p>
@@ -90,27 +97,31 @@ async function sendAllCodes() {
             </tr>
           </thead>
           <tbody>
-            ${registrations.map((reg, i) => `
-              <tr style="${i % 2 === 0 ? 'background:#fafaf7' : ''}">
+            ${registrations
+              .map(
+                (reg, i) => `
+              <tr style="${i % 2 === 0 ? "background:#fafaf7" : ""}">
                 <td style="padding:8px;border:1px solid #e5e5e5;font-family:monospace">${reg.verification_code}</td>
                 <td style="padding:8px;border:1px solid #e5e5e5">${reg.full_name}</td>
-                <td style="padding:8px;border:1px solid #e5e5e5">${reg.email || '<em>no email</em>'}</td>
+                <td style="padding:8px;border:1px solid #e5e5e5">${reg.email || "<em>no email</em>"}</td>
               </tr>
-            `).join("")}
+            `,
+              )
+              .join("")}
           </tbody>
         </table>
       </div>
     `;
 
     const summaryText = `
-Ogbor Youth Tech Fest 2027 - Registration Codes Summary
+Ogbor Youth Tech Fest - Registration Codes Summary
 
 Total registrations: ${registrations.length}
 Emails sent: ${sent}
 Failed: ${failed}
 Skipped (no email): ${skipped}
 
-${registrations.map((reg) => `${reg.verification_code} | ${reg.full_name} | ${reg.email || 'no email'}`).join("\n")}
+${registrations.map((reg) => `${reg.verification_code} | ${reg.full_name} | ${reg.email || "no email"}`).join("\n")}
     `;
 
     const apiKey = process.env.RESEND_API_KEY!;
@@ -125,7 +136,7 @@ ${registrations.map((reg) => `${reg.verification_code} | ${reg.full_name} | ${re
       body: JSON.stringify({
         from,
         to: ["boyalonetechs@gmail.com"],
-        subject: "Ogbor Youth Tech Fest 2027 - All Registration Codes Summary",
+        subject: "Ogbor Youth Tech Fest - All Registration Codes Summary",
         text: summaryText,
         html: summaryHtml,
       }),
@@ -142,7 +153,6 @@ ${registrations.map((reg) => `${reg.verification_code} | ${reg.full_name} | ${re
     console.log(`Sent: ${sent}`);
     console.log(`Failed: ${failed}`);
     console.log(`Skipped: ${skipped}`);
-
   } catch (error) {
     console.error("Error:", error);
     process.exit(1);

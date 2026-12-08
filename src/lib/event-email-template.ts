@@ -1,5 +1,3 @@
-
-
 export const WHATSAPP_COMMUNITY_URL =
   "https://chat.whatsapp.com/E8rZzCsqfZNIXzy4jsXJvH?s=cl&p=a&iam=2";
 
@@ -65,7 +63,7 @@ export function buildEventEmailHtml({
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ogbor Youth Tech Fest 2027</title>
+  <title>Ogbor Youth Tech Fest</title>
 </head>
 <body style="margin:0;padding:0;background-color:${SUN};font-family:${BODY_FONT};">
   <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:${SUN};padding:28px 12px;">
@@ -74,7 +72,7 @@ export function buildEventEmailHtml({
         <table width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;background:${PAPER};border:2px solid ${INK};box-shadow:8px 8px 0 ${FOREST};">
           <tr>
             <td align="center" style="background:${INK};padding:34px 28px 30px;">
-              <img src="${EVENT_LOGO_URL}" alt="Ogbor Youth Tech Fest 2027" width="220" style="display:block;max-width:220px;height:auto;margin:0 auto 20px;" />
+              <img src="${EVENT_LOGO_URL}" alt="Ogbor Youth Tech Fest" width="220" style="display:block;max-width:220px;height:auto;margin:0 auto 20px;" />
               <p style="margin:0 0 12px;font-family:${DISPLAY_FONT};font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:${SUN};">
                 Digital Productivity Hub presents
               </p>
@@ -99,7 +97,7 @@ export function buildEventEmailHtml({
               </p>
 
               <p style="margin:0 0 18px;font-family:${BODY_FONT};font-size:15px;line-height:1.75;color:${MUTED};">
-                Thank you for registering for <strong style="color:${INK};">Ogbor Youth Tech Fest 2027</strong>. We truly appreciate your interest in being part of this exciting experience.
+                Thank you for registering for <strong style="color:${INK};">Ogbor Youth Tech Fest</strong>. We truly appreciate your interest in being part of this exciting experience.
               </p>
 
               ${codePanel}
@@ -173,7 +171,7 @@ export function buildEventEmailHtml({
 
               <p style="margin:20px 0 0;font-family:${BODY_FONT};font-size:14px;line-height:1.75;color:${MUTED};">
                 Warm regards,<br />
-                <strong style="color:${INK};">Ogbor Youth Tech Fest 2027 Team</strong><br />
+                <strong style="color:${INK};">Ogbor Youth Tech Fest Team</strong><br />
                 Digital Productivity Hub and Tech LTD.
               </p>
             </td>

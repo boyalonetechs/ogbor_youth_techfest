@@ -14,7 +14,7 @@ import { getSkillUpRegistrations } from "@/lib/skill-up-registrations";
 import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
-  title: "Skill-Up Registrations | Ogbor Youth Tech Fest 2027",
+  title: "Skill-Up Registrations | Ogbor Youth Tech Fest",
   description: "View SKILL-UP Ogbor Hill learner registrations.",
   robots: { index: false, follow: false },
 };
@@ -34,7 +34,10 @@ async function SkillUpAdminContent() {
         <div className="oytf-admin-login">
           <span>ADMIN ACCESS</span>
           <h2>Sign in required</h2>
-          <p>Sign in to the admin dashboard before viewing Skill-Up registrations.</p>
+          <p>
+            Sign in to the admin dashboard before viewing Skill-Up
+            registrations.
+          </p>
           <Link href="/admin" className="oytf-button">
             GO TO ADMIN SIGN IN <span aria-hidden="true">→</span>
           </Link>
@@ -61,7 +64,11 @@ export default function SkillUpAdminPage() {
         </nav>
       </header>
       <Suspense
-        fallback={<div className="oytf-admin-state">Loading Skill-Up registrations…</div>}
+        fallback={
+          <div className="oytf-admin-state">
+            Loading Skill-Up registrations…
+          </div>
+        }
       >
         <SkillUpAdminContent />
       </Suspense>

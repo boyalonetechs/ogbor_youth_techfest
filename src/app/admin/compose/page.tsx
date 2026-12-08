@@ -4,13 +4,17 @@ import { cookies } from "next/headers";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import AdminCompose from "@/components/AdminCompose";
-import { ADMIN_COOKIE, isAdminAuthenticated, isAdminConfigured } from "@/lib/admin-auth";
+import {
+  ADMIN_COOKIE,
+  isAdminAuthenticated,
+  isAdminConfigured,
+} from "@/lib/admin-auth";
 import { isDatabaseConfigured } from "@/lib/db";
 import { getAttendeeRegistrations } from "@/lib/registrations";
 import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
-  title: "Bulk Mail | Ogbor Youth Tech Fest 2027",
+  title: "Bulk Mail | Ogbor Youth Tech Fest",
   description: "Compose and send bulk email to registered attendees.",
   robots: { index: false, follow: false },
 };
@@ -47,14 +51,18 @@ export default function ComposePage() {
   return (
     <main className="oytf oytf-admin-page">
       <header className="oytf-admin-topbar">
-        <strong>OGBOR <span>YOUTH TECH FEST</span> 2027</strong>
+        <strong>
+          OGBOR <span>YOUTH TECH FEST</span> 2027
+        </strong>
         <nav>
           <Link href="/">Home</Link>
           <Link href="/admin">Admin</Link>
           <Link href="/register">Registration</Link>
         </nav>
       </header>
-      <Suspense fallback={<div className="oytf-admin-state">Loading composer…</div>}>
+      <Suspense
+        fallback={<div className="oytf-admin-state">Loading composer…</div>}
+      >
         <ComposeContent />
       </Suspense>
     </main>

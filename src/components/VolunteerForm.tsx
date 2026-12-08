@@ -305,7 +305,14 @@ function MultiChoiceQuestion({
   const showOther = value.includes("Other");
 
   return (
-    <Question n={n} name={name} title={title} required hint={hint} error={error}>
+    <Question
+      n={n}
+      name={name}
+      title={title}
+      required
+      hint={hint}
+      error={error}
+    >
       <div
         className="grid gap-2.5 sm:grid-cols-2"
         role="group"
@@ -523,7 +530,7 @@ export default function VolunteerForm() {
             Section {step} of {TOTAL_STEPS}
           </span>
           <span className="font-display text-[10px] font-black uppercase tracking-[0.14em] text-brand-paper/70">
-            Ogbor Youth Tech Fest 2027
+            Ogbor Youth Tech Fest
           </span>
         </div>
         <h1 className="mt-3 font-display text-xl font-black uppercase leading-tight tracking-tight sm:text-2xl">
@@ -539,7 +546,11 @@ export default function VolunteerForm() {
         </div>
       </div>
 
-      <form noValidate onSubmit={handleSubmit} className="px-6 py-10 sm:px-10 sm:py-14">
+      <form
+        noValidate
+        onSubmit={handleSubmit}
+        className="px-6 py-10 sm:px-10 sm:py-14"
+      >
         {step === 1 && (
           <div className="space-y-6 font-rounded text-sm leading-relaxed text-brand-ink">
             <span className="inline-block bg-brand-forest/10 px-2.5 py-1 font-display text-[10px] font-black uppercase tracking-[0.2em] text-brand-forest">
@@ -549,20 +560,20 @@ export default function VolunteerForm() {
               Got a skill, some time, and a heart for tech in Ogbor-Hill?
             </h2>
             <p className="max-w-2xl">
-              Join the team behind Ogbor Youth Tech Fest 2027.
+              Join the team behind Ogbor Youth Tech Fest.
             </p>
             <p className="max-w-2xl">
               You do not need to be a tech expert. Maybe you design flyers, take
-              good photos, talk easily to people, keep records neatly, or you are
-              simply the one everyone calls when something needs to get done. All
-              of that counts here.
+              good photos, talk easily to people, keep records neatly, or you
+              are simply the one everyone calls when something needs to get
+              done. All of that counts here.
             </p>
             <p className="max-w-2xl">
               Ogbor Youth Tech Fest exists to show young people in Aba how to
               build digital skills, use AI, find career opportunities, start
               businesses, and earn from what they know. We have different teams,
-              from publicity and photography to ushering and ICT support, so there
-              is a place for what you already do well.
+              from publicity and photography to ushering and ICT support, so
+              there is a place for what you already do well.
             </p>
             <dl className="grid gap-3 border-y-2 border-brand-ink py-5 sm:grid-cols-3">
               <div>
@@ -576,8 +587,8 @@ export default function VolunteerForm() {
                   Venue
                 </dt>
                 <dd className="mt-1 font-bold">
-                  Church of God Mission International, 39 Umuola Road, Ogbor Hill,
-                  Aba, Abia State
+                  Church of God Mission International, 39 Umuola Road, Ogbor
+                  Hill, Aba, Abia State
                 </dd>
               </div>
               <div>
@@ -588,8 +599,8 @@ export default function VolunteerForm() {
               </div>
             </dl>
             <p className="max-w-2xl font-bold">
-              Fill this form, tell us where you shine, and we will match you to a
-              team.
+              Fill this form, tell us where you shine, and we will match you to
+              a team.
             </p>
           </div>
         )}
@@ -705,8 +716,8 @@ export default function VolunteerForm() {
         {step === 5 && (
           <div className="space-y-8">
             <p className="font-rounded text-xs leading-relaxed text-brand-muted">
-              Tick everything that applies and tell us how strong your best skill
-              is.
+              Tick everything that applies and tell us how strong your best
+              skill is.
             </p>
             <MultiChoiceQuestion
               n={9}
@@ -738,7 +749,7 @@ export default function VolunteerForm() {
               Thank you for giving your time.
             </h2>
             <p className="max-w-2xl">
-              Ogbor Youth Tech Fest 2027 just got stronger. Your volunteer
+              Ogbor Youth Tech Fest just got stronger. Your volunteer
               application has been received.
             </p>
             {verificationCode && (
@@ -754,14 +765,15 @@ export default function VolunteerForm() {
                   onClick={() => void copyVolunteerCode()}
                   className="mt-4 font-rounded text-xs font-black uppercase tracking-[0.12em] text-brand-ink underline decoration-brand-sun decoration-2 underline-offset-4"
                 >
-                  {copiedCode ? "COPIED ✓" : "COPY CODE"} <span aria-hidden="true">⧉</span>
+                  {copiedCode ? "COPIED ✓" : "COPY CODE"}{" "}
+                  <span aria-hidden="true">⧉</span>
                 </button>
               </div>
             )}
             <p className="max-w-2xl">
-              Please click the link below to join our Volunteer WhatsApp group to
-              stay connected with other volunteers and the planning committee for
-              the event.
+              Please click the link below to join our Volunteer WhatsApp group
+              to stay connected with other volunteers and the planning committee
+              for the event.
             </p>
             <a
               href={WHATSAPP_URL}
@@ -813,7 +825,10 @@ export default function VolunteerForm() {
         )}
 
         {serverError && (
-          <p className="mt-5 font-rounded text-xs font-bold text-red-700" role="alert">
+          <p
+            className="mt-5 font-rounded text-xs font-bold text-red-700"
+            role="alert"
+          >
             ⚠️ {serverError}
           </p>
         )}
