@@ -52,6 +52,11 @@ export function isAllowedReceiptType(type: string): boolean {
   return (SKILL_UP_RECEIPT.allowedTypes as readonly string[]).includes(type);
 }
 
+export function sanitizeReceiptFileName(name: string): string {
+  const cleaned = name.replace(/[^\w.\-() ]+/g, "_").trim();
+  return (cleaned || "payment-receipt").slice(0, 200);
+}
+
 export const SKILL_UP_WHATSAPP_URL =
   "https://chat.whatsapp.com/FtEHWRmw0GVDWbDvrQ9I5L?s=cl&p=a&iam=2";
 

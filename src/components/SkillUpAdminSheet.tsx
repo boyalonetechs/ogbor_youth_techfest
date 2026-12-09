@@ -65,14 +65,6 @@ export default function SkillUpAdminSheet({
     );
   }, [registrations, search]);
 
-  const trackCount = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const row of registrations) {
-      counts.set(row.track, (counts.get(row.track) ?? 0) + 1);
-    }
-    return [...counts.entries()].sort((a, b) => b[1] - a[1]);
-  }, [registrations]);
-
   const receiptsUploaded = registrations.filter((row) => row.has_receipt).length;
   const payNowCount = registrations.filter(
     (row) => row.payment_choice === "pay_now",
@@ -139,11 +131,6 @@ export default function SkillUpAdminSheet({
           <span>Receipts uploaded</span>
           <small>{payNowCount} chose to pay now</small>
         </div>
-        <div>
-          <strong>{trackCount.length}</strong>
-          <span>Tracks selected</span>
-          <small>Across all six digital skills</small>
-        </div>
       </div>
 
       <section className="oytf-admin-search-panel" style={{ marginTop: 24 }}>
@@ -170,17 +157,6 @@ export default function SkillUpAdminSheet({
           DOWNLOAD CSV <span aria-hidden="true">↓</span>
         </button>
       </div>
-
-      {trackCount.length > 0 && (
-        <p className="oytf-admin-sheet-bar" style={{ marginTop: 24 }}>
-          <span>TRACK BREAKDOWN</span>
-          <span>
-            {trackCount
-              .map(([track, count]) => `${track}: ${count}`)
-              .join(" · ")}
-          </span>
-        </p>
-      )}
 
       <div className="oytf-admin-sheet oytf-admin-sheet--attendee">
         <div className="oytf-admin-sheet-bar">

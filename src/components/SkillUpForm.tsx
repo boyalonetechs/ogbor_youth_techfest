@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import {
   SKILL_UP_OPTIONS,
   SKILL_UP_PAYMENT,
@@ -14,6 +15,11 @@ import {
   type SkillUpFormValues,
   type SkillUpPaymentChoice,
 } from "@/lib/skill-up";
+import {
+  clearSkillUpPayLater,
+  saveSkillUpPayLater,
+  useSkillUpPayLater,
+} from "@/lib/skill-up-pay-later";
 
 const FIELD_CLASS =
   "w-full rounded-none border border-brand-ink/25 bg-brand-paper px-4 py-3.5 font-rounded text-sm leading-relaxed text-brand-ink outline-none placeholder:text-brand-ink/40 transition-all focus:border-brand-forest focus:ring-4 focus:ring-brand-forest/15";
@@ -181,6 +187,7 @@ function TextField({
 }
 
 export default function SkillUpForm() {
+  const router = useRouter();
   const [stage, setStage] = useState<"choice" | "form">("choice");
   const [step, setStep] = useState(0);
   const [values, setValues] = useState<SkillUpFormValues>(emptySkillUpForm);
@@ -194,6 +201,14 @@ export default function SkillUpForm() {
   const [submittedTrack, setSubmittedTrack] = useState("");
   const [showWhatsAppModal, setShowWhatsAppModal] = useState(false);
   const receiptInputRef = useRef<HTMLInputElement>(null);
+  const { ready: payLaterReady, pending: pendingPayLater } =
+    useSkillUpPayLater();
+
+  useEffect(() => {
+    if (pendingPayLater && status === "idle") {
+      router.replace("/skill-up/payment");
+    }
+  }, [pendingPayLater, status, router]);
 
   const paymentChoice = values.paymentChoice;
   const isPayNow = paymentChoice === "pay_now";
@@ -349,6 +364,7 @@ export default function SkillUpForm() {
       });
       const result = (await response.json()) as {
         ok?: boolean;
+        id?: string | null;
         track?: string;
         error?: string;
         errors?: ServerFieldErrors;
@@ -381,6 +397,17 @@ export default function SkillUpForm() {
         return;
       }
 
+      if (validation.data.paymentChoice === "register" && result.id) {
+        saveSkillUpPayLater({
+          id: String(result.id),
+          email: validation.data.email,
+          fullName: validation.data.fullName,
+          savedAt: new Date().toISOString(),
+        });
+      } else {
+        clearSkillUpPayLater();
+      }
+
       setSubmittedTrack(result.track ?? validation.data.track);
       setStatus("success");
       setShowWhatsAppModal(true);
@@ -392,6 +419,16 @@ export default function SkillUpForm() {
       setStatus("idle");
     }
   };
+
+  if (!payLaterReady || (pendingPayLater && status === "idle")) {
+    return (
+      <div className="mx-auto max-w-2xl border border-brand-ink bg-brand-paper p-8 shadow-[8px_8px_0_#00592D] sm:p-12">
+        <p className="font-rounded text-sm text-brand-muted">
+          Checking your registration…
+        </p>
+      </div>
+    );
+  }
 
   if (status === "success") {
     const firstName = values.fullName.trim().split(/\s+/)[0] || "there";
@@ -502,6 +539,11 @@ export default function SkillUpForm() {
             <Link href="/" className={OUTLINE_BUTTON}>
               Return Home
             </Link>
+            {!isPayNow && (
+              <Link href="/skill-up/payment" className={OUTLINE_BUTTON}>
+                Upload payment receipt
+              </Link>
+            )}
           </div>
         </div>
 

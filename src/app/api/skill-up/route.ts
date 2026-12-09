@@ -2,6 +2,7 @@ import { getPool, isDatabaseConfigured } from "@/lib/db";
 import {
   SKILL_UP_RECEIPT,
   isAllowedReceiptType,
+  sanitizeReceiptFileName,
   validateSkillUpForm,
 } from "@/lib/skill-up";
 
@@ -10,11 +11,6 @@ type ReceiptUpload = {
   name: string;
   type: string;
 };
-
-function sanitizeFileName(name: string): string {
-  const cleaned = name.replace(/[^\w.\-() ]+/g, "_").trim();
-  return (cleaned || "payment-receipt").slice(0, 200);
-}
 
 export async function POST(request: Request) {
   let form: FormData;
@@ -89,7 +85,7 @@ export async function POST(request: Request) {
 
     receipt = {
       data: Buffer.from(await file.arrayBuffer()),
-      name: sanitizeFileName(file.name),
+      name: sanitizeReceiptFileName(file.name),
       type: file.type,
     };
   }
