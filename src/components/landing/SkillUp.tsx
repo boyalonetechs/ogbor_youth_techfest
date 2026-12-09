@@ -34,7 +34,7 @@ export default function SkillUp() {
         <p>
           Empowering 1,000 young people across Ogbor Hill with practical,
           marketable digital skills and real opportunities after Ogbor Youth
-          Tech Fest 2027.
+          Tech Fest.
         </p>
       </div>
 
