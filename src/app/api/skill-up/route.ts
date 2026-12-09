@@ -1,12 +1,32 @@
 import { getPool, isDatabaseConfigured } from "@/lib/db";
-import { validateSkillUpForm } from "@/lib/skill-up";
+import {
+  SKILL_UP_RECEIPT,
+  isAllowedReceiptType,
+  validateSkillUpForm,
+} from "@/lib/skill-up";
+
+type ReceiptUpload = {
+  data: Buffer;
+  name: string;
+  type: string;
+};
+
+function sanitizeFileName(name: string): string {
+  const cleaned = name.replace(/[^\w.\-() ]+/g, "_").trim();
+  return (cleaned || "payment-receipt").slice(0, 200);
+}
 
 export async function POST(request: Request) {
-  let payload: unknown;
+  let form: FormData;
   try {
-    payload = await request.json();
+    form = await request.formData();
   } catch {
     return Response.json({ error: "Invalid request body." }, { status: 400 });
+  }
+
+  const payload: Record<string, string> = {};
+  for (const [key, value] of form.entries()) {
+    if (typeof value === "string") payload[key] = value;
   }
 
   const result = validateSkillUpForm(payload);
@@ -14,13 +34,6 @@ export async function POST(request: Request) {
     return Response.json(
       { error: "Some answers need your attention.", errors: result.errors },
       { status: 400 },
-    );
-  }
-
-  if (!isDatabaseConfigured()) {
-    return Response.json(
-      { error: "Registration is not configured yet. Please try again later." },
-      { status: 503 },
     );
   }
 
@@ -35,12 +48,69 @@ export async function POST(request: Request) {
     paymentChoice,
   } = result.data;
 
+  let receipt: ReceiptUpload | null = null;
+
+  if (paymentChoice === "pay_now") {
+    const file = form.get("receipt");
+
+    if (!file || typeof file === "string" || file.size === 0) {
+      return Response.json(
+        {
+          error: "Please upload your payment receipt.",
+          errors: { receipt: "Upload a screenshot or PDF of your payment." },
+        },
+        { status: 400 },
+      );
+    }
+
+    if (!isAllowedReceiptType(file.type)) {
+      return Response.json(
+        {
+          error: "That receipt file type is not supported.",
+          errors: {
+            receipt: "Upload a PNG, JPG, WEBP, GIF, HEIC or PDF file.",
+          },
+        },
+        { status: 400 },
+      );
+    }
+
+    if (file.size > SKILL_UP_RECEIPT.maxBytes) {
+      return Response.json(
+        {
+          error: `Your receipt is too large. The maximum size is ${SKILL_UP_RECEIPT.maxLabel}.`,
+          errors: {
+            receipt: `Upload a file smaller than ${SKILL_UP_RECEIPT.maxLabel}.`,
+          },
+        },
+        { status: 400 },
+      );
+    }
+
+    receipt = {
+      data: Buffer.from(await file.arrayBuffer()),
+      name: sanitizeFileName(file.name),
+      type: file.type,
+    };
+  }
+
+  if (!isDatabaseConfigured()) {
+    return Response.json(
+      { error: "Registration is not configured yet. Please try again later." },
+      { status: 503 },
+    );
+  }
+
   try {
-    const inserted = await getPool().query<{ id: string; track: string }>(
+    const inserted = await getPool().query<{
+      id: string;
+      track: string;
+    }>(
       `INSERT INTO skill_up_registrations
         (full_name, whatsapp, email, residence, other_residence, track,
-         additional_info, payment_choice)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+         additional_info, payment_choice, receipt_file_name,
+         receipt_mime_type, receipt_data, receipt_uploaded_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
        RETURNING id, track`,
       [
         fullName,
@@ -51,6 +121,10 @@ export async function POST(request: Request) {
         track,
         additionalInfo,
         paymentChoice,
+        receipt?.name ?? "",
+        receipt?.type ?? "",
+        receipt?.data ?? null,
+        receipt ? new Date() : null,
       ],
     );
 
@@ -59,6 +133,7 @@ export async function POST(request: Request) {
         ok: true,
         id: inserted.rows[0]?.id ?? null,
         track: inserted.rows[0]?.track ?? track,
+        receiptUploaded: Boolean(receipt),
       },
       { status: 201 },
     );

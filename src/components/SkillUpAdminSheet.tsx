@@ -13,6 +13,7 @@ const COLUMNS: { key: keyof SkillUpRegistration; label: string }[] = [
   { key: "residence", label: "Residence" },
   { key: "track", label: "Track" },
   { key: "payment_choice", label: "Payment option" },
+  { key: "receipt_file_name", label: "Receipt" },
   { key: "additional_info", label: "Notes" },
   { key: "created_at", label: "Registered" },
 ];
@@ -59,6 +60,7 @@ export default function SkillUpAdminSheet({
         row.track,
         row.additional_info,
         paymentChoiceLabel(row.payment_choice),
+        row.receipt_file_name,
       ].some((value) => value.toLowerCase().includes(term)),
     );
   }, [registrations, search]);
@@ -71,10 +73,10 @@ export default function SkillUpAdminSheet({
     return [...counts.entries()].sort((a, b) => b[1] - a[1]);
   }, [registrations]);
 
+  const receiptsUploaded = registrations.filter((row) => row.has_receipt).length;
   const payNowCount = registrations.filter(
     (row) => row.payment_choice === "pay_now",
   ).length;
-  const registerOnlyCount = registrations.length - payNowCount;
 
   function downloadCsv() {
     const header = COLUMNS.map((column) => csvCell(column.label)).join(",");
@@ -106,6 +108,21 @@ export default function SkillUpAdminSheet({
       return paymentChoiceLabel(row.payment_choice);
     }
 
+    if (key === "receipt_file_name") {
+      if (!row.has_receipt) return "—";
+      return (
+        <a
+          href={`/api/admin/skill-up/receipt/${row.id}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-bold underline decoration-current underline-offset-2"
+          onClick={(event) => event.stopPropagation()}
+        >
+          {row.receipt_file_name || "View receipt"} ↗
+        </a>
+      );
+    }
+
     return displayValue(row[key]);
   }
 
@@ -118,9 +135,9 @@ export default function SkillUpAdminSheet({
           <small>Learners who submitted the form</small>
         </div>
         <div>
-          <strong>{payNowCount}</strong>
-          <span>Chose to pay now</span>
-          <small>{registerOnlyCount} chose to register only</small>
+          <strong>{receiptsUploaded}</strong>
+          <span>Receipts uploaded</span>
+          <small>{payNowCount} chose to pay now</small>
         </div>
         <div>
           <strong>{trackCount.length}</strong>

@@ -33,6 +33,25 @@ export const SKILL_UP_PAYMENT = {
 
 export type SkillUpPaymentChoice = "register" | "pay_now";
 
+export const SKILL_UP_RECEIPT = {
+  maxBytes: 5 * 1024 * 1024,
+  maxLabel: "5 MB",
+  allowedTypes: [
+    "image/png",
+    "image/jpeg",
+    "image/jpg",
+    "image/webp",
+    "image/gif",
+    "image/heic",
+    "image/heif",
+    "application/pdf",
+  ],
+} as const;
+
+export function isAllowedReceiptType(type: string): boolean {
+  return (SKILL_UP_RECEIPT.allowedTypes as readonly string[]).includes(type);
+}
+
 export const SKILL_UP_WHATSAPP_URL =
   "https://chat.whatsapp.com/FtEHWRmw0GVDWbDvrQ9I5L?s=cl&p=a&iam=2";
 
