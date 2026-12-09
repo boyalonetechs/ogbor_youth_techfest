@@ -11,6 +11,7 @@ import { getPool } from "@/lib/db";
 const TABLES: Record<AdminRecordKind, string> = {
   attendee: "attendee_registrations",
   volunteer: "volunteer_registrations",
+  skill_up: "skill_up_registrations",
 };
 
 type RecordBody = {
@@ -159,10 +160,10 @@ export async function DELETE(request: NextRequest) {
   }
 
   try {
-    const result = await getPool().query<{ id: string; verification_code: string }>(
+    const result = await getPool().query<{ id: string }>(
       `DELETE FROM ${TABLES[kind]}
        WHERE id = $1
-       RETURNING id, verification_code`,
+       RETURNING id`,
       [id],
     );
 

@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import type { SkillUpRegistration } from "@/lib/skill-up-registrations";
+import AdminRecordEditor from "@/components/AdminRecordEditor";
 import "./admin-dashboard.css";
 
 const COLUMNS: { key: keyof SkillUpRegistration; label: string }[] = [
@@ -37,7 +39,11 @@ export default function SkillUpAdminSheet({
 }: {
   registrations: SkillUpRegistration[];
 }) {
+  const router = useRouter();
   const [search, setSearch] = useState("");
+  const [editingRecord, setEditingRecord] = useState<SkillUpRegistration | null>(
+    null,
+  );
 
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -178,7 +184,7 @@ export default function SkillUpAdminSheet({
             </thead>
             <tbody>
               {filtered.map((row, index) => (
-                <tr key={row.id}>
+                <tr key={row.id} onClick={() => setEditingRecord(row)}>
                   <td className="oytf-admin-row-number">{index + 1}</td>
                   {COLUMNS.map((column) => (
                     <td key={column.key}>{renderCell(row, column.key)}</td>
@@ -192,6 +198,23 @@ export default function SkillUpAdminSheet({
           )}
         </div>
       </div>
+
+      {editingRecord && (
+        <AdminRecordEditor
+          key={`skill-up-${editingRecord.id}`}
+          kind="skill_up"
+          record={editingRecord}
+          onClose={() => setEditingRecord(null)}
+          onSaved={() => {
+            setEditingRecord(null);
+            router.refresh();
+          }}
+          onDeleted={() => {
+            setEditingRecord(null);
+            router.refresh();
+          }}
+        />
+      )}
     </>
   );
 }

@@ -8,8 +8,9 @@ import {
 } from "@/lib/admin-records";
 import type { Registration } from "@/lib/registrations";
 import type { VolunteerRegistration } from "@/lib/volunteer-registrations";
+import type { SkillUpRegistration } from "@/lib/skill-up-registrations";
 
-type AdminRecord = Registration | VolunteerRegistration;
+type AdminRecord = Registration | VolunteerRegistration | SkillUpRegistration;
 
 type AdminRecordEditorProps = {
   kind: AdminRecordKind;
@@ -20,6 +21,12 @@ type AdminRecordEditorProps = {
 };
 
 const FIELD_CLASS = "oytf-admin-edit-input";
+
+const KIND_LABEL: Record<AdminRecordKind, string> = {
+  attendee: "attendee",
+  volunteer: "volunteer",
+  skill_up: "Skill-Up",
+};
 
 function getRecordName(record: AdminRecord): string {
   return record.full_name;
@@ -137,11 +144,17 @@ export default function AdminRecordEditor({
         >
           ×
         </button>
-        <span className="oytf-admin-eyebrow">ADMIN · EDIT {kind.toUpperCase()}</span>
+        <span className="oytf-admin-eyebrow">
+          ADMIN · EDIT {KIND_LABEL[kind].toUpperCase()}
+        </span>
         <h2 id={`admin-edit-${kind}-title`}>
-          {getRecordName(record) || `Edit ${kind}`}
+          {getRecordName(record) || `Edit ${KIND_LABEL[kind]}`}
         </h2>
-        <p className="oytf-admin-modal-code">{record.verification_code}</p>
+        {"verification_code" in record && record.verification_code ? (
+          <p className="oytf-admin-modal-code">{record.verification_code}</p>
+        ) : (
+          <p className="oytf-admin-modal-code">Record #{String(record.id)}</p>
+        )}
         <p className="oytf-admin-modal-note">
           Changes save directly to the database. Delete removes this record
           permanently.
@@ -203,7 +216,8 @@ export default function AdminRecordEditor({
           {confirmDelete ? (
             <div className="oytf-admin-delete-confirm" role="alert">
               <p>
-                Delete this {kind} record permanently? This cannot be undone.
+                Delete this {KIND_LABEL[kind]} record permanently? This cannot be
+                undone.
               </p>
               <div className="oytf-admin-edit-actions">
                 <button
