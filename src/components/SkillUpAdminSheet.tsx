@@ -1,6 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+/* eslint-disable @next/next/no-img-element -- receipts come from an
+   admin-protected API route, so Next.js image optimization cannot fetch them. */
+
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { SkillUpRegistration } from "@/lib/skill-up-registrations";
 import AdminRecordEditor from "@/components/AdminRecordEditor";
@@ -35,6 +38,22 @@ function paymentChoiceLabel(choice: string): string {
   return choice === "pay_now" ? "Pay now" : "Register only";
 }
 
+const PREVIEWABLE_IMAGE_TYPES = new Set([
+  "image/png",
+  "image/jpeg",
+  "image/jpg",
+  "image/webp",
+  "image/gif",
+]);
+
+function canPreviewReceiptImage(mimeType: string): boolean {
+  return PREVIEWABLE_IMAGE_TYPES.has(mimeType.toLowerCase());
+}
+
+function isPdfReceipt(mimeType: string): boolean {
+  return mimeType.toLowerCase() === "application/pdf";
+}
+
 export default function SkillUpAdminSheet({
   registrations,
 }: {
@@ -45,6 +64,19 @@ export default function SkillUpAdminSheet({
   const [editingRecord, setEditingRecord] = useState<SkillUpRegistration | null>(
     null,
   );
+  const [previewReceipt, setPreviewReceipt] =
+    useState<SkillUpRegistration | null>(null);
+
+  useEffect(() => {
+    if (!previewReceipt) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPreviewReceipt(null);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [previewReceipt]);
 
   const filtered = useMemo(() => {
     const term = search.trim().toLowerCase();
@@ -102,15 +134,43 @@ export default function SkillUpAdminSheet({
 
     if (key === "receipt_file_name") {
       if (!row.has_receipt) return "—";
+
+      if (canPreviewReceiptImage(row.receipt_mime_type)) {
+        return (
+          <button
+            type="button"
+            className="group flex cursor-zoom-in flex-col items-start gap-1 text-left"
+            aria-label={`Preview payment receipt for ${row.full_name}`}
+            onClick={(event) => {
+              event.stopPropagation();
+              setPreviewReceipt(row);
+            }}
+          >
+            <img
+              src={`/api/admin/skill-up/receipt/${row.id}`}
+              alt={`Payment receipt for ${row.full_name}`}
+              className="h-14 w-20 border border-brand-ink/20 bg-white object-cover transition-opacity group-hover:opacity-80"
+              loading="lazy"
+            />
+            <span className="max-w-24 truncate text-[10px] font-bold text-brand-ink/70 underline decoration-current underline-offset-2">
+              {row.receipt_file_name || "View receipt"}
+            </span>
+          </button>
+        );
+      }
+
       return (
         <a
           href={`/api/admin/skill-up/receipt/${row.id}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="font-bold underline decoration-current underline-offset-2"
+          className="font-bold !text-brand-ink underline decoration-current underline-offset-2"
           onClick={(event) => event.stopPropagation()}
         >
-          {row.receipt_file_name || "View receipt"} ↗
+          {isPdfReceipt(row.receipt_mime_type)
+            ? "PDF receipt"
+            : row.receipt_file_name || "View receipt"}{" "}
+          ↗
         </a>
       );
     }
@@ -207,6 +267,59 @@ export default function SkillUpAdminSheet({
             router.refresh();
           }}
         />
+      )}
+
+      {previewReceipt && (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-brand-ink/70 p-4 sm:p-8"
+          role="presentation"
+          onClick={() => setPreviewReceipt(null)}
+        >
+          <div
+            className="relative w-full max-w-4xl border border-brand-ink bg-brand-paper p-4 shadow-[8px_8px_0_#00592D] sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Payment receipt preview"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-muted">
+                  Payment receipt
+                </p>
+                <p className="truncate font-display text-lg font-black uppercase tracking-tight text-brand-ink">
+                  {previewReceipt.full_name}
+                </p>
+                <p className="truncate font-rounded text-xs text-brand-muted">
+                  {previewReceipt.receipt_file_name || "Receipt"}
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-3">
+                <a
+                  href={`/api/admin/skill-up/receipt/${previewReceipt.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-rounded text-[10px] font-extrabold uppercase tracking-[0.12em] !text-brand-forest !underline decoration-current underline-offset-4"
+                >
+                  Open in new tab ↗
+                </a>
+                <button
+                  type="button"
+                  className="border border-brand-ink bg-brand-ink px-3 py-2 font-rounded text-[10px] font-extrabold uppercase tracking-[0.12em] !text-brand-paper transition-colors hover:bg-brand-forest"
+                  onClick={() => setPreviewReceipt(null)}
+                >
+                  Close ✕
+                </button>
+              </div>
+            </div>
+
+            <img
+              src={`/api/admin/skill-up/receipt/${previewReceipt.id}`}
+              alt={`Payment receipt uploaded by ${previewReceipt.full_name}`}
+              className="mx-auto max-h-[72vh] w-auto max-w-full border border-brand-ink/15 bg-white object-contain"
+            />
+          </div>
+        </div>
       )}
     </>
   );

@@ -153,7 +153,7 @@ export function buildSkillUpEmailHtml(): string {
                 <a href="tel:+2348063917367" style="color:${SUN};text-decoration:none;">09012601449</a>
               </p>
               <p style="margin:20px 0 0;font-family:${BODY_FONT};font-size:11px;color:${FOOTER_MUTED};">
-                © 2026 Ogbor Youth Tech Fest. All rights reserved.
+                © Ogbor Youth Tech Fest. All rights reserved.
               </p>
             </td>
           </tr>
