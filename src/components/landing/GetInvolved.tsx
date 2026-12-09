@@ -80,7 +80,6 @@ export default function GetInvolved() {
       <div className="mx-auto w-full max-w-[1120px]">
         <div className="[&>div]:border-black/20 [&>div]:text-black/65">
           <SectionKicker
-            index="06"
             label="GET INVOLVED"
             right="MORE WAYS TO BE PART OF IT"
           />

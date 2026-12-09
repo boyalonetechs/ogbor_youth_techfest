@@ -1209,38 +1209,6 @@
   line-height: 1.1;
 }
 
-.oytf-countdown {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 4px;
-}
-
-.oytf-countdown-unit {
-  min-width: 54px;
-  border-top: 1px solid rgba(0, 85, 54, 0.4);
-  padding: 8px 4px 0;
-  text-align: center;
-}
-
-.oytf-countdown-unit strong {
-  display: block;
-  font-size: 23px;
-  font-variant-numeric: tabular-nums;
-  font-weight: 950;
-  letter-spacing: -0.06em;
-  line-height: 1;
-}
-
-.oytf-countdown-unit span {
-  display: block;
-  margin-top: 5px;
-  font-size: 6.5px;
-  font-weight: 900;
-  letter-spacing: 0.12em;
-  line-height: 1;
-}
-
 .oytf-date-bottom {
   border-top: 1px solid #00553655;
   padding-top: 13px;
@@ -1739,14 +1707,6 @@
     align-items: flex-start;
     margin-top: 18px;
     text-align: left;
-  }
-
-  .oytf-countdown {
-    justify-content: flex-start;
-  }
-
-  .oytf-countdown-unit {
-    min-width: 50px;
   }
 
   .oytf-faq-grid {

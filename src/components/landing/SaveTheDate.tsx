@@ -1,5 +1,3 @@
-import Countdown from "./Countdown";
-
 export default function SaveTheDate() {
   return (
     <section className="oytf-date" id="save-the-date">
@@ -15,7 +13,6 @@ export default function SaveTheDate() {
 
         <div className="oytf-date-side">
           <span>MONDAY · 30 NOVEMBER 2027</span>
-          <Countdown />
         </div>
       </div>
 

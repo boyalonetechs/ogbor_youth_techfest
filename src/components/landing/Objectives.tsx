@@ -9,7 +9,6 @@ export default function Objectives() {
     >
       <div className="mx-auto w-full max-w-[1120px]">
         <SectionKicker
-          index="02"
           label="THE MISSION"
           right="FOUR WAYS WE MOVE FORWARD"
         />

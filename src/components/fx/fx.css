@@ -847,12 +847,6 @@ html.fx-ready .fx-kicker:not(.is-inview)::after {
   background: linear-gradient(90deg, rgba(0, 89, 45, 0.55), transparent);
 }
 
-.oytf-countdown-unit strong {
-  transition:
-    color 0.2s ease,
-    text-shadow 0.2s ease;
-}
-
 .fx-tick {
   animation: fx-tick 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }

@@ -6,7 +6,6 @@ export default function Programme() {
   return (
     <section className="oytf-section oytf-programme" id="programme">
       <SectionKicker
-        index="03"
         label="ON THE AGENDA"
         right="CONVERSATIONS THAT MOVE US"
       />

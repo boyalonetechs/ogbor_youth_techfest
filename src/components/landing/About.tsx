@@ -66,7 +66,6 @@ export default function About() {
         `}
       </style>
       <SectionKicker
-        index="01"
         label="ABOUT THE EVENT"
         right="AN INITIATIVE BY DP HUB & TECH BY LEADPATH"
       />

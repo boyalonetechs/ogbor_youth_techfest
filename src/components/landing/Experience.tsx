@@ -6,7 +6,7 @@ export default function Experience() {
   return (
     <section className="oytf-section oytf-experience" id="experience">
       <div className="oytf-experience-left">
-        <SectionKicker index="04" label="THE EXPERIENCE" />
+        <SectionKicker label="THE EXPERIENCE" />
 
         <h2 className="oytf-display oytf-display--green">
           COME CURIOUS.

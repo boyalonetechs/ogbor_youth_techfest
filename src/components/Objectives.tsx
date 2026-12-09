@@ -34,7 +34,6 @@ export default function Objectives() {
     <section className="bg-[#f5f3eb] px-[5%] py-[88px] text-brand-ink">
       <div className="mx-auto w-full max-w-[1120px]">
         <SectionKicker
-          index="02"
           label="THE MISSION"
           right="FOUR WAYS WE MOVE FORWARD"
         />

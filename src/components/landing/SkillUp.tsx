@@ -21,7 +21,6 @@ export default function SkillUp() {
   return (
     <section className="oytf-section oytf-objectives" id="skill-up">
       <SectionKicker
-        index="04B"
         label="SKILL-UP OGBOR HILL"
         right="POST-EVENT DIGITAL EMPOWERMENT INITIATIVE"
       />
