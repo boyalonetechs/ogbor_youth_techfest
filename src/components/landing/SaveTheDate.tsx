@@ -11,13 +11,9 @@ export default function SaveTheDate() {
           30<span>·</span>11<span>·</span>26
         </h2>
 
-        <div className="oytf-date-side">
-          <span>MONDAY · 30 NOVEMBER 2027</span>
-        </div>
       </div>
 
       <div className="oytf-date-bottom">
-        <span>MONDAY, 30 NOVEMBER 2027</span>
         <span>VENUE &amp; EVENT TIME TO BE ANNOUNCED</span>
         <span>1,000 EXPECTED PARTICIPANTS</span>
       </div>

@@ -27,7 +27,6 @@ export default function DateBanner() {
 
         {/* Bottom row */}
         <div className="flex flex-wrap md:flex-nowrap justify-between gap-4 text-xs font-extrabold tracking-[0.13em] uppercase pt-4 border-t border-[#00553655]">
-          <span>MONDAY, 30 NOVEMBER 2027</span>
           <span>VENUE & EVENT TIME TO BE ANNOUNCED</span>
           <span>1,000 EXPECTED PARTICIPANTS</span>
         </div>

@@ -580,7 +580,6 @@ export default function VolunteerForm() {
                 <dt className="font-display text-[9px] font-black uppercase tracking-[0.14em] text-brand-forest">
                   Event date
                 </dt>
-                <dd className="mt-1 font-bold">Monday, 30 November 2027</dd>
               </div>
               <div>
                 <dt className="font-display text-[9px] font-black uppercase tracking-[0.14em] text-brand-forest">
