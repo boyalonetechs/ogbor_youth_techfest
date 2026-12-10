@@ -18,7 +18,7 @@ export default function Programme() {
         </h2>
         <p>
           Two conversations about what’s next — and how we can build it
-          together. Speakers and session times will be announced soon.
+          together.
         </p>
       </div>
 

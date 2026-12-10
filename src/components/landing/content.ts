@@ -43,18 +43,6 @@ export type Panel = {
 export const panels: Panel[] = [
   {
     n: "PANEL 01",
-    title: "Unlocking opportunities in the digital economy",
-    sub: "From digital skills to income, careers and global opportunities.",
-    tags: [
-      "Emerging opportunities",
-      "Remote work & freelancing",
-      "Future-ready skills",
-      "Local & global access",
-    ],
-    image: "/panels/panel-02.jpg",
-  },
-  {
-    n: "PANEL 02",
     title: "Building the nexus between youth and innovation",
     sub: "Harnessing youthful energy, creativity and technology to solve real-world problems.",
     tags: [
@@ -64,6 +52,18 @@ export const panels: Panel[] = [
       "Sustainable, scalable innovation",
     ],
     image: "/panels/panel-03.jpg",
+  },
+  {
+    n: "PANEL 02",
+    title: "Unlocking opportunities in the digital economy",
+    sub: "From digital skills to income, careers and global opportunities.",
+    tags: [
+      "Emerging opportunities",
+      "Remote work & freelancing",
+      "Future-ready skills",
+      "Local & global access",
+    ],
+    image: "/panels/panel-02.jpg",
   },
 ];
 

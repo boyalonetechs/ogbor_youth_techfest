@@ -3,17 +3,6 @@
 const panels = [
   {
     n: "PANEL 01",
-    title: "Unlocking Opportunities in the Digital Economy",
-    sub: "From Digital Skills to Income, Careers and Global Opportunities.",
-    tags: [
-      "Emerging opportunities in the digital space",
-      "Remote work, freelancing and digital entrepreneurship",
-      "Building relevant skills for the future",
-      "Accessing local and global opportunities",
-    ],
-  },
-  {
-    n: "PANEL 02",
     title: "Building the Nexus Between Youth and Innovation",
     sub: "Harnessing Youthful Energy, Creativity and Technology to Solve Real-World Problems.",
     tags: [
@@ -21,6 +10,17 @@ const panels = [
       "Transforming ideas into practical solutions",
       "AI and emerging technologies",
       "Building sustainable and scalable innovations",
+    ],
+  },
+  {
+    n: "PANEL 02",
+    title: "Unlocking Opportunities in the Digital Economy",
+    sub: "From Digital Skills to Income, Careers and Global Opportunities.",
+    tags: [
+      "Emerging opportunities in the digital space",
+      "Remote work, freelancing and digital entrepreneurship",
+      "Building relevant skills for the future",
+      "Accessing local and global opportunities",
     ],
   },
 ];
