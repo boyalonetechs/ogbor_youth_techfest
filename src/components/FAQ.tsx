@@ -3,7 +3,7 @@
 const faqs = [
   {
     q: "Is registration free?",
-    a: "The registration policy will be confirmed when participant registration opens. Please check back for updates.",
+    a: "Yes, absolutely free to register and attend.",
   },
   {
     q: "Who can attend?",
@@ -11,7 +11,7 @@ const faqs = [
   },
   {
     q: "Where will the event take place?",
-    a: "Ogbor Hill, Aba, Abia State. The specific venue will be announced.",
+    a: "Church of God Mission International, 39 Umuola Road, Aba, Abia State.",
   },
   {
     q: "Can I participate as an exhibitor?",
@@ -27,7 +27,7 @@ const faqs = [
   },
   {
     q: "Will there be opportunities after the event?",
-    a: "The event aims to create pathways to further training, mentorship, internships and business development opportunities. Specific programmes and eligibility requirements will be communicated as they are confirmed.",
+    a: "The event aims to create pathways to further training, mentorship, internships and business development opportunities. SKILL-UP Ogbor Hill offers practical digital skills training, projects and mentorship to prepare participants for these opportunities.",
   },
 ];
 

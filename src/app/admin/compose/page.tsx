@@ -52,12 +52,12 @@ export default function ComposePage() {
     <main className="oytf oytf-admin-page">
       <header className="oytf-admin-topbar">
         <strong>
-          OGBOR <span>YOUTH TECH FEST</span> 2027
+          OGBOR <span>YOUTH TECH FEST</span>
         </strong>
         <nav>
           <Link href="/">Home</Link>
           <Link href="/admin">Admin</Link>
-          <Link href="/register">Registration</Link>
+          <Link href="/skill-up/register">Registration</Link>
         </nav>
       </header>
       <Suspense

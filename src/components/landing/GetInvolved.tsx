@@ -18,6 +18,7 @@ type InvolvementCard = {
   highlights: string[];
   cta: string;
   tone: "attend" | "volunteer" | "exhibit";
+  disabled?: boolean;
 };
 
 const cards: InvolvementCard[] = [
@@ -48,6 +49,7 @@ const cards: InvolvementCard[] = [
     ],
     cta: "Apply to volunteer",
     tone: "volunteer",
+    disabled: true,
   },
   {
     id: "exhibit",
@@ -62,6 +64,7 @@ const cards: InvolvementCard[] = [
     ],
     cta: "Apply to exhibit",
     tone: "exhibit",
+    disabled: true,
   },
 ];
 
@@ -140,7 +143,14 @@ export default function GetInvolved() {
                 ))}
               </ul>
 
-              {REGISTRATION_LINKS[card.id].startsWith("/") ? (
+              {card.disabled ? (
+                <span
+                  aria-disabled="true"
+                  className={`${CARD_BUTTON} pointer-events-none select-none opacity-55`}
+                >
+                  {card.cta} <span aria-hidden="true">↗</span>
+                </span>
+              ) : REGISTRATION_LINKS[card.id].startsWith("/") ? (
                 <Link
                   href={REGISTRATION_LINKS[card.id]}
                   className={CARD_BUTTON}
@@ -178,7 +188,7 @@ export default function GetInvolved() {
                 page.
               </p>
             </div>
-            <Link href="/register" className={OUTLINE_LINK}>
+            <Link href="/skill-up/register" className={OUTLINE_LINK}>
               Open registration page <span aria-hidden="true">↗</span>
             </Link>
           </div>

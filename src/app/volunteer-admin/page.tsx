@@ -43,7 +43,7 @@ export default function VolunteerAdminPage() {
     <main className="oytf oytf-admin-page">
       <header className="oytf-admin-topbar">
         <strong>
-          OGBOR <span>YOUTH TECH FEST</span> 2027
+          OGBOR <span>YOUTH TECH FEST</span>
         </strong>
         <nav>
           <Link href="/">Home</Link>

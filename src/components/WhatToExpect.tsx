@@ -33,7 +33,7 @@ export default function WhatToExpect() {
               A full day of ideas, hands-on discovery and the kind of conversations that stick with you.
             </p>
             <a
-              href="/register"
+              href="/skill-up/register"
               className="inline-flex items-center gap-2 bg-[#171912] text-white px-6 py-3 text-xs font-extrabold tracking-[0.03em] hover:bg-[#46483d] transition-colors"
             >
               Save your spot <span aria-hidden="true">↗</span>
@@ -67,9 +67,6 @@ export default function WhatToExpect() {
               ))}
             </ul>
 
-            <small className="block mt-4 text-xs text-[#005536]">
-              Specific speakers and opportunities will be announced once confirmed.
-            </small>
           </div>
         </div>
       </div>

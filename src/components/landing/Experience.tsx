@@ -19,7 +19,7 @@ export default function Experience() {
           that stick with you.
         </p>
 
-        <Link className="oytf-button" href="/register">
+        <Link className="oytf-button" href="/skill-up/register">
           Save your spot <span aria-hidden="true">↗</span>
         </Link>
       </div>
@@ -42,11 +42,6 @@ export default function Experience() {
             </li>
           ))}
         </ul>
-
-        <small>
-          Specific speakers, prizes and confirmed opportunities will be
-          announced once secured.
-        </small>
       </div>
     </section>
   );

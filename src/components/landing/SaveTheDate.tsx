@@ -8,7 +8,7 @@ export default function SaveTheDate() {
 
       <div className="oytf-date-main">
         <h2>
-          30<span>·</span>11<span>·</span>26
+          DATE<span>·</span>TBA
         </h2>
 
       </div>

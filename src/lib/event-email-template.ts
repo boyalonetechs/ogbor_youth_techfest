@@ -113,7 +113,7 @@ export function buildEventEmailHtml({
                     </h3>
                     <p style="margin:0 0 14px;font-family:${BODY_FONT};font-size:15px;line-height:1.7;color:${INK};">
                       <span style="display:block;margin-bottom:3px;font-family:${DISPLAY_FONT};font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:${FOREST};">Date</span>
-                      Monday, 30th November 2027
+                      To be announced
                     </p>
                     <p style="margin:0 0 14px;font-family:${BODY_FONT};font-size:15px;line-height:1.7;color:${INK};">
                       <span style="display:block;margin-bottom:3px;font-family:${DISPLAY_FONT};font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:${FOREST};">Time</span>
@@ -121,7 +121,7 @@ export function buildEventEmailHtml({
                     </p>
                     <p style="margin:0;font-family:${BODY_FONT};font-size:15px;line-height:1.7;color:${INK};">
                       <span style="display:block;margin-bottom:3px;font-family:${DISPLAY_FONT};font-size:10px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:${FOREST};">Location</span>
-                      Word of Faith Group of Schools, 39 Umuola Road, Ogbor Hill, Aba, Abia State.
+                      Church of God Mission International, 39 Umuola Road, Ogbor Hill, Aba, Abia State.
                     </p>
                   </td>
                 </tr>

@@ -20,7 +20,9 @@ export default function Footer() {
           <p className="oytf-footer-meta">
             Organised by DP Hub &amp; Tech by Leadpath
             <br />
-            Ogbor Hill, Aba, Abia State.
+            Organised by Dphub and Tech LTD
+            <br />
+            5 Umuola Road, Ogbor Hill, Aba, Abia State.
           </p>
         </div>
 

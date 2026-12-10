@@ -43,18 +43,6 @@ export type Panel = {
 export const panels: Panel[] = [
   {
     n: "PANEL 01",
-    title: "Digital marketing as a growth engine for SMEs",
-    sub: "Leveraging digital platforms to build brands, reach customers and drive business growth.",
-    tags: [
-      "Digital marketing strategies",
-      "Social media & content",
-      "Customer acquisition & online sales",
-      "AI tools for business",
-    ],
-    image: "/panels/panel-01.jpg",
-  },
-  {
-    n: "PANEL 02",
     title: "Unlocking opportunities in the digital economy",
     sub: "From digital skills to income, careers and global opportunities.",
     tags: [
@@ -66,7 +54,7 @@ export const panels: Panel[] = [
     image: "/panels/panel-02.jpg",
   },
   {
-    n: "PANEL 03",
+    n: "PANEL 02",
     title: "Building the nexus between youth and innovation",
     sub: "Harnessing youthful energy, creativity and technology to solve real-world problems.",
     tags: [
@@ -109,7 +97,7 @@ export type Faq = {
 export const faqs: Faq[] = [
   {
     q: "Is registration free?",
-    a: "The registration policy will be confirmed when participant registration opens. Any fee or free-access details will be communicated clearly here.",
+    a: "Yes, absolutely free to register and attend.",
   },
   {
     q: "Who can attend?",
@@ -117,7 +105,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Where will the event take place?",
-    a: "Ogbor Hill, Aba, Abia State. The specific venue will be announced.",
+    a: "Church of God Mission International, 39 Umuola Road, Aba, Abia State.",
   },
   {
     q: "Can I participate as an exhibitor?",
@@ -133,6 +121,6 @@ export const faqs: Faq[] = [
   },
   {
     q: "Will there be opportunities after the event?",
-    a: "The event aims to create pathways to further training, mentorship, internships and business development opportunities. Specific programmes and eligibility requirements will be communicated as they are confirmed.",
+    a: "The event aims to create pathways to further training, mentorship, internships and business development opportunities. SKILL-UP Ogbor Hill offers practical digital skills training, projects and mentorship to prepare participants for these opportunities.",
   },
 ];

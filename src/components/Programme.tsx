@@ -3,17 +3,6 @@
 const panels = [
   {
     n: "PANEL 01",
-    title: "Digital Marketing as a Growth Engine for SMEs",
-    sub: "Leveraging Digital Platforms to Build Brands, Reach Customers and Drive Business Growth.",
-    tags: [
-      "Digital marketing strategies for small businesses",
-      "Social media, content creation and brand positioning",
-      "Customer acquisition and online sales",
-      "AI tools for business marketing and productivity",
-    ],
-  },
-  {
-    n: "PANEL 02",
     title: "Unlocking Opportunities in the Digital Economy",
     sub: "From Digital Skills to Income, Careers and Global Opportunities.",
     tags: [
@@ -24,7 +13,7 @@ const panels = [
     ],
   },
   {
-    n: "PANEL 03",
+    n: "PANEL 02",
     title: "Building the Nexus Between Youth and Innovation",
     sub: "Harnessing Youthful Energy, Creativity and Technology to Solve Real-World Problems.",
     tags: [
@@ -58,7 +47,7 @@ export default function Programme() {
             <span className="text-[#a0a397]">REAL POSSIBILITIES.</span>
           </h2>
           <p className="text-sm leading-[1.7] text-[#c1c1b9] max-w-[220px]">
-            Three conversations about what&apos;s next—and how we can build it together.
+            Two conversations about what&apos;s next—and how we can build it together.
           </p>
         </div>
 
@@ -94,9 +83,6 @@ export default function Programme() {
           ))}
         </div>
 
-        <p className="text-xs text-[#999b8f] mt-6 text-center">
-          More programme details will be announced soon.
-        </p>
       </div>
     </section>
   );

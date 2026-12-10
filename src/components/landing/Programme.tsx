@@ -17,7 +17,7 @@ export default function Programme() {
           <span>REAL POSSIBILITIES.</span>
         </h2>
         <p>
-          Three conversations about what’s next — and how we can build it
+          Two conversations about what’s next — and how we can build it
           together. Speakers and session times will be announced soon.
         </p>
       </div>
@@ -59,10 +59,6 @@ export default function Programme() {
           </article>
         ))}
       </div>
-
-      <p className="oytf-programme-note">
-        More programme details and confirmed speakers will be announced soon.
-      </p>
     </section>
   );
 }

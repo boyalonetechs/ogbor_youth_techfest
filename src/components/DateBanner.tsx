@@ -14,14 +14,8 @@ export default function DateBanner() {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 py-6 md:py-8 border-t border-[#00553655] border-b border-[#00553655] mb-6">
           <div className="flex-1">
             <h2 className="font-[950] leading-[0.8] tracking-[-0.11em] text-6xl md:text-8xl lg:text-9xl xl:text-[12rem]">
-              30<span className="text-[#005536]">·</span>11
-              <span className="text-[#005536]">·</span>26
+              DATE<span className="text-[#005536]">·</span>TBA
             </h2>
-          </div>
-          <div className="flex flex-col items-start md:items-end gap-3 text-right">
-            <span className="text-xs font-extrabold tracking-[0.15em] uppercase text-[#171912]">
-              MONDAY
-            </span>
           </div>
         </div>
 
