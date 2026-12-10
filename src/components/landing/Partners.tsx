@@ -85,16 +85,6 @@ export default function Partners() {
               </li>
             ))}
           </ul>
-
-          <div className="mt-8 bg-[var(--hero-yellow,#FAE01A)] p-5">
-            <p className="font-rounded text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#050B06]">
-              Sponsors &amp; strategic partners
-            </p>
-            <p className="mt-2 font-rounded text-sm leading-[1.7] text-[#050B06]/75">
-              Confirmed partners will be featured here once announced. We only
-              list organisations that are officially on board.
-            </p>
-          </div>
         </div>
       </div>
     </section>
