@@ -5,7 +5,7 @@ import { panels } from "./content";
 export default function Programme() {
   return (
     <section
-      className="bg-brand-green px-[5%] py-[88px] text-white lg:px-[max(5%,calc((100%-1120px)/2))]"
+      className="bg-black px-[5%] py-[88px] text-white lg:px-[max(5%,calc((100%-1120px)/2))]"
       id="programme"
     >
       <div className="[&>div]:border-white/20 [&>div]:text-white/70">
@@ -41,7 +41,7 @@ export default function Programme() {
                   width={240}
                   height={160}
                   sizes="(max-width: 620px) 76px, 132px"
-                  className="h-full w-full object-cover grayscale contrast-110"
+                  className="h-full w-full object-cover"
                 />
               </div>
               <div className="flex flex-col gap-3 text-[8px] font-extrabold tracking-[0.12em] text-white/70">
