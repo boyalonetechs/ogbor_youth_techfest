@@ -1,4 +1,3 @@
-import "./landing.css";
 import About from "./About";
 import Objectives from "./Objectives";
 import Programme from "./Programme";
@@ -12,7 +11,7 @@ import Footer from "./Footer";
 
 export default function Landing() {
   return (
-    <div className="oytf">
+    <div className="relative overflow-hidden bg-brand-sun text-brand-ink font-hero">
       <About />
       <Objectives />
       <Programme />

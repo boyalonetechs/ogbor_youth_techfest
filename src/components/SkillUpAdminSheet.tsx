@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { SkillUpRegistration } from "@/lib/skill-up-registrations";
 import AdminRecordEditor from "@/components/AdminRecordEditor";
-import "./admin-dashboard.css";
 
 const COLUMNS: { key: keyof SkillUpRegistration; label: string }[] = [
   { key: "full_name", label: "Name" },

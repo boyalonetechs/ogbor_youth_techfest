@@ -11,7 +11,6 @@ import VolunteerSheet, {
   type VolunteerSortKey,
 } from "@/components/VolunteerSheet";
 import AdminRecordEditor from "@/components/AdminRecordEditor";
-import "./admin-dashboard.css";
 
 type AdminDashboardProps = {
   initialRegistrations: Registration[];

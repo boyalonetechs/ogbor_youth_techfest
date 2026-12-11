@@ -18,7 +18,6 @@ import {
   formatBytes,
   isAllowedEmailImage,
 } from "@/lib/email-attachment";
-import "./admin-dashboard.css";
 
 type RecipientFilter = "all" | "verified" | "unverified";
 type MessageFormat = "text" | "html";

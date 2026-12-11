@@ -10,7 +10,6 @@ import {
   type ManualAttendeeFieldErrors,
   type ManualAttendeeFormValues,
 } from "@/lib/manual-attendee";
-import "./admin-dashboard.css";
 
 type ManualRegistrationDashboardProps = {
   configured: boolean;

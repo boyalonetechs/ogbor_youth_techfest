@@ -38,33 +38,6 @@ export default function About() {
       className="bg-[var(--color-brand-ink)] px-[3%] py-[100px] text-[var(--color-brand-paper)] lg:px-[max(3%,calc((100%-1300px)/2))]"
       id="about"
     >
-      <style>
-        {`
-          .chip {
-            opacity: 0;
-            transform: translateY(-120vh) rotate(-10deg);
-          }
-
-          @keyframes chip-fall {
-            0% {
-              transform: translateY(-120vh) rotate(-10deg);
-              opacity: 0;
-            }
-            65% {
-              transform: translateY(12px) rotate(3deg);
-              opacity: 1;
-            }
-            85% {
-              transform: translateY(-4px) rotate(-1deg);
-              opacity: 1;
-            }
-            100% {
-              transform: translateY(0) rotate(0);
-              opacity: 1;
-            }
-          }
-        `}
-      </style>
       <SectionKicker
         label="ABOUT THE EVENT"
         right="AN INITIATIVE BY DP HUB & TECH BY LEADPATH"

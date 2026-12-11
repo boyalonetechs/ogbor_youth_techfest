@@ -51,7 +51,7 @@ export const panels: Panel[] = [
       "AI & emerging technologies",
       "Sustainable, scalable innovation",
     ],
-    image: "/panels/panel-03.jpg",
+    image: "/first.jpeg",
   },
   {
     n: "PANEL 02",
@@ -63,7 +63,7 @@ export const panels: Panel[] = [
       "Future-ready skills",
       "Local & global access",
     ],
-    image: "/panels/panel-02.jpg",
+    image: "/second.jpeg",
   },
 ];
 

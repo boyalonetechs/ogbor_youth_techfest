@@ -11,7 +11,6 @@ import {
 } from "@/lib/admin-auth";
 import { isDatabaseConfigured } from "@/lib/db";
 import { getAttendeeRegistrations } from "@/lib/registrations";
-import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
   title: "Bulk Mail | Ogbor Youth Tech Fest",
@@ -49,15 +48,15 @@ async function ComposeContent() {
 
 export default function ComposePage() {
   return (
-    <main className="oytf oytf-admin-page">
-      <header className="oytf-admin-topbar">
-        <strong>
-          OGBOR <span>YOUTH TECH FEST</span>
+    <main className="min-h-screen bg-brand-sun font-hero text-brand-ink">
+      <header className="flex items-center justify-between gap-5 border-b border-brand-ink/15 px-[4%] py-3.5 xl:px-[max(4%,calc((100%-1400px)/2))]">
+        <strong className="font-hero text-[18px] uppercase tracking-[-0.06em]">
+          OGBOR <span className="text-brand-forest">YOUTH TECH FEST</span>
         </strong>
-        <nav>
-          <Link href="/">Home</Link>
-          <Link href="/admin">Admin</Link>
-          <Link href="/skill-up/register">Registration</Link>
+        <nav className="flex items-center gap-[18px] text-[11px] font-extrabold uppercase text-brand-ink/60">
+          <Link className="transition-colors hover:text-brand-forest" href="/">Home</Link>
+          <Link className="transition-colors hover:text-brand-forest" href="/admin">Admin</Link>
+          <Link className="transition-colors hover:text-brand-forest" href="/skill-up/register">Registration</Link>
         </nav>
       </header>
       <Suspense

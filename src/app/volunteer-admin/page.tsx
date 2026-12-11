@@ -10,7 +10,6 @@ import {
   isVolunteerAdminConfigured,
   VOLUNTEER_ADMIN_COOKIE,
 } from "@/lib/volunteer-admin-auth";
-import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
   title: "Manual Registration | Ogbor Youth Tech Fest",
@@ -40,14 +39,14 @@ async function ManualRegistrationContent() {
 
 export default function VolunteerAdminPage() {
   return (
-    <main className="oytf oytf-admin-page">
-      <header className="oytf-admin-topbar">
-        <strong>
-          OGBOR <span>YOUTH TECH FEST</span>
+    <main className="min-h-screen bg-brand-sun font-hero text-brand-ink">
+      <header className="flex items-center justify-between gap-5 border-b border-brand-ink/15 px-[4%] py-3.5 xl:px-[max(4%,calc((100%-1400px)/2))]">
+        <strong className="font-hero text-[18px] uppercase tracking-[-0.06em]">
+          OGBOR <span className="text-brand-forest">YOUTH TECH FEST</span>
         </strong>
-        <nav>
-          <Link href="/">Home</Link>
-          <Link href="/admin">Registration dashboard</Link>
+        <nav className="flex items-center gap-[18px] text-[11px] font-extrabold uppercase text-brand-ink/60">
+          <Link className="transition-colors hover:text-brand-forest" href="/">Home</Link>
+          <Link className="transition-colors hover:text-brand-forest" href="/admin">Registration dashboard</Link>
         </nav>
       </header>
       <Suspense

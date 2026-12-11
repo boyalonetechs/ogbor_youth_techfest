@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/landing/Footer";
-import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
   title: "SKILL-UP Ogbor Hill | Ogbor Youth Tech Fest",
@@ -82,12 +81,12 @@ const opportunities = [
 
 export default function SkillUpPage() {
   return (
-    <main className="oytf min-h-screen bg-brand-sun! text-brand-ink!">
+    <main className="min-h-screen bg-brand-sun text-brand-ink font-hero">
       <Navbar />
 
       <section className="border-b border-black/15 px-[5%] pb-16 pt-10 sm:pt-14">
         <div className="mx-auto w-full max-w-[1120px]">
-          <div className="oytf-kicker">
+          <div className="flex items-center justify-between gap-5 border-b border-brand-ink/18 pb-[15px] text-[9px] font-extrabold uppercase tracking-[0.13em] text-brand-ink/65">
             <span>SKILL-UP OGBOR HILL</span>
             <span>A POST-EVENT INITIATIVE OF OYTF</span>
           </div>
@@ -108,7 +107,7 @@ export default function SkillUpPage() {
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/skill-up/register" className="oytf-button">
+                <Link href="/skill-up/register" className="inline-flex items-center gap-3 bg-brand-ink px-6 py-3 text-[10px] font-extrabold uppercase tracking-[0.03em] text-white transition-colors hover:bg-brand-forest">
                   REGISTER AS A LEARNER <span aria-hidden="true">↗</span>
                 </Link>
               </div>
@@ -143,10 +142,10 @@ export default function SkillUpPage() {
         </div>
       </section>
 
-      <section className="oytf-section">
+      <section className="px-[5%] py-[88px] lg:px-[max(5%,calc((100%-1120px)/2))]">
         <div className="mx-auto grid w-full max-w-[1120px] gap-10 lg:grid-cols-[0.95fr_1.05fr]">
           <div>
-            <div className="oytf-kicker">
+            <div className="flex items-center justify-between gap-5 border-b border-brand-ink/18 pb-[15px] text-[9px] font-extrabold uppercase tracking-[0.13em] text-brand-ink/65">
               <span>01 / ABOUT</span>
               <span>WHY SKILL-UP</span>
             </div>
@@ -189,7 +188,7 @@ export default function SkillUpPage() {
         id="tracks"
       >
         <div className="mx-auto w-full max-w-[1120px]">
-          <div className="oytf-kicker">
+          <div className="flex items-center justify-between gap-5 border-b border-brand-ink/18 pb-[15px] text-[9px] font-extrabold uppercase tracking-[0.13em] text-brand-ink/65">
             <span>02 / LEARNING TRACKS</span>
             <span>CHOOSE ONE COURSE</span>
           </div>
@@ -237,10 +236,10 @@ export default function SkillUpPage() {
         </div>
       </section>
 
-      <section className="oytf-section">
+      <section className="px-[5%] py-[88px] lg:px-[max(5%,calc((100%-1120px)/2))]">
         <div className="mx-auto grid w-full max-w-[1120px] gap-10 lg:grid-cols-2">
           <div>
-            <div className="oytf-kicker">
+            <div className="flex items-center justify-between gap-5 border-b border-brand-ink/18 pb-[15px] text-[9px] font-extrabold uppercase tracking-[0.13em] text-brand-ink/65">
               <span>03 / STRUCTURE</span>
               <span>HOW IT WORKS</span>
             </div>
@@ -265,7 +264,7 @@ export default function SkillUpPage() {
           </div>
 
           <div>
-            <div className="oytf-kicker">
+            <div className="flex items-center justify-between gap-5 border-b border-brand-ink/18 pb-[15px] text-[9px] font-extrabold uppercase tracking-[0.13em] text-brand-ink/65">
               <span>IMPORTANT DATES</span>
               <span></span>
             </div>
@@ -298,10 +297,10 @@ export default function SkillUpPage() {
         </div>
       </section>
 
-      <section className="oytf-section">
+      <section className="px-[5%] py-[88px] lg:px-[max(5%,calc((100%-1120px)/2))]">
         <div className="mx-auto grid w-full max-w-[1120px] gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <div className="oytf-kicker">
+            <div className="flex items-center justify-between gap-5 border-b border-brand-ink/18 pb-[15px] text-[9px] font-extrabold uppercase tracking-[0.13em] text-brand-ink/65">
               <span>04 / PARTICIPATION</span>
               <span>LEARNER REQUIREMENTS</span>
             </div>
@@ -349,7 +348,7 @@ export default function SkillUpPage() {
       <section className="border-y border-black/15 bg-[#f7f5ea] px-[5%] py-[88px]">
         <div className="mx-auto grid w-full max-w-[1120px] gap-10 lg:grid-cols-[1fr_0.9fr]">
           <div>
-            <div className="oytf-kicker">
+            <div className="flex items-center justify-between gap-5 border-b border-brand-ink/18 pb-[15px] text-[9px] font-extrabold uppercase tracking-[0.13em] text-brand-ink/65">
               <span>05 / OPPORTUNITIES</span>
               <span>BEYOND THE CLASSROOM</span>
             </div>
@@ -401,7 +400,7 @@ export default function SkillUpPage() {
                 <p className="mb-4 text-[12px] font-black uppercase tracking-[0.08em] text-brand-forest">
                   Participation fee: ₦20,000
                 </p>
-                <Link href="/skill-up/register" className="oytf-button">
+                <Link href="/skill-up/register" className="inline-flex items-center gap-3 bg-brand-ink px-6 py-3 text-[10px] font-extrabold uppercase tracking-[0.03em] text-white transition-colors hover:bg-brand-forest">
                   LEARNER REGISTRATION <span aria-hidden="true">↗</span>
                 </Link>
               </div>

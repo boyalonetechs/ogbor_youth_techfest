@@ -19,19 +19,19 @@ const dates = [
 
 export default function SkillUp() {
   return (
-    <section className="oytf-section oytf-objectives" id="skill-up">
+    <section className="bg-brand-sun px-[5%] py-[88px] text-brand-ink lg:px-[max(5%,calc((100%-1120px)/2))]" id="skill-up">
       <SectionKicker
         label="SKILL-UP OGBOR HILL"
         right="POST-EVENT DIGITAL EMPOWERMENT INITIATIVE"
       />
 
-      <div className="oytf-involved-heading">
-        <h2 className="oytf-display oytf-display--green font-hero">
+      <div className="mb-10 mt-10 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+        <h2 className="font-hero text-[clamp(42px,6vw,76px)] font-[950] uppercase leading-[0.86] tracking-[-0.085em]">
           8 SATURDAYS.
           <br />
-          <span>6 DIGITAL SKILLS.</span>
+          <span className="text-brand-forest">6 DIGITAL SKILLS.</span>
         </h2>
-        <p>
+        <p className="max-w-[360px] text-[13px] leading-[1.7] text-black/65">
           Empowering 1,000 young people across Ogbor Hill with practical,
           marketable digital skills and real opportunities after Ogbor Youth
           Tech Fest.
@@ -74,10 +74,10 @@ export default function SkillUp() {
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/skill-up/register" className="oytf-button">
+            <Link href="/skill-up/register" className="inline-flex items-center gap-3 bg-brand-ink px-6 py-3 text-[10px] font-extrabold uppercase tracking-[0.03em] text-white transition-colors hover:bg-brand-forest">
               REGISTER AS A LEARNER <span aria-hidden="true">↗</span>
             </Link>
-            <Link href="/skill-up" className="oytf-button oytf-button--outline">
+            <Link href="/skill-up" className="inline-flex items-center gap-3 border border-brand-ink px-6 py-3 text-[10px] font-extrabold uppercase tracking-[0.03em] text-brand-ink transition-colors hover:bg-brand-ink hover:text-white">
               LEARN MORE <span aria-hidden="true">→</span>
             </Link>
           </div>

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import AttendeeForm from "@/components/AttendeeForm";
-import "@/components/landing/landing.css";
 
 export const metadata: Metadata = {
   title: "Attendee Registration | Ogbor Youth Tech Fest",
@@ -10,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function AttendeeRegistrationPage() {
   return (
-    <main className="oytf min-h-screen bg-brand-sun! text-brand-ink!">
+    <main className="min-h-screen bg-brand-sun text-brand-ink font-hero">
       <Navbar />
       <section
         className="mx-auto w-full max-w-[1180px] px-5 pb-20 pt-20 sm:px-8 sm:pt-24 lg:pb-28"
